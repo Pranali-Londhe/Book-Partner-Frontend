@@ -1,0 +1,267 @@
+/* ===== Authors page: matches the homepage ===== */
+
+/* Cover */
+.hero-section {
+    position: relative; overflow: hidden; display: flex; align-items: center;
+    min-height: 210px; padding: 32px 0; color: #fff;
+    background: radial-gradient(circle at 86% 50%, rgba(70,97,138,.40), transparent 52%), #1B2842;
+    border-bottom: 3px solid var(--gold-accent);
+}
+.hero-section::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent 70%);
+            mask-image: linear-gradient(90deg, #000, transparent 70%);
+}
+.hero-section .container { position: relative; z-index: 1; }
+.hero-crumbs { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #aab6d0; margin-bottom: 14px; }
+.hero-crumbs a { color: #cbd5e1; }
+.hero-crumbs a:hover { color: #E5C88B; }
+.hero-crumbs i { font-size: 10px; }
+.hero-crumbs span { color: #fff; font-weight: 600; }
+.hero-badge {
+    display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px;
+    background: rgba(183,149,82,.16); border: 1px solid rgba(183,149,82,.45); color: #E5C88B;
+    padding: 4px 11px; border-radius: 5px; font-size: 11px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+}
+.hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-accent); }
+.hero-title { font-family: 'Playfair Display', Georgia, serif; font-size: 2.4rem; font-weight: 700; line-height: 1.15; margin: 0; }
+.hero-title::after {
+    content: ""; display: block; height: 3px; width: 56px; margin-top: 8px; border-radius: 2px;
+    background: var(--gold-accent); animation: ae-line .9s .3s ease both;
+}
+@keyframes ae-line { from { width: 0; } to { width: 56px; } }
+.hero-subtitle { color: #CBD5E1; font-size: 1rem; margin: 12px 0 0; max-width: 560px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hero-cta, .hero-chip {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; transition: transform .15s ease, background-color .2s ease, filter .15s ease;
+}
+.hero-cta { background: var(--gold-accent); color: var(--navy-primary); border: 0; }
+.hero-cta:not(:disabled):hover { filter: brightness(1.08); transform: translateY(-1px); }
+.hero-cta:disabled { opacity: .6; cursor: not-allowed; }
+.hero-chip { border: 1px solid rgba(255,255,255,.28); color: #E5E9F2; }
+.hero-chip:hover { background: rgba(255,255,255,.1); border-color: var(--gold-accent); color: #fff; transform: translateY(-1px); }
+
+/* Logo with heartbeat ring and lifting books */
+.book-emblem-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+.book-emblem-wrap svg { width: 220px; height: 196px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.35)); animation: ae-rise .8s ease both; }
+.book-emblem-wrap svg circle { fill: #2C3C5C; stroke: rgba(183,149,82,.4); stroke-width: 1.5; }
+.book-emblem-wrap::after {
+    content: ""; position: absolute; top: 50%; left: 50%; width: 210px; height: 210px; margin: -105px 0 0 -105px;
+    border-radius: 50%; border: 2px solid rgba(183,149,82,.55); pointer-events: none; animation: ae-pulse 3.2s ease-out infinite;
+}
+@keyframes ae-pulse {
+    0% { transform: scale(1); opacity: .55; } 14% { transform: scale(1.10); opacity: .40; }
+    28% { transform: scale(1.04); opacity: .35; } 42% { transform: scale(1.28); opacity: 0; } 100% { transform: scale(1.28); opacity: 0; }
+}
+.book-emblem-wrap svg rect:nth-of-type(-n+3) { animation: ae-lift 6s ease-in-out infinite; }
+.book-emblem-wrap svg rect:nth-of-type(4) { animation: ae-lift 6s ease-in-out .5s infinite; }
+.book-emblem-wrap svg rect:nth-of-type(n+5):nth-of-type(-n+7) { animation: ae-lift 6s ease-in-out 1s infinite; }
+.book-emblem-wrap svg rect:nth-of-type(8) { animation: ae-lift 6s ease-in-out 1.5s infinite; }
+@keyframes ae-lift { 0%, 20%, 100% { transform: translateY(0); } 9% { transform: translateY(-8px); } }
+
+/* Floating pages */
+.bp-page {
+    position: absolute; bottom: -30px; border-radius: 2px; pointer-events: none; opacity: 0;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); animation: ae-float linear infinite;
+}
+@keyframes ae-float {
+    0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .8; }
+    90% { opacity: .45; } 100% { transform: translateY(-300px) rotate(160deg); opacity: 0; }
+}
+@keyframes ae-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-badge, .hero-title, .hero-subtitle, .hero-actions { animation: ae-rise .6s ease both; }
+.hero-title { animation-delay: .08s; } .hero-subtitle { animation-delay: .16s; } .hero-actions { animation-delay: .24s; }
+
+/* Stat cards like the homepage */
+.main-content { padding-top: 24px; }
+.stat-card { border-top: 3px solid var(--gold-accent); }
+.stat-number { color: #92743C; }
+.stat-label { font-weight: 600; }
+
+/* Panel and table */
+.directory-panel { border-top: 3px solid var(--gold-accent); }
+.author-table th { border-bottom: 3px solid var(--gold-accent); }
+.name-wrap { display: flex; align-items: center; gap: 12px; }
+.ini {
+    width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px;
+    font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 15px;
+}
+.author-table tbody tr:hover .ini { transform: scale(1.06); }
+.ini { transition: transform .2s ease; }
+
+@media (max-width: 767px) {
+    .hero-section { min-height: 0; padding: 24px 0; }
+    .hero-title { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-title::after, .book-emblem-wrap::after, .book-emblem-wrap svg, .book-emblem-wrap svg rect, .bp-page,
+    .hero-badge, .hero-title, .hero-subtitle, .hero-actions { animation: none !important; }
+    .ini, .hero-cta, .hero-chip { transition: none !important; }
+}
+
+/* ===== CSS-only replacements for JavaScript ===== */
+
+/* Contains the floating decorative pages */
+.floating-pages {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* First floating page */
+.bp-page:nth-child(1) {
+    left: 8%;
+    width: 12px;
+    height: 16px;
+    animation-duration: 10s;
+    animation-delay: -2s;
+}
+
+/* Second floating page */
+.bp-page:nth-child(2) {
+    left: 18%;
+    width: 15px;
+    height: 20px;
+    animation-duration: 13s;
+    animation-delay: -7s;
+}
+
+/* Third floating page */
+.bp-page:nth-child(3) {
+    left: 29%;
+    width: 11px;
+    height: 15px;
+    animation-duration: 11s;
+    animation-delay: -4s;
+}
+
+/* Fourth floating page */
+.bp-page:nth-child(4) {
+    left: 40%;
+    width: 17px;
+    height: 22px;
+    animation-duration: 15s;
+    animation-delay: -9s;
+}
+
+/* Fifth floating page */
+.bp-page:nth-child(5) {
+    left: 51%;
+    width: 13px;
+    height: 17px;
+    animation-duration: 12s;
+    animation-delay: -5s;
+}
+
+/* Sixth floating page */
+.bp-page:nth-child(6) {
+    left: 62%;
+    width: 16px;
+    height: 21px;
+    animation-duration: 14s;
+    animation-delay: -11s;
+}
+
+/* Seventh floating page */
+.bp-page:nth-child(7) {
+    left: 73%;
+    width: 12px;
+    height: 16px;
+    animation-duration: 10s;
+    animation-delay: -6s;
+}
+
+/* Eighth floating page */
+.bp-page:nth-child(8) {
+    left: 84%;
+    width: 14px;
+    height: 18px;
+    animation-duration: 16s;
+    animation-delay: -3s;
+}
+
+/* Ninth floating page */
+.bp-page:nth-child(9) {
+    left: 94%;
+    width: 17px;
+    height: 22px;
+    animation-duration: 13s;
+    animation-delay: -8s;
+}
+
+/* First author avatar colour */
+.author-table tbody tr:nth-child(5n+1) .ini {
+    background-color: #1B2842;
+    color: #FFFFFF;
+}
+
+/* Second author avatar colour */
+.author-table tbody tr:nth-child(5n+2) .ini {
+    background-color: #46618A;
+    color: #FFFFFF;
+}
+
+/* Third author avatar colour */
+.author-table tbody tr:nth-child(5n+3) .ini {
+    background-color: #B79552;
+    color: #1B2842;
+}
+
+/* Fourth author avatar colour */
+.author-table tbody tr:nth-child(5n+4) .ini {
+    background-color: #7B3138;
+    color: #FFFFFF;
+}
+
+/* Fifth author avatar colour */
+.author-table tbody tr:nth-child(5n+5) .ini {
+    background-color: #5C667A;
+    color: #FFFFFF;
+}
+
+/* Disables floating pages for reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .floating-pages {
+        display: none;
+    }
+}
+
+/* Compact author directory header */
+.hero-section {
+    min-height: 150px;
+    padding: 18px 0;
+}
+
+.hero-title {
+    font-size: 2.2rem;
+}
+
+.hero-subtitle {
+    margin-top: 8px;
+}
+
+.hero-actions {
+    margin-top: 12px;
+}
+
+.book-emblem-wrap svg {
+    width: 150px;
+    height: 134px;
+}
+
+.book-emblem-wrap::after {
+    width: 145px;
+    height: 145px;
+    margin: -72.5px 0 0 -72.5px;
+}
+
+.main-content {
+    padding-top: 18px;
+}

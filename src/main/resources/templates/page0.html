@@ -200,7 +200,7 @@
             justify-content: flex-end;
             align-items: center;
         }
-    
+
         /* Refined homepage layout */
         .portal-panel { padding: 20px; box-shadow: 0 5px 24px rgba(27,40,66,.05); }
         .member-card { background: #fff; padding: 16px; border-top: 3px solid var(--card-accent); }
@@ -438,7 +438,56 @@ body { background-color: #F8F9FB; }
 .arrow-link {
     font-size: 14px;
 }
-</style>
+
+/* ===== Book motion ===== */
+.hero-section { position: relative; overflow: hidden; }
+.hero-section .container { position: relative; z-index: 1; }
+
+/* Heartbeat-style gold ring behind the logo */
+.book-emblem-wrap { position: relative; }
+.book-emblem-wrap::after {
+    content: ""; position: absolute; top: 50%; left: 50%;
+    width: 209px; height: 209px; margin: -104px 0 0 -104px;
+    border-radius: 50%; border: 2px solid rgba(183,149,82,.55);
+    pointer-events: none; animation: bp-pulse 3.2s ease-out infinite;
+}
+@keyframes bp-pulse {
+    0%   { transform: scale(1);    opacity: .55; }
+    14%  { transform: scale(1.10); opacity: .40; }
+    28%  { transform: scale(1.04); opacity: .35; }
+    42%  { transform: scale(1.28); opacity: 0; }
+    100% { transform: scale(1.28); opacity: 0; }
+}
+
+/* Books lift one after another, like someone picking a book */
+.book-emblem-wrap svg rect:nth-of-type(-n+3)  { animation: bp-lift 6s ease-in-out infinite; animation-delay: 0s; }
+.book-emblem-wrap svg rect:nth-of-type(4)     { animation: bp-lift 6s ease-in-out infinite; animation-delay: .5s; }
+.book-emblem-wrap svg rect:nth-of-type(n+5):nth-of-type(-n+7) { animation: bp-lift 6s ease-in-out infinite; animation-delay: 1s; }
+.book-emblem-wrap svg rect:nth-of-type(8)     { animation: bp-lift 6s ease-in-out infinite; animation-delay: 1.5s; }
+@keyframes bp-lift {
+    0%, 20%, 100% { transform: translateY(0); }
+    9%            { transform: translateY(-8px); }
+}
+
+/* Small pages drifting up through the cover */
+.bp-page {
+    position: absolute; bottom: -30px; border-radius: 2px; pointer-events: none; opacity: 0;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+    animation: bp-float linear infinite;
+}
+@keyframes bp-float {
+    0%   { transform: translateY(0) rotate(0deg);      opacity: 0; }
+    10%  { opacity: .8; }
+    90%  { opacity: .45; }
+    100% { transform: translateY(-300px) rotate(160deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-emblem-wrap::after, .book-emblem-wrap svg rect, .bp-page { animation: none !important; }
+}
+/* ===== end Book motion ===== */</style>
+    <link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
+
 </head>
 
 <body>
@@ -507,7 +556,7 @@ body { background-color: #F8F9FB; }
                         Team Members &amp; Assigned Modules
                     </h2>
                 </div>
-                
+
             </div>
 
             <div class="row g-3 justify-content-center">
@@ -614,6 +663,25 @@ body { background-color: #F8F9FB; }
 </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- bp-motion -->
+<script>
+(function () {
+    var hero = document.querySelector('.hero-section');
+    if (!hero || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    for (var i = 0; i < 9; i++) {
+        var s = document.createElement('span');
+        var w = 10 + Math.random() * 8;
+        s.className = 'bp-page';
+        s.style.width = w + 'px';
+        s.style.height = (w * 1.3) + 'px';
+        s.style.left = (6 + i * 10.5 + Math.random() * 5) + '%';
+        s.style.animationDuration = (9 + Math.random() * 7) + 's';
+        s.style.animationDelay = (-Math.random() * 12) + 's';
+        hero.appendChild(s);
+    }
+})();
+</script>
+<!-- end bp-motion -->
 </body>
 
 </html>

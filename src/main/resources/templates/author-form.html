@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<!-- Defines the document with Thymeleaf support -->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<!-- Reuses the existing Author Directory as the background -->
+<th:block th:replace="~{authors :: directoryLayout(~{::popup})}">
+
+    <!-- Defines the common Add and Update popup -->
+    <section th:fragment="popup"
+             class="popup-overlay">
+
+        <!-- Defines the popup container -->
+        <div class="author-popup"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="popupTitle">
+
+            <!-- Popup header -->
+            <header class="popup-header">
+
+                <!-- Displays the heading and description -->
+                <div>
+
+                    <!-- Changes the heading according to the operation -->
+                    <h2 id="popupTitle"
+                        th:text="${formTitle}">
+                        Add New Author
+                    </h2>
+
+                    <!-- Changes the description according to the operation -->
+                    <p>Enter the author details below.</p>
+
+                </div>
+
+                <!-- Closes the popup -->
+                <a th:href="@{/authors}"
+                   class="popup-close"
+                   aria-label="Close popup">
+                    &times;
+                </a>
+
+            </header>
+
+            <!-- Displays the author form -->
+            <form th:action="@{/authors/add}"
+                  method="post">
+
+                <!-- Popup body -->
+                <div class="popup-body">
+
+                    <!-- Displays validation and backend errors -->
+                    <div class="popup-error"
+                         role="alert"
+                         th:if="${errorMessage != null}"
+                         th:text="${errorMessage}">
+                    </div>
+
+                    <!-- Displays the required field information -->
+                    <p class="required-note">
+                        Fields marked with * are required.
+                    </p>
+
+                    <!-- Arranges the fields into two columns -->
+                    <div class="author-form-grid">
+
+                        <!-- Author ID field -->
+                        <div class="popup-field">
+
+                            <label for="auId">
+                                Author ID *
+                            </label>
+
+                            <input type="text"
+                                   id="auId"
+                                   name="auId"
+                                   class="form-control"
+                                   placeholder="123-45-6789"
+                                   th:value="${authorForm.auId()}"
+
+                                   pattern="[0-9]{3}-[0-9]{2}-[0-9]{4}"
+                                   maxlength="11"
+                                   required>
+
+                        </div>
+
+                        <!-- Contract field -->
+                        <div class="popup-field">
+
+                            <label for="contract">
+                                Contract *
+                            </label>
+
+                            <input type="number"
+                                   id="contract"
+                                   name="contract"
+                                   class="form-control"
+                                   placeholder="Enter contract value"
+                                   th:value="${authorForm.contract()}"
+                                   step="1"
+                                   min="-2147483648"
+                                   max="2147483647"
+                                   required>
+
+                        </div>
+
+                        <!-- First name field -->
+                        <div class="popup-field">
+
+                            <label for="auFname">
+                                First Name *
+                            </label>
+
+                            <input type="text"
+                                   id="auFname"
+                                   name="auFname"
+                                   class="form-control"
+                                   placeholder="Enter first name"
+                                   th:value="${authorForm.auFname()}"
+                                   maxlength="60"
+                                   required>
+
+                        </div>
+
+                        <!-- Last name field -->
+                        <div class="popup-field">
+
+                            <label for="auLname">
+                                Last Name *
+                            </label>
+
+                            <input type="text"
+                                   id="auLname"
+                                   name="auLname"
+                                   class="form-control"
+                                   placeholder="Enter last name"
+                                   th:value="${authorForm.auLname()}"
+                                   maxlength="60"
+                                   required>
+
+                        </div>
+
+                        <!-- Phone number field -->
+                        <div class="popup-field">
+
+                            <label for="phone">
+                                Phone
+                            </label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   class="form-control"
+                                   placeholder="Enter phone number"
+                                   th:value="${authorForm.phone()}"
+                                   maxlength="25">
+
+                        </div>
+
+                        <!-- ZIP code field -->
+                        <div class="popup-field">
+
+                            <label for="zip">
+                                ZIP Code
+                            </label>
+
+                            <input type="text"
+                                   id="zip"
+                                   name="zip"
+                                   class="form-control"
+                                   placeholder="12345"
+                                   th:value="${authorForm.zip()}"
+                                   inputmode="numeric"
+                                   pattern="[0-9]{5}"
+                                   maxlength="5">
+
+                        </div>
+
+                        <!-- City field -->
+                        <div class="popup-field">
+
+                            <label for="city">
+                                City
+                            </label>
+
+                            <input type="text"
+                                   id="city"
+                                   name="city"
+                                   class="form-control"
+                                   placeholder="Enter city"
+                                   th:value="${authorForm.city()}"
+                                   maxlength="50">
+
+                        </div>
+
+                        <!-- State field -->
+                        <div class="popup-field">
+
+                            <label for="state">
+                                State
+                            </label>
+
+                            <input type="text"
+                                   id="state"
+                                   name="state"
+                                   class="form-control"
+                                   placeholder="Enter state"
+                                   th:value="${authorForm.state()}"
+                                   maxlength="20">
+
+                        </div>
+
+                        <!-- Full-width address field -->
+                        <div class="popup-field full-width">
+
+                            <label for="address">
+                                Address
+                            </label>
+
+                            <textarea id="address"
+                                      name="address"
+                                      class="form-control"
+                                      placeholder="Enter address"
+                                      th:text="${authorForm.address()}"
+                                      maxlength="100"
+                                      rows="2"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Popup footer -->
+                <footer class="popup-footer">
+
+                    <!-- Cancels the operation -->
+                    <a th:href="@{/authors}"
+                       class="secondary-button">
+                        Cancel
+                    </a>
+
+                    <!-- Submits the form -->
+                    <button type="submit"
+                            class="primary-button">
+
+                        <!-- Changes the icon according to the operation -->
+                        <i class="bi bi-plus-lg"></i>
+
+                        <!-- Changes the button text -->
+                        <span th:text="${buttonText}">
+                            Add Author
+                        </span>
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</th:block>
+
+</html>
