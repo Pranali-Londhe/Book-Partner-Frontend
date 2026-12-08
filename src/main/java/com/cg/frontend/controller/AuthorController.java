@@ -75,7 +75,7 @@ public class AuthorController {
     }
 
 
-    // Loads directory data for the Authors module
+    // Loads directory data for all four pages
     private void loadDirectory(
             String search,
             String city,
@@ -309,7 +309,97 @@ public class AuthorController {
 
 
     // ==========================================
-    // ADD AUTHOR FORM
+    // PAGE 3: UPDATE AUTHOR
+    // ==========================================
+
+    // Opens the Update Author popup
+    @GetMapping("/{auId}/edit")
+    public String showUpdateAuthor(
+            @PathVariable("auId") String auId,
+            Model model) {
+
+        // Retrieves existing author details
+        AuthorDto author =
+                authorService.getAuthorById(auId);
+
+        // Opens the common form in Update mode
+        return showAuthorForm(author, true, null, model);
+    }
+
+
+    // Receives the submitted Update Author form
+    @PostMapping("/{auId}/edit")
+    public String submitUpdateAuthor(
+            @PathVariable("auId") String auId,
+            @ModelAttribute AuthorDto author,
+            RedirectAttributes redirectAttributes,
+            Model model) {
+
+        // Preserves the original author ID
+        author = new AuthorDto(
+                auId,
+                author.auLname(),
+                author.auFname(),
+                author.phone(),
+                author.address(),
+                author.city(),
+                author.state(),
+                author.zip(),
+                author.contract());
+
+        // Removes unnecessary spaces
+        author = cleanAuthor(author);
+
+        // Validates the updated details
+        String error = validateAuthor(author);
+
+        // Checks whether validation failed
+        if (error != null) {
+
+            // Reopens the popup with the error
+            return showAuthorForm(author, true, error, model);
+        }
+
+        try {
+
+            // Calls the backend PUT API
+            authorService.updateAuthor(auId, author);
+
+            // Creates the success message
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    "Author updated successfully!");
+
+            // Returns to the Author Directory
+            return "redirect:/authors";
+
+        } catch (RestClientException exception) {
+
+            // Displays the backend error
+            return showAuthorForm(
+                    author, true,
+                    getErrorMessage(exception), model);
+        }
+    }
+
+
+    // Preserves the existing JSON PUT endpoint
+    @PutMapping("/{auId}")
+    @ResponseBody
+    public ResponseEntity<String> updateAuthor(
+            @PathVariable("auId") String auId,
+            @RequestBody AuthorDto author) {
+
+        // Calls the backend PUT API
+        return authorService.updateAuthor(auId, author);
+    }
+
+
+
+
+
+    // ==========================================
+    // COMMON ADD AND UPDATE FORM
     // ==========================================
 
     // Prepares the shared popup template
