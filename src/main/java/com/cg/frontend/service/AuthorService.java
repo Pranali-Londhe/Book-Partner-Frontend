@@ -4,7 +4,6 @@ package com.cg.frontend.service;
 // Imports the Author DTO
 import com.cg.frontend.dto.AuthorDto;
 
-
 // Imports JSON tree handling
 import com.fasterxml.jackson.databind.JsonNode;
 
@@ -171,6 +170,70 @@ public class AuthorService {
                 // Returns the response
                 .toEntity(String.class);
     }
+
+
+    // PAGE 3: UPDATE AUTHOR
+
+    // Retrieves an individual author using the author ID
+    public AuthorDto getAuthorById(String auId) {
+
+        // Sends a GET request
+        AuthorDto author = restClient.get()
+
+                // Specifies the selected author
+                .uri("/authors/{auId}?projection=authorDetails", auId)
+
+                // Retrieves the backend response
+                .retrieve()
+
+                // Converts JSON directly into AuthorDto
+                .body(AuthorDto.class);
+
+        // Checks whether the response is empty
+        if (author == null) {
+
+            // Reports an unexpected empty response
+            throw new IllegalStateException(
+                    "Author details were not received");
+        }
+
+        // Returns the selected author's details
+        return author;
+    }
+
+
+    // Updates an existing author
+    public ResponseEntity<String> updateAuthor(
+            String auId, AuthorDto author) {
+
+        // Prevents modification of the primary key
+        if (author.auId() != null &&
+                !auId.equals(author.auId())) {
+
+            // Rejects an attempt to change the author ID
+            throw new IllegalArgumentException(
+                    "Author ID cannot be changed");
+        }
+
+        // Checks whether the selected author exists
+        getAuthorById(auId);
+
+        // Sends a PUT request
+        return restClient.put()
+
+                // Specifies the author to update
+                .uri("/authors/{auId}", auId)
+
+                // Sends the updated author details
+                .body(author)
+
+                // Retrieves the backend response
+                .retrieve()
+
+                // Returns the response
+                .toEntity(String.class);
+    }
+
 
 
 } // End of AuthorService

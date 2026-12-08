@@ -261,17 +261,32 @@
 </td>
 
                     <!-- Displays the city -->
-                    <td th:text="${author.city() != null ? author.city() : 'â€”'}">
+                    <td th:text="${author.city() != null ? author.city() : '—'}">
                     </td>
 
                     <!-- Displays the state -->
-                    <td th:text="${author.state() != null ? author.state() : 'â€”'}">
+                    <td th:text="${author.state() != null ? author.state() : '—'}">
                     </td>
 
                     <!-- Displays available author actions -->
                     <td>
 
-                        <span>-</span>
+                        <!-- Groups the action buttons -->
+                        <div class="row-actions">
+
+                            <!-- Opens the Update Author popup -->
+                            <a th:href="@{/authors/{id}/edit(id=${author.auId()})}" class="edit-button">
+
+                                <!-- Displays the edit icon -->
+                                <i class="bi bi-pencil-square"></i>
+
+                                Edit
+
+                            </a>
+
+
+
+                        </div>
 
                     </td>
 
@@ -313,7 +328,7 @@
                 <!-- Displays the first record number -->
                 <strong th:text="${startRecord}">0</strong>
 
-                â€“
+                –
 
                 <!-- Displays the last record number -->
                 <strong th:text="${endRecord}">0</strong>
