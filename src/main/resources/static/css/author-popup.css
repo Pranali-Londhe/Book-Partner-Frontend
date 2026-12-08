@@ -1,0 +1,732 @@
+/* =========================================
+   COMMON POPUP OVERLAY
+   ========================================= */
+
+/* Creates the dark background behind the popup */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+/* Defines the common popup container */
+.author-popup {
+    width: 100%;
+    max-width: 660px;
+    max-height: calc(100dvh - 48px);
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    overflow-y: auto;
+    animation: authorPopupOpen 0.25s ease-out;
+}
+
+/* Creates a smooth opening animation */
+@keyframes authorPopupOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Prevents background scrolling when a popup is open */
+body:has(.popup-overlay) {
+    overflow: hidden;
+}
+
+
+/* =========================================
+   POPUP HEADER
+   ========================================= */
+
+/* Creates the navy-blue popup header */
+.popup-header {
+    background: #1B2842;
+    color: #FFFFFF;
+    border-bottom: 3px solid #B79552;
+    padding: 20px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+/* Styles the popup heading */
+.popup-header h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 6px;
+}
+
+/* Styles the popup description */
+.popup-header p {
+    font-size: 13px;
+    color: #D1D8E4;
+    margin: 0;
+}
+
+/* Styles the close button */
+.popup-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 25px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+/* Highlights the close button on hover */
+.popup-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   POPUP BODY
+   ========================================= */
+
+/* Defines spacing inside the popup */
+.popup-body {
+    padding: 22px 26px;
+}
+
+/* Styles the required fields note */
+.required-note {
+    font-size: 12px;
+    color: #5C667A;
+    margin-bottom: 16px;
+}
+
+/* Creates a two-column author form */
+.author-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 15px;
+}
+
+/* Arranges each label and input vertically */
+.popup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Styles the form labels */
+.popup-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1B2842;
+}
+
+/* Styles the form inputs */
+.popup-field .form-control {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #D9DEE7;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #1B2842;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    box-shadow: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Styles placeholder text */
+.popup-field .form-control::placeholder {
+    color: #8992A3;
+}
+
+/* Highlights the selected input */
+.popup-field .form-control:focus {
+    border-color: #B79552;
+    box-shadow: 0 0 0 3px rgba(183, 149, 82, 0.15);
+    outline: none;
+}
+
+/* Styles the locked Author ID during update */
+.popup-field .form-control[readonly] {
+    background: #F0F2F5;
+    color: #5C667A;
+    cursor: not-allowed;
+}
+
+/* Allows the address field to occupy both columns */
+.popup-field.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Styles the address textarea */
+.popup-field textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+/* Styles validation and backend error messages */
+.popup-error {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1px solid #E8B8B8;
+    border-left: 4px solid #A63D40;
+    border-radius: 7px;
+    background: #FFF3F3;
+    color: #922F32;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   POPUP FOOTER
+   ========================================= */
+
+/* Arranges the popup action buttons */
+.popup-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 26px;
+    border-top: 1px solid #E6E0D4;
+    background: #FAF8F3;
+}
+
+/* Styles the common popup buttons */
+.popup-footer .primary-button,
+.popup-footer .secondary-button {
+    min-height: 42px;
+    padding: 10px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Styles the main action button */
+.popup-footer .primary-button {
+    background: #1B2842;
+    color: #FFFFFF;
+    border: 1px solid #1B2842;
+}
+
+/* Highlights the main action button */
+.popup-footer .primary-button:hover {
+    background: #243556;
+    color: #FFFFFF;
+}
+
+/* Styles the Cancel button */
+.popup-footer .secondary-button {
+    background: #FFFFFF;
+    color: #1B2842;
+    border: 1px solid #D9DEE7;
+}
+
+/* Highlights the Cancel button */
+.popup-footer .secondary-button:hover {
+    background: #EDE6D6;
+}
+
+
+/* =========================================
+   ASSOCIATED BOOKS POPUP
+   ========================================= */
+
+/* Makes the fourth page popup wider */
+.books-popup {
+    max-width: 1120px;
+}
+
+/* Styles the selected author information card */
+.selected-author-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    background: #FAF8F3;
+    border: 1px solid #E6E0D4;
+    border-left: 4px solid #B79552;
+    border-radius: 10px;
+    margin-bottom: 24px;
+}
+
+/* Styles the author icon */
+.selected-author-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1B2842;
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-size: 24px;
+}
+
+/* Allows author information to occupy available space */
+.selected-author-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Styles the selected author's name */
+.selected-author-info h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 21px;
+    color: #1B2842;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+/* Styles the selected author's ID */
+.selected-author-info p {
+    font-size: 13px;
+    color: #5C667A;
+    margin: 0;
+}
+
+/* Styles the associated books count */
+.book-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 20px;
+    border-left: 1px solid #E6E0D4;
+}
+
+/* Styles the count number */
+.book-count strong {
+    font-size: 30px;
+    color: #92743C;
+    line-height: 1.2;
+}
+
+/* Styles the count description */
+.book-count span {
+    font-size: 11px;
+    color: #5C667A;
+}
+
+/* Arranges the books section heading */
+.books-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+/* Styles the Book Details heading */
+.books-section-heading h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1B2842;
+    margin: 0;
+}
+
+/* Styles the read-only indicator */
+.read-only-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #5C667A;
+    background: #F0F2F5;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+
+/* =========================================
+   ASSOCIATED BOOKS TABLE
+   ========================================= */
+
+/* Allows horizontal scrolling on smaller screens */
+.books-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E6E0D4;
+    border-radius: 8px;
+}
+
+/* Defines the associated books table */
+.associated-books-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+/* Styles the table headings */
+.associated-books-table th {
+    background: #1B2842;
+    color: #FFFFFF;
+    padding: 14px 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 3px solid #B79552;
+}
+
+/* Styles the table cells */
+.associated-books-table td {
+    padding: 15px 12px;
+    color: #1B2842;
+    border-bottom: 1px solid #E6E0D4;
+    vertical-align: middle;
+}
+
+/* Adds alternating row backgrounds */
+.associated-books-table tbody tr:nth-child(even) {
+    background: #F8F9FB;
+}
+
+/* Highlights rows on hover */
+.associated-books-table tbody tr:hover {
+    background: #FAF8F3;
+}
+
+/* Removes the final row border */
+.associated-books-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Styles the book ID */
+.book-id {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Styles the book title */
+.book-title {
+    min-width: 190px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* Styles the book category */
+.book-type {
+    display: inline-block;
+    padding: 5px 9px;
+    background: #E8EEF7;
+    color: #46618A;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* Styles the royalty percentage */
+.royalty-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #F4EBD8;
+    color: #80652F;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   EMPTY BOOKS STATE
+   ========================================= */
+
+/* Styles the empty books container */
+.books-empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    background: #F8F9FB;
+    border: 1px dashed #D9DEE7;
+    border-radius: 10px;
+}
+
+/* Styles the empty state icon */
+.books-empty-state i {
+    display: block;
+    font-size: 40px;
+    color: #B79552;
+    margin-bottom: 12px;
+}
+
+/* Styles the empty state heading */
+.books-empty-state h3 {
+    font-size: 19px;
+    color: #1B2842;
+    margin-bottom: 8px;
+}
+
+/* Styles the empty state description */
+.books-empty-state p {
+    font-size: 13px;
+    color: #5C667A;
+    margin: 0;
+}
+
+
+/* =========================================
+   SUCCESS MESSAGE
+   ========================================= */
+
+/* Displays successful Add and Update operations */
+.author-success-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    background: #EDF7EF;
+    color: #27633A;
+    border: 1px solid #C5E1CD;
+    border-left: 4px solid #39834E;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   KEYBOARD FOCUS
+   ========================================= */
+
+/* Makes keyboard navigation visible */
+.popup-close:focus-visible,
+.popup-footer a:focus-visible,
+.popup-footer button:focus-visible {
+    outline: 3px solid #B79552;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* Adjusts the popup for mobile screens */
+@media (max-width: 600px) {
+
+    .popup-overlay {
+        padding: 12px;
+    }
+
+    .author-popup {
+        max-height: calc(100dvh - 24px);
+        border-radius: 10px;
+    }
+
+    .popup-header {
+        padding: 18px;
+    }
+
+    .popup-header h2 {
+        font-size: 22px;
+    }
+
+    .popup-body {
+        padding: 18px;
+    }
+
+    .author-form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 12px;
+    }
+
+    .popup-footer {
+        padding: 14px 18px;
+    }
+
+    .selected-author-card {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .book-count {
+        width: 100%;
+        padding: 10px 0 0;
+        border-left: none;
+        border-top: 1px solid #E6E0D4;
+    }
+}
+
+/* Respects reduced motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+
+    .author-popup {
+        animation: none;
+    }
+
+    .popup-overlay *,
+    .popup-overlay *::before,
+    .popup-overlay *::after {
+        transition: none;
+    }
+}
+/* Preserves the appearance of clickable directory actions */
+a.hero-cta,
+a.edit-button,
+a.books-button {
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Highlights the Add Author button */
+a.hero-cta:hover {
+    background: #C9AA6D;
+    color: #1B2842;
+}
+
+/* Highlights the Edit button */
+a.edit-button:hover {
+    background: #EDE6D6;
+    color: #80652F;
+}
+
+/* Highlights the Books button */
+a.books-button:hover {
+    background: #DCE6F5;
+    color: #1B2842;
+}
+
+
+/* =========================================
+   FULL AUTHOR DETAILS WEBPAGE
+   ========================================= */
+
+/* Arranges the details panels vertically */
+.author-details-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 24px;
+    padding-bottom: 32px;
+}
+
+/* Creates the white information panels */
+.details-panel {
+    background: #FFFFFF;
+    border: 1px solid #E6E0D4;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(27, 40, 66, 0.05);
+}
+
+/* Arranges section headings and read-only labels */
+.details-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* Styles the section headings */
+.details-section-heading h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #1B2842;
+    margin: 0;
+}
+
+/* Styles the section heading icons */
+.details-section-heading h2 i {
+    color: #B79552;
+    margin-right: 8px;
+}
+
+/* Creates the author information grid */
+.author-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Styles each read-only information field */
+.detail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px 16px;
+    background: #F8F9FB;
+    border: 1px solid #E6E0D4;
+    border-radius: 8px;
+}
+
+/* Styles the field labels */
+.detail-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #5C667A;
+}
+
+/* Styles the database values */
+.detail-field span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1B2842;
+    overflow-wrap: anywhere;
+}
+
+/* Styles the associated books description */
+.details-description {
+    color: #5C667A;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* Prevents the Show Details button from wrapping */
+a.books-button {
+    white-space: nowrap;
+}
+
+/* Adjusts the layout for tablets */
+@media (max-width: 900px) {
+
+    .author-information-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Adjusts the layout for mobile devices */
+@media (max-width: 600px) {
+
+    .author-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-panel {
+        padding: 16px;
+    }
+
+    .details-section-heading h2 {
+        font-size: 19px;
+    }
+}
