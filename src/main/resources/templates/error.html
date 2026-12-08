@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${status == 404 ? 'Page not found' : 'Something went wrong'} + ' | Book Partner Portal'">Error</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #FAF8F3; color: #1B2842;
+               min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
+        .wrap { text-align: center; max-width: 620px; width: 100%; animation: rise .6s ease both; }
+        .art { width: min(100%, 400px); height: auto; }
+        .code { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(4rem, 12vw, 6.5rem);
+                font-weight: 700; color: #7B3138; line-height: 1; margin-top: 6px; }
+        h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.3rem);
+             color: #1B2842; margin: 10px 0 12px; }
+        p { color: #5C667A; font-size: 1.05rem; line-height: 1.6; }
+        .path { display: inline-block; margin-top: 14px; padding: 4px 10px; border-radius: 6px;
+                background: #F4ECD8; color: #8A6D32; font-size: 13px; word-break: break-all; }
+        .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+        .btn { padding: 13px 22px; border-radius: 9px; font-weight: 600; font-size: 15px; text-decoration: none;
+               border: 1.5px solid #1B2842; transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(27,40,66,.14); }
+        .btn-solid { background: #1B2842; color: #fff; }
+        .btn-solid:hover { background: #243556; color: #fff; }
+        .btn-outline { background: #fff; color: #1B2842; }
+        .btn:focus-visible { outline: 3px solid #B79552; outline-offset: 3px; }
+        .badge { transform-origin: 285px 80px; animation: pop .5s .4s ease both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        @keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+        @media (prefers-reduced-motion: reduce) { .wrap, .badge { animation: none; } .btn { transition: none; } }
+
+/* smaller */
+.wrap { max-width: 540px; }
+.art { width: min(100%, 330px); }
+.code { font-size: clamp(3.4rem, 10vw, 5.2rem); }
+h1 { font-size: clamp(1.5rem, 3.5vw, 1.95rem); margin: 8px 0 10px; }
+p { font-size: .98rem; }
+.actions { margin-top: 22px; }
+.btn { padding: 10px 18px; font-size: 14px; }
+/* end smaller */</style>
+</head>
+<body>
+<main class="wrap" role="alert">
+    <svg class="art" viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="200" cy="120" r="108" fill="#EDE6D6"/>
+        <rect x="140" y="62" width="28" height="90" rx="3" fill="#1B2842"/>
+        <rect x="146" y="76" width="16" height="2.5" fill="#EDE6D6"/>
+        <rect x="146" y="136" width="16" height="2.5" fill="#EDE6D6"/>
+        <rect x="172" y="84" width="24" height="68" rx="3" fill="#7B3138"/>
+        <rect x="200" y="50" width="30" height="102" rx="3" fill="#B79552"/>
+        <rect x="206" y="66" width="18" height="2.5" fill="#FAF8F3"/>
+        <rect x="206" y="136" width="18" height="2.5" fill="#FAF8F3"/>
+        <rect x="234" y="76" width="22" height="76" rx="3" fill="#90A4C4"/>
+        <rect x="126" y="152" width="148" height="14" rx="2" fill="#B79552"/>
+        <rect x="118" y="166" width="164" height="14" rx="2" fill="#7B3138"/>
+        <rect x="108" y="180" width="184" height="14" rx="2" fill="#1B2842"/>
+        <line x1="60" y1="196" x2="340" y2="196" stroke="#B79552" stroke-width="2"/>
+        <g class="badge">
+            <circle cx="285" cy="80" r="34" fill="#FAF8F3" stroke="#1B2842" stroke-width="5"/>
+            <rect x="281" y="62" width="8" height="24" rx="3" fill="#1B2842"/>
+            <circle cx="285" cy="95" r="4.5" fill="#1B2842"/>
+        </g>
+    </svg>
+
+    <div class="code" th:text="${status}">500</div>
+    <h1 th:text="${status == 404 ? 'Page not found' : (status == 403 ? 'Access denied' : 'Something went wrong')}">Something went wrong</h1>
+    <p th:if="${status == 404}">This page isn't available yet, or the link is wrong. The module may still be under construction.</p>
+    <p th:if="${status == 403}">You don't have permission to open this page.</p>
+    <p th:unless="${status == 404 or status == 403}">An unexpected server error occurred. Please try again later.</p>
+    <span class="path" th:if="${path != null}" th:text="${path}">/example</span>
+
+    <div class="actions">
+        <a th:href="@{/}" class="btn btn-solid">Go to home</a>
+        <a href="javascript:history.back()" class="btn btn-outline">Go back</a>
+    </div>
+</main>
+</body>
+</html>

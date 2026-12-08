@@ -1,0 +1,56 @@
+/* ===== Portal enhancements (shared) ===== */
+
+/* Top progress bar */
+#pp-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: #B79552;
+    box-shadow: 0 0 8px rgba(183,149,82,.6); z-index: 10000; transition: width .5s ease, opacity .3s ease; }
+
+/* Loading overlay with spinner */
+#pp-loader { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px;
+    background: rgba(248,249,251,.82); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
+#pp-loader.show { opacity: 1; visibility: visible; }
+.pp-spinner { position: relative; width: 76px; height: 76px; }
+.pp-spinner::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 4px solid rgba(27,40,66,.12); border-top-color: #B79552; animation: pp-spin .9s linear infinite; }
+.pp-spinner svg { position: absolute; inset: 18px; width: 40px; height: 40px; }
+.pp-loader-text { font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; color: #1B2842; }
+@keyframes pp-spin { to { transform: rotate(360deg); } }
+
+/* Spinner inside a button after it is clicked */
+.pp-btn-loading { pointer-events: none; opacity: .85; }
+.pp-btn-loading::after { content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 8px;
+    vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent;
+    border-radius: 50%; animation: pp-spin .7s linear infinite; }
+
+/* Authors page: gentle entrance and hover effects */
+@keyframes pp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.breadcrumb-nav, .directory-heading, .statistics-section, .directory-panel { animation: pp-rise .55s ease both; }
+.directory-heading { animation-delay: .05s; }
+.statistics-section { animation-delay: .12s; }
+.directory-panel { animation-delay: .2s; }
+.stat-card { transition: transform .2s ease, box-shadow .2s ease; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(27,40,66,.10); }
+.author-table tbody tr { animation: pp-rise .4s ease both; transition: background-color .15s ease; }
+.author-table tbody tr:hover { background-color: rgba(183,149,82,.09); }
+.author-table tbody tr:nth-child(1) { animation-delay: .25s; }
+.author-table tbody tr:nth-child(2) { animation-delay: .30s; }
+.author-table tbody tr:nth-child(3) { animation-delay: .35s; }
+.author-table tbody tr:nth-child(4) { animation-delay: .40s; }
+.author-table tbody tr:nth-child(5) { animation-delay: .45s; }
+.author-table tbody tr:nth-child(6) { animation-delay: .50s; }
+.author-table tbody tr:nth-child(7) { animation-delay: .55s; }
+.author-table tbody tr:nth-child(8) { animation-delay: .60s; }
+.author-table tbody tr:nth-child(9) { animation-delay: .65s; }
+.author-table tbody tr:nth-child(10) { animation-delay: .70s; }
+.primary-button, .secondary-button, .page-button, .home-button { transition: transform .15s ease, filter .15s ease, box-shadow .15s ease; }
+.primary-button:not(:disabled):hover, .page-button:hover, .home-button:hover { transform: translateY(-1px); }
+.primary-button:not(:disabled):hover { filter: brightness(1.08); }
+.form-control:focus, .form-select:focus { border-color: #B79552; box-shadow: 0 0 0 .2rem rgba(183,149,82,.22); }
+a:focus-visible, button:focus-visible { outline: 3px solid #B79552; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .breadcrumb-nav, .directory-heading, .statistics-section, .directory-panel,
+    .author-table tbody tr, .pp-spinner::before, .pp-btn-loading::after { animation: none !important; }
+    * { transition: none !important; }
+}
