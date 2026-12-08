@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Job | Book Partner</title>
+
+    <link rel="stylesheet" th:href="@{/css/jobs.css}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" th:href="@{/jobs}">Book Partner</a>
+    <span>Jobs Management</span>
+</header>
+
+<main class="container">
+
+    <a class="back-link" th:href="@{/jobs}">
+        &larr; Back to All Jobs
+    </a>
+
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">JOB MANAGEMENT</p>
+            <h1>Add New Job</h1>
+            <p class="subtitle">
+                Create a new job designation.
+            </p>
+        </div>
+    </div>
+
+    <section class="panel form-panel">
+
+        <div class="alert error"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <form th:action="@{/jobs/add}"
+              th:object="${job}"
+              method="post">
+
+            <div class="form-group">
+
+                <label for="jobDesc">Job Designation</label>
+
+                <input type="text"
+                       id="jobDesc"
+                       th:field="*{jobDesc}"
+                       maxlength="50"
+                       placeholder="Enter job designation"
+                       required>
+
+                <small>Maximum 50 characters.</small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="minLvl">Minimum Level</label>
+
+                <input type="number"
+                       id="minLvl"
+                       th:field="*{minLvl}"
+                       min="10"
+                       max="250"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="maxLvl">Maximum Level</label>
+
+                <input type="number"
+                       id="maxLvl"
+                       th:field="*{maxLvl}"
+                       min="10"
+                       max="250"
+                       required>
+
+                <small>
+                    Levels must be between 10 and 250.
+                </small>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    Save Job
+                </button>
+
+                <a class="btn btn-secondary"
+                   th:href="@{/jobs}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>Book Partner | Jobs Module</footer>
+
+</body>
+</html>
