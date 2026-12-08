@@ -1,0 +1,689 @@
+/* Defines the common portal colour palette */
+:root {
+    --navy-primary: #1B2842;
+    --navy-hover: #243556;
+    --gold-accent: #B79552;
+    --cream-bg: #FAF8F3;
+    --surface-white: #FFFFFF;
+    --page-bg: #F8F9FB;
+    --border-subtle: #E6E0D4;
+    --text-dark: #1B2842;
+    --text-muted: #5C667A;
+}
+
+/* Applies consistent sizing to all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* Styles the entire webpage */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--page-bg);
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Removes default underline from links */
+a {
+    text-decoration: none;
+}
+
+/* ============================= */
+/* HEADER SECTION                */
+/* ============================= */
+
+/* Styles the navigation header */
+.page-header {
+    background-color: var(--navy-primary);
+    border-bottom: 3px solid var(--gold-accent);
+    padding: 18px 0;
+}
+
+/* Aligns header elements */
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Styles the portal name */
+.portal-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--surface-white);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Maintains the brand colour on hover */
+.portal-brand:hover {
+    color: var(--surface-white);
+}
+
+/* Styles the book icon */
+.portal-brand i {
+    color: var(--gold-accent);
+    font-size: 26px;
+}
+
+/* Styles the Back to Home button */
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 7px;
+    color: var(--surface-white);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* Highlights the home button on hover */
+.home-button:hover {
+    background-color: var(--gold-accent);
+    border-color: var(--gold-accent);
+    color: var(--navy-primary);
+}
+
+/* ============================= */
+/* MAIN CONTENT                  */
+/* ============================= */
+
+/* Defines the main content spacing */
+.main-content {
+    flex: 1;
+    padding-top: 28px;
+    padding-bottom: 40px;
+}
+
+/* Styles breadcrumb navigation */
+.breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+/* Styles the breadcrumb home link */
+.breadcrumb-nav a {
+    color: var(--text-muted);
+}
+
+/* Highlights the breadcrumb link */
+.breadcrumb-nav a:hover {
+    color: var(--navy-primary);
+}
+
+/* Styles the breadcrumb separator */
+.breadcrumb-nav i {
+    font-size: 10px;
+}
+
+/* Highlights the current webpage */
+.breadcrumb-nav span {
+    color: var(--navy-primary);
+    font-weight: 600;
+}
+
+/* Aligns the heading and Add Author button */
+.directory-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+/* Styles the module label */
+.section-kicker {
+    color: #92743C;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* Styles the main page title */
+.directory-heading h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy-primary);
+    margin: 7px 0 8px;
+}
+
+/* Styles the page description */
+.directory-heading p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin: 0;
+}
+
+/* ============================= */
+/* STATISTICS CARDS              */
+/* ============================= */
+
+/* Arranges the statistics cards */
+.statistics-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+/* Styles each statistics card */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(27, 40, 66, 0.04);
+}
+
+/* Styles the statistics icon container */
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F4ECD8;
+    color: #92743C;
+    border-radius: 10px;
+    font-size: 24px;
+}
+
+/* Styles the author count */
+.stat-number {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--navy-primary);
+}
+
+/* Styles the statistics description */
+.stat-label {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* ============================= */
+/* DIRECTORY PANEL               */
+/* ============================= */
+
+/* Styles the main table container */
+.directory-panel {
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 5px 24px rgba(27, 40, 66, 0.05);
+}
+
+/* ============================= */
+/* SEARCH AND FILTERS            */
+/* ============================= */
+
+/* Arranges the search and filter controls */
+.filter-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* Prevents filter fields from overflowing */
+.filter-field {
+    min-width: 0;
+}
+
+/* Styles the filter labels */
+.filter-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy-primary);
+}
+
+/* Positions the search icon */
+.search-wrapper {
+    position: relative;
+}
+
+/* Styles the search icon */
+.search-wrapper i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* Styles text inputs and dropdowns */
+.form-control,
+.form-select {
+    min-height: 43px;
+    border: 1px solid #D9DEE7;
+    border-radius: 7px;
+    background-color: var(--surface-white);
+    color: var(--text-dark);
+    font-size: 13px;
+}
+
+/* Creates space for the search icon */
+.search-wrapper .form-control {
+    padding-left: 38px;
+}
+
+/* Styles the focused input fields */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold-accent);
+    box-shadow: 0 0 0 3px rgba(183, 149, 82, 0.15);
+}
+
+/* Groups the Apply and Reset buttons */
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ============================= */
+/* BUTTON STYLING                */
+/* ============================= */
+
+/* Styles primary action buttons */
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 10px 18px;
+    border: 1px solid var(--navy-primary);
+    border-radius: 7px;
+    background-color: var(--navy-primary);
+    color: var(--surface-white);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+/* Highlights active primary buttons */
+.primary-button:not(:disabled):hover {
+    background-color: var(--navy-hover);
+    color: var(--surface-white);
+}
+
+/* Styles the Reset button */
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 10px 16px;
+    border: 1px solid #D9DEE7;
+    border-radius: 7px;
+    background-color: var(--surface-white);
+    color: var(--navy-primary);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Highlights the Reset button */
+.secondary-button:hover {
+    background-color: var(--cream-bg);
+    border-color: var(--gold-accent);
+    color: var(--navy-primary);
+}
+
+/* Styles temporarily unavailable buttons */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================= */
+/* AUTHOR TABLE                  */
+/* ============================= */
+
+/* Allows horizontal scrolling on smaller screens */
+.table-responsive {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+}
+
+/* Defines the author table layout */
+.author-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Styles the table header */
+.author-table thead {
+    background-color: var(--navy-primary);
+    color: var(--surface-white);
+}
+
+/* Styles individual column headings */
+.author-table th {
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Styles individual table cells */
+.author-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #E9ECF1;
+    vertical-align: middle;
+}
+
+/* Adds alternate row colours */
+.author-table tbody tr:nth-child(even) {
+    background-color: #F8F9FB;
+}
+
+/* Highlights the selected row on hover */
+.author-table tbody tr:hover {
+    background-color: #F4F0E7;
+}
+
+/* Removes the final row border */
+.author-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Styles the author ID */
+.author-id {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Highlights the author's full name */
+.author-name {
+    color: var(--navy-primary);
+    font-weight: 600;
+}
+
+/* ============================= */
+/* TABLE ACTION BUTTONS          */
+/* ============================= */
+
+/* Groups Edit and Books buttons */
+.row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Defines common action button styling */
+.edit-button,
+.books-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+/* Styles the Edit button */
+.edit-button {
+    border: 1px solid #DCCBA5;
+    background-color: #F4ECD8;
+    color: #80632E;
+}
+
+/* Highlights the enabled Edit button */
+.edit-button:not(:disabled):hover {
+    background-color: var(--gold-accent);
+    color: var(--navy-primary);
+}
+
+/* Styles the Books button */
+.books-button {
+    border: 1px solid #D6DFEE;
+    background-color: #E6EDF7;
+    color: #364E73;
+}
+
+/* Highlights the enabled Books button */
+.books-button:not(:disabled):hover {
+    background-color: var(--navy-primary);
+    color: var(--surface-white);
+}
+
+/* ============================= */
+/* EMPTY SEARCH RESULTS          */
+/* ============================= */
+
+/* Styles the empty result message */
+.author-table .empty-state {
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Styles the empty result icon */
+.empty-state i {
+    font-size: 30px;
+    color: var(--gold-accent);
+}
+
+/* Styles the empty result heading */
+.empty-state p {
+    margin: 12px 0 5px;
+    color: var(--navy-primary);
+    font-weight: 600;
+}
+
+/* Styles the empty result description */
+.empty-state span {
+    font-size: 13px;
+}
+
+/* ============================= */
+/* PAGINATION                    */
+/* ============================= */
+
+/* Aligns record count and pagination */
+.pagination-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 22px;
+}
+
+/* Styles the record count */
+.record-count {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Highlights record numbers */
+.record-count strong {
+    color: var(--navy-primary);
+    font-weight: 600;
+}
+
+/* Groups pagination buttons */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Styles individual pagination buttons */
+.page-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #D9DEE7;
+    border-radius: 6px;
+    background-color: var(--surface-white);
+    color: var(--navy-primary);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Highlights pagination buttons on hover */
+.page-button:hover {
+    background-color: var(--cream-bg);
+    border-color: var(--gold-accent);
+    color: var(--navy-primary);
+}
+
+/* Highlights the currently selected page */
+.page-button.active {
+    background-color: var(--navy-primary);
+    border-color: var(--navy-primary);
+    color: var(--surface-white);
+}
+
+/* ============================= */
+/* FOOTER                        */
+/* ============================= */
+
+/* Matches the homepage footer */
+.portal-footer {
+    background-color: var(--navy-primary);
+    color: var(--cream-bg);
+    text-align: center;
+    padding: 20px;
+    border-top: 3px solid var(--gold-accent);
+}
+
+/* Styles the footer text */
+.portal-footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Provides visible keyboard focus */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gold-accent);
+    outline-offset: 3px;
+}
+
+/* ============================= */
+/* RESPONSIVE DESIGN             */
+/* ============================= */
+
+/* Adjusts the layout for tablets */
+@media (max-width: 991px) {
+
+    /* Arranges filters into two columns */
+    .filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Reduces the directory panel spacing */
+    .directory-panel {
+        padding: 20px;
+    }
+}
+
+/* Adjusts the layout for mobile screens */
+@media (max-width: 576px) {
+
+    /* Reduces the portal name size */
+    .portal-brand {
+        font-size: 18px;
+    }
+
+    /* Reduces the home button size */
+    .home-button {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
+    /* Stacks the heading and button */
+    .directory-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Reduces the heading size */
+    .directory-heading h1 {
+        font-size: 28px;
+    }
+
+    /* Stacks the statistics cards */
+    .statistics-section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Stacks the search and filter fields */
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduces the panel padding */
+    .directory-panel {
+        padding: 14px;
+    }
+
+    /* Stacks the pagination section */
+    .pagination-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Reduces the footer text size */
+    .portal-footer p {
+        font-size: 12px;
+    }
+}
+
+/* Respects reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
