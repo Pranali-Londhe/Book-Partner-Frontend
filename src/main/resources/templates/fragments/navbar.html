@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar" class="navbar">
+  <div class="nav-brand">
+    <a th:href="@{/}">Book Partner Portal</a>
+  </div>
+  <div class="nav-links">
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/authors}">Authors</a>
+    <a th:href="@{/publishers}">Publishers</a>
+    <a th:href="@{/titles}">Titles</a>
+    <a th:href="@{/stores}">Stores</a>
+    <a th:href="@{/jobs}">Jobs</a>
+  </div>
+</nav>
+</body>
+</html>

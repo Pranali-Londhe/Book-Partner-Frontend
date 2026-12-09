@@ -1,10 +1,10 @@
 package com.cg.frontend.controller;
 
-import com.cg.frontend.dto.PageMetaDto;
-import com.cg.frontend.dto.PublisherDto;
-import com.cg.frontend.dto.PublisherTitleDto;
 import com.cg.frontend.service.PublisherService;
 
+import com.cg.frontend.dto.AssociatedBooksDto;
+import com.cg.frontend.dto.AuthorDto;
+import com.cg.frontend.dto.EmployeeDto;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -34,14 +34,14 @@ public class PublisherController {
         page = Math.max(page, 0);
         size = Math.max(size, 1);
 
-        List<PublisherDto> publishers;
-        PageMetaDto pageMeta;
+        List<AssociatedBooksDto.PublisherDto> publishers;
+        AuthorDto.PageMetaDto pageMeta;
 
         if (search != null && !search.isBlank()) {
 
             publishers = publisherService.searchPublishers(search);
 
-            pageMeta = new PageMetaDto();
+            pageMeta = new AuthorDto.PageMetaDto();
             pageMeta.setTotalElements(publishers.size());
             pageMeta.setTotalPages(publishers.isEmpty() ? 0 : 1);
             pageMeta.setNumber(0);
@@ -58,7 +58,7 @@ public class PublisherController {
         model.addAttribute("currentPage", page);
         model.addAttribute("pageSize", size);
         model.addAttribute("search", search);
-        model.addAttribute("newPublisher", new PublisherDto());
+        model.addAttribute("newPublisher", new AssociatedBooksDto.PublisherDto());
         model.addAttribute("pageTitle", "Publishers — Kartik's Module");
 
         return "publishers/list";
@@ -70,14 +70,14 @@ public class PublisherController {
             @PathVariable String pubId,
             Model model) {
 
-        PublisherDto publisher =
+        AssociatedBooksDto.PublisherDto publisher =
                 publisherService.getPublisherById(pubId);
 
         if (publisher == null) {
             return "redirect:/publishers";
         }
 
-        List<PublisherTitleDto> titles =
+        List<EmployeeDto.PublisherTitleDto> titles =
                 publisherService.getTitlesByPublisher(pubId);
 
         model.addAttribute("publisher", publisher);
@@ -94,7 +94,7 @@ public class PublisherController {
     // Create Publisher
     @PostMapping("/create")
     public String createPublisher(
-            @ModelAttribute PublisherDto publisher,
+            @ModelAttribute AssociatedBooksDto.PublisherDto publisher,
             RedirectAttributes ra) {
 
         String error = publisherService.createPublisher(publisher);
@@ -111,7 +111,7 @@ public class PublisherController {
     @PostMapping("/update/{pubId}")
     public String updatePublisher(
             @PathVariable String pubId,
-            @ModelAttribute PublisherDto publisher,
+            @ModelAttribute AssociatedBooksDto.PublisherDto publisher,
             RedirectAttributes ra) {
 
         publisher.setPubId(pubId);
