@@ -1,134 +1,291 @@
 <!DOCTYPE html>
-
-<!-- Defines the HTML document with Thymeleaf support -->
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 
 <head>
-    <!-- Displays the Book Partner logo in the browser tab -->
     <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
-
-    <!-- Defines character encoding -->
     <meta charset="UTF-8">
-
-    <!-- Makes the webpage responsive -->
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <!-- Defines the webpage title -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Store Directory</title>
 
-    <!-- Imports Bootstrap CSS -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- Bootstrap & Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Imports Bootstrap Icons -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Portal Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- Imports the common portal fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
-          rel="stylesheet">
-
-    <!-- Imports the existing author styles -->
+    <!-- Existing Portal & Directory Styles -->
     <link rel="stylesheet" th:href="@{/css/authors.css}">
-
-    <!-- Imports the common portal enhancements -->
     <link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
-
-    <!-- Imports the author enhancements -->
     <link rel="stylesheet" th:href="@{/css/authors-enhance.css}">
-
-    <!-- Imports the details and popup styles -->
     <link rel="stylesheet" th:href="@{/css/author-popup.css}">
 
-    <!-- Scoped styles for Store actions, search bar, and Create/Update popup -->
     <style>
-        .store-toolbar {
-            display: flex;
-            flex-wrap: wrap;
+        /* Gold "+ Add Store" Hero Button matching "+ Add Author" */
+        .btn-hero-gold {
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 18px;
+            gap: 7px;
+            background-color: #C8A44B;
+            border: 1px solid #C8A44B;
+            color: #162336;
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.18s ease, transform 0.12s ease;
         }
 
-        .store-search-box {
+        .btn-hero-gold:hover {
+            background-color: #B6923B;
+            border-color: #B6923B;
+            color: #101A29;
+        }
+
+        /* Main White Directory Card with Gold Top Accent */
+        .store-directory-card {
+            background: #ffffff;
+            border: 1px solid #E4E0D5;
+            border-top: 3px solid #C8A44B;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(22, 35, 54, 0.04);
+        }
+
+        /* Filter Controls Grid */
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 14px;
+            align-items: end;
+            margin-bottom: 22px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #2C3A4E;
+            margin-bottom: 6px;
+        }
+
+        .filter-input-wrap {
             position: relative;
-            width: 320px;
-            max-width: 100%;
         }
 
-        .store-search-box i {
+        .filter-input-wrap i {
             position: absolute;
             left: 12px;
             top: 50%;
             transform: translateY(-50%);
-            color: #6c757d;
-        }
-
-        .store-search-box input {
-            width: 100%;
-            padding: 8px 12px 8px 34px;
-            border: 1px solid #d5d0c3;
-            border-radius: 6px;
+            color: #6B7888;
             font-size: 0.9rem;
-            background-color: #ffffff;
         }
 
-        .store-search-box input:focus {
-            outline: none;
-            border-color: #26344E;
-            box-shadow: 0 0 0 3px rgba(38, 52, 78, 0.1);
-        }
-
-        .associated-books-table tbody tr.store-row {
-            cursor: pointer;
-            transition: background-color 0.15s ease;
-        }
-
-        .associated-books-table tbody tr.store-row:hover {
-            background-color: #f6f2e9;
-        }
-
-        .btn-store-primary {
-            background-color: #B79552;
-            border: 1px solid #B79552;
-            color: #1f2937;
-            font-weight: 600;
-            padding: 7px 15px;
+        .filter-control {
+            width: 100%;
+            height: 40px;
+            border: 1px solid #DCE1E8;
             border-radius: 6px;
+            background-color: #ffffff;
+            color: #1E293B;
             font-size: 0.88rem;
+            padding: 0 12px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .filter-input-wrap .filter-control {
+            padding-left: 35px;
+        }
+
+        .filter-control:focus {
+            outline: none;
+            border-color: #1E2D44;
+            box-shadow: 0 0 0 3px rgba(30, 45, 68, 0.08);
+        }
+
+        .filter-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-apply {
+            height: 40px;
+            padding: 0 18px;
+            background-color: #1B2B44;
+            border: 1px solid #1B2B44;
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             cursor: pointer;
+            transition: background-color 0.15s ease;
         }
 
-        .btn-store-primary:hover {
-            background-color: #a48342;
-            border-color: #a48342;
-            color: #111827;
+        .btn-apply:hover {
+            background-color: #132033;
         }
 
-        .btn-store-edit {
-            background-color: #26344E;
-            border: 1px solid #26344E;
-            color: #ffffff;
-            font-weight: 500;
-            padding: 4px 10px;
-            border-radius: 5px;
-            font-size: 0.8rem;
+        .btn-reset {
+            height: 40px;
+            padding: 0 16px;
+            background-color: #ffffff;
+            border: 1px solid #DCE1E8;
+            color: #334155;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
             cursor: pointer;
+            transition: background-color 0.15s ease;
         }
 
-        .btn-store-edit:hover {
-            background-color: #1b263b;
+        .btn-reset:hover {
+            background-color: #F8FAFC;
+            border-color: #CBD5E1;
+        }
+
+        /* Directory Table */
+        .directory-table-wrap {
+            border: 1px solid #E6E8EC;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .directory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .directory-table thead th {
+            background-color: #1B2B44;
             color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            padding: 13px 18px;
+            border: none;
+            white-space: nowrap;
         }
 
+        .directory-table tbody tr {
+            border-bottom: 1px solid #EDF0F4;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .directory-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .directory-table tbody tr:hover {
+            background-color: #FAF8F3;
+        }
+
+        .directory-table tbody td {
+            padding: 13px 18px;
+            font-size: 0.88rem;
+            color: #2D3748;
+            vertical-align: middle;
+        }
+
+        .id-cell {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #4A5568;
+            white-space: nowrap;
+        }
+
+        /* Store Name + 2-Letter Colored Initials Badge */
+        .entity-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .initials-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background-color: #1B2B44;
+        }
+
+        .entity-name {
+            font-weight: 600;
+            color: #1A202C;
+        }
+
+        .state-text {
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #2D3748;
+        }
+
+        /* Row Action Buttons matching "Edit" and "Show Details" */
+        .row-action-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-action-edit {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #FBF6E8;
+            border: 1px solid #EBD9A8;
+            color: #8A6819;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-action-edit:hover {
+            background-color: #F5EBD0;
+            color: #6E5110;
+        }
+
+        .btn-action-details {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #F1F5F9;
+            border: 1px solid #DCE3EC;
+            color: #2C4162;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-action-details:hover {
+            background-color: #E2E8F0;
+            color: #1B2B44;
+        }
+
+        /* Create / Update Popup Modal */
         .store-modal-backdrop {
             position: fixed;
             inset: 0;
@@ -147,7 +304,7 @@
         .store-modal-card {
             background: #FAF8F3;
             border: 1px solid #dfd9cc;
-            border-top: 4px solid #B79552;
+            border-top: 4px solid #C8A44B;
             border-radius: 10px;
             width: 100%;
             max-width: 540px;
@@ -156,7 +313,7 @@
         }
 
         .store-modal-header {
-            background: #26344E;
+            background: #1B2B44;
             color: #FAF8F3;
             padding: 16px 22px;
             display: flex;
@@ -198,16 +355,19 @@
             justify-content: flex-end;
             gap: 10px;
         }
-    </style>
 
+        @media (max-width: 900px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- Defines the full webpage header -->
+<!-- Hero Banner -->
 <section class="hero-section">
-
-    <!-- Displays animated floating pages using CSS -->
     <div class="floating-pages" aria-hidden="true">
         <span class="bp-page"></span>
         <span class="bp-page"></span>
@@ -220,93 +380,54 @@
         <span class="bp-page"></span>
     </div>
 
-    <!-- Contains the header content -->
     <div class="container">
-
-        <!-- Aligns the heading and logo -->
         <div class="row align-items-center">
-
-            <!-- Displays the left-side content -->
             <div class="col-md-9">
-
-                <!-- Displays the webpage heading -->
-                <h1 class="hero-title">
-                    Store Directory
-                </h1>
-
-                <!-- Displays the webpage description -->
+                <h1 class="hero-title">Store Directory</h1>
                 <p class="hero-subtitle">
-                    Explore partner store locations, add or update store records, and view associated discount schedules.
+                    Browse, search and manage store records.
                 </p>
 
-                <!-- Displays navigation buttons -->
                 <div class="hero-actions">
-
-                    <!-- Opens the Add Store modal -->
-                    <a href="#" class="hero-chip" onclick="openCreateModal(); return false;">
+                    <a href="#" class="btn-hero-gold" onclick="openCreateModal(); return false;">
                         <i class="bi bi-plus-lg"></i>
                         Add Store
                     </a>
-
-                    <!-- Returns to the homepage -->
                     <a th:href="@{/}" class="hero-chip">
                         <i class="bi bi-house-door"></i>
                         Back to Home
                     </a>
-
                 </div>
-
             </div>
 
-            <!-- Displays the common book emblem -->
             <div class="col-md-3 d-none d-md-flex book-emblem-wrap">
-
-                <!-- Defines the existing portal logo -->
                 <svg viewBox="0 12.2222 220 195.5556"
                      fill="none"
                      xmlns="http://www.w3.org/2000/svg"
                      aria-hidden="true">
-
                     <circle cx="110" cy="110" r="96" fill="#26344E" />
-
                     <rect x="64" y="64" width="18" height="68" rx="2" fill="#46618A" />
-
                     <rect x="68" y="74" width="10" height="2" fill="#90A4C4" />
-
                     <rect x="68" y="120" width="10" height="2" fill="#90A4C4" />
-
                     <rect x="85" y="72" width="18" height="60" rx="2" fill="#7B3138" />
-
                     <rect x="106" y="58" width="20" height="74" rx="2" fill="#B79552" />
-
                     <rect x="111" y="70" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
-
                     <rect x="111" y="118" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
-
                     <rect x="129" y="76" width="16" height="56" rx="2" fill="#90A4C4" />
-
                     <rect x="60" y="132" width="90" height="10" rx="2" fill="#B79552" />
-
                     <rect x="52" y="142" width="106" height="10" rx="2" fill="#7B3138" />
-
                     <rect x="46" y="152" width="118" height="10" rx="2" fill="#46618A" />
-
                     <line x1="28" y1="163" x2="192" y2="163" stroke="#B79552" stroke-width="1.5" />
-
                 </svg>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
-<!-- Defines the main webpage content -->
+<!-- Main Content -->
 <main class="container main-content author-details-page">
 
-    <!-- Displays flash success or error alerts -->
+    <!-- Flash Alerts -->
     <div th:if="${successMessage != null}"
          class="alert alert-success alert-dismissible fade show mb-4"
          role="alert">
@@ -321,129 +442,103 @@
         <span th:text="${errorMessage}"></span>
     </div>
 
-    <!-- Displays the store directory panel -->
-    <section class="details-panel">
+    <!-- Directory Card -->
+    <section class="store-directory-card">
 
-        <!-- Displays the directory heading -->
-        <div class="details-section-heading">
-
-            <h2>
-                <i class="bi bi-shop"></i>
-                Partner Stores
-            </h2>
-
-            <span class="read-only-label"
-                  th:text="${#lists.size(stores)} + ' Stores'">
-                0 Stores
-            </span>
-
-        </div>
-
-        <!-- Displays the directory description -->
-        <p class="details-description">
-            Click any store row to view associated discounts, or use the actions to add and update store records.
-        </p>
-
-        <!-- Displays search filter -->
-        <div class="store-toolbar">
-
-            <div class="store-search-box">
-                <i class="bi bi-search"></i>
-                <input type="text"
-                       id="storeSearch"
-                       placeholder="Filter by ID, name, city, or state..."
-                       onkeyup="filterStores()">
+        <!-- Search & Filter Bar -->
+        <div class="filter-grid">
+            <div class="filter-group">
+                <label for="storeSearch">Search Stores</label>
+                <div class="filter-input-wrap">
+                    <i class="bi bi-search"></i>
+                    <input type="text"
+                           id="storeSearch"
+                           class="filter-control"
+                           placeholder="Search by name or ID"
+                           onkeyup="applyFilters()">
+                </div>
             </div>
 
+            <div class="filter-group">
+                <label for="cityFilter">City</label>
+                <select id="cityFilter" class="filter-control" onchange="applyFilters()">
+                    <option value="">All Cities</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="stateFilter">State</label>
+                <select id="stateFilter" class="filter-control" onchange="applyFilters()">
+                    <option value="">All States</option>
+                </select>
+            </div>
+
+            <div class="filter-buttons">
+                <button type="button" class="btn-apply" onclick="applyFilters()">
+                    <i class="bi bi-funnel"></i> Apply
+                </button>
+                <button type="button" class="btn-reset" onclick="resetFilters()">
+                    Reset
+                </button>
+            </div>
         </div>
 
-        <!-- Displays the table when stores exist -->
-        <div class="books-table-wrapper"
-             th:unless="${#lists.isEmpty(stores)}">
-
-            <!-- Defines the stores table -->
-            <table class="associated-books-table" id="storesTable">
-
-                <!-- Defines the table headings -->
+        <!-- Stores Table -->
+        <div class="directory-table-wrap" th:unless="${#lists.isEmpty(stores)}">
+            <table class="directory-table" id="storesTable">
                 <thead>
-
                 <tr>
-
                     <th scope="col">Store ID</th>
-
                     <th scope="col">Store Name</th>
-
                     <th scope="col">Address</th>
-
                     <th scope="col">City</th>
-
                     <th scope="col">State</th>
-
                     <th scope="col">ZIP</th>
-
                     <th scope="col">Actions</th>
-
                 </tr>
-
                 </thead>
-
-                <!-- Displays the store records -->
                 <tbody>
-
-                <!-- Iterates through all stores -->
                 <tr class="store-row"
-                    th:each="s : ${stores}"
+                    th:each="s, iter : ${stores}"
                     th:data-id="${s.storId}"
+                    th:data-name="${s.storName}"
+                    th:data-city="${s.city != null ? s.city : ''}"
+                    th:data-state="${s.state != null ? s.state : ''}"
                     onclick="window.location.href='/stores/' + encodeURIComponent(this.dataset.id)">
 
-                    <!-- Displays stor_id -->
-                    <td class="book-id"
-                        th:text="${s.storId}">
-                    </td>
+                    <td class="id-cell" th:text="${s.storId}">7066</td>
 
-                    <!-- Displays stor_name -->
-                    <td class="book-title"
-                        th:text="${s.storName}">
-                    </td>
-
-                    <!-- Displays stor_address -->
-                    <td th:text="${s.storAddress != null && !s.storAddress.isBlank()
-                            ? s.storAddress : '-'}">
-                    </td>
-
-                    <!-- Displays city -->
-                    <td th:text="${s.city != null && !s.city.isBlank()
-                            ? s.city : '-'}">
-                    </td>
-
-                    <!-- Displays state -->
                     <td>
-
-                            <span class="book-type"
-                                  th:text="${s.state != null && !s.state.isBlank()
-                                  ? s.state : '-'}">
-                            </span>
-
+                        <div class="entity-cell">
+                                <span class="initials-badge"
+                                      th:data-index="${iter.index}"
+                                      th:data-name="${s.storName}">ST</span>
+                            <span class="entity-name" th:text="${s.storName}">Barnum's</span>
+                        </div>
                     </td>
 
-                    <!-- Displays zip -->
-                    <td th:text="${s.zip != null && !s.zip.isBlank()
-                            ? s.zip : '-'}">
+                    <td th:text="${s.storAddress != null && !s.storAddress.isBlank() ? s.storAddress : '-'}">
+                        567 Pasadena Ave.
                     </td>
 
-                    <!-- Displays row actions -->
+                    <td th:text="${s.city != null && !s.city.isBlank() ? s.city : '-'}">
+                        Tustin
+                    </td>
+
+                    <td class="state-text"
+                        th:text="${s.state != null && !s.state.isBlank() ? s.state : '-'}">
+                        CA
+                    </td>
+
+                    <td class="id-cell"
+                        th:text="${s.zip != null && !s.zip.isBlank() ? s.zip : '-'}">
+                        92789
+                    </td>
+
                     <td>
-
-                        <div class="d-flex align-items-center gap-2">
-
-                            <a th:href="@{/stores/{id}(id=${s.storId})}"
-                               class="royalty-badge text-decoration-none"
-                               onclick="event.stopPropagation();">
-                                View
-                            </a>
-
+                        <div class="row-action-group">
                             <button type="button"
-                                    class="btn-store-edit"
+                                    class="btn-action-edit"
                                     th:data-id="${s.storId}"
                                     th:data-name="${s.storName}"
                                     th:data-address="${s.storAddress}"
@@ -454,64 +549,48 @@
                                 <i class="bi bi-pencil-square"></i> Edit
                             </button>
 
+                            <a th:href="@{/stores/{id}(id=${s.storId})}"
+                               class="btn-action-details"
+                               onclick="event.stopPropagation();">
+                                <i class="bi bi-eye"></i> Show Details
+                            </a>
                         </div>
-
                     </td>
-
                 </tr>
-
                 </tbody>
-
             </table>
-
         </div>
 
-        <!-- Displays a message when no stores exist -->
-        <div class="books-empty-state"
-             th:if="${#lists.isEmpty(stores)}">
-
-            <!-- Displays the empty state icon -->
+        <!-- Empty State -->
+        <div class="books-empty-state" th:if="${#lists.isEmpty(stores)}">
             <i class="bi bi-shop"></i>
-
-            <!-- Displays the empty state heading -->
             <h3>No Stores Found</h3>
-
-            <!-- Displays the empty state description -->
-            <p>
-                No store records are currently available. Click Add Store in the header to create one.
-            </p>
-
+            <p>No store records are currently available. Click Add Store above to create one.</p>
         </div>
 
     </section>
 
 </main>
 
-<!-- Displays the common portal footer -->
+<!-- Footer -->
 <footer class="portal-footer">
-
     <p>Book Partner Portal | Capgemini Training Project</p>
-
 </footer>
 
 <!-- Create / Update Store Popup Modal -->
 <div class="store-modal-backdrop" id="storeModal" onclick="backdropClose(event)">
-
     <div class="store-modal-card">
-
         <div class="store-modal-header">
             <div>
-                <h3 id="modalTitle">Add New Store</h3>
+                <h3 id="modalTitle">Add Store</h3>
                 <small id="modalSubtitle">Enter details to create a new store record</small>
             </div>
             <button type="button" class="store-modal-close" onclick="closeModal()">&times;</button>
         </div>
 
         <form id="storeForm" method="post">
-
             <div class="store-modal-body">
                 <div class="row g-3">
-
                     <div class="col-md-6">
                         <label for="storId" class="form-label fw-semibold small">
                             Store ID <span class="text-danger">*</span>
@@ -586,7 +665,6 @@
                                pattern="\d{5}"
                                title="5 digits">
                     </div>
-
                 </div>
             </div>
 
@@ -594,23 +672,92 @@
                 <button type="button" class="btn btn-sm btn-outline-secondary" onclick="closeModal()">
                     Cancel
                 </button>
-                <button type="submit" class="btn-store-primary" id="submitBtn">
+                <button type="submit" class="btn-hero-gold" id="submitBtn">
                     Create Store
                 </button>
             </div>
-
         </form>
-
     </div>
-
 </div>
 
 <script>
     const modal = document.getElementById('storeModal');
     const form = document.getElementById('storeForm');
 
+    // Initialize 2-letter avatar badges and populate City / State dropdowns
+    document.addEventListener('DOMContentLoaded', () => {
+        const badgeColors = ['#1B2B44', '#4B688E', '#C8A44B', '#8B3A3A', '#5C6F82'];
+
+        document.querySelectorAll('.initials-badge').forEach(badge => {
+            const rawName = (badge.dataset.name || 'ST').trim();
+            const words = rawName.split(/\s+/).filter(Boolean);
+            let initials = 'ST';
+            if (words.length >= 2) {
+                initials = (words[0][0] + words[1][0]).toUpperCase();
+            } else if (words.length === 1) {
+                initials = words[0].substring(0, 2).toUpperCase();
+            }
+            badge.textContent = initials;
+
+            const idx = parseInt(badge.dataset.index || '0', 10);
+            badge.style.backgroundColor = badgeColors[idx % badgeColors.length];
+        });
+
+        const cities = new Set();
+        const states = new Set();
+
+        document.querySelectorAll('#storesTable tbody tr.store-row').forEach(row => {
+            const city = (row.dataset.city || '').trim();
+            const state = (row.dataset.state || '').trim();
+            if (city) cities.add(city);
+            if (state) states.add(state);
+        });
+
+        const citySelect = document.getElementById('cityFilter');
+        Array.from(cities).sort().forEach(city => {
+            const opt = document.createElement('option');
+            opt.value = city.toLowerCase();
+            opt.textContent = city;
+            citySelect.appendChild(opt);
+        });
+
+        const stateSelect = document.getElementById('stateFilter');
+        Array.from(states).sort().forEach(state => {
+            const opt = document.createElement('option');
+            opt.value = state.toLowerCase();
+            opt.textContent = state.toUpperCase();
+            stateSelect.appendChild(opt);
+        });
+    });
+
+    function applyFilters() {
+        const query = document.getElementById('storeSearch').value.trim().toLowerCase();
+        const selectedCity = document.getElementById('cityFilter').value.toLowerCase();
+        const selectedState = document.getElementById('stateFilter').value.toLowerCase();
+
+        document.querySelectorAll('#storesTable tbody tr.store-row').forEach(row => {
+            const id = (row.dataset.id || '').toLowerCase();
+            const name = (row.dataset.name || '').toLowerCase();
+            const city = (row.dataset.city || '').toLowerCase();
+            const state = (row.dataset.state || '').toLowerCase();
+
+            const matchesSearch = !query || id.includes(query) || name.includes(query);
+            const matchesCity = !selectedCity || city === selectedCity;
+            const matchesState = !selectedState || state === selectedState;
+
+            row.style.display = (matchesSearch && matchesCity && matchesState) ? '' : 'none';
+        });
+    }
+
+    function resetFilters() {
+        document.getElementById('storeSearch').value = '';
+        document.getElementById('cityFilter').value = '';
+        document.getElementById('stateFilter').value = '';
+        applyFilters();
+    }
+
     function openCreateModal() {
-        document.getElementById('modalTitle').innerText = 'Add New Store';
+        document.getElementById('modalTitle').innerText = 'Add Store';
         document.getElementById('modalSubtitle').innerText = 'Enter details to create a new store record';
         document.getElementById('submitBtn').innerText = 'Create Store';
         form.action = '/stores/create';
@@ -656,16 +803,7 @@
     function backdropClose(e) {
         if (e.target === modal) closeModal();
     }
-
-    function filterStores() {
-        const query = document.getElementById('storeSearch').value.toLowerCase();
-        const rows = document.querySelectorAll('#storesTable tbody tr');
-        rows.forEach(row => {
-            row.style.display = row.innerText.toLowerCase().includes(query) ? '' : 'none';
-        });
-    }
 </script>
 
 </body>
-
 </html>

@@ -7,11 +7,8 @@ import com.cg.frontend.dto.AuthorDto;
 // Imports the Associated Books DTO
 import com.cg.frontend.dto.AssociatedBooksDto;
 
-// Imports JSON tree handling
-import com.fasterxml.jackson.databind.JsonNode;
-
-// Imports JSON conversion functionality
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 // Imports HTTP response handling
 import org.springframework.http.ResponseEntity;
