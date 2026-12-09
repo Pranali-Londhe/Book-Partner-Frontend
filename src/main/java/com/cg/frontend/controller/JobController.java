@@ -28,17 +28,25 @@ public class JobController {
     public String listJobs(
             @RequestParam(defaultValue = "") String keyword,
             @RequestParam(defaultValue = "1") int page,
+            @RequestParam(required = false) Integer minLevel,
+            @RequestParam(required = false) Integer maxLevel,
             Model model) {
 
-        loadJobs(keyword, page, model);
+        loadJobs(keyword, page, minLevel, maxLevel, model);
 
         return "jobs/list";
     }
 
     // Load maximum 10 jobs per page
+    private void loadJobs(String keyword, int page, Model model) {
+        loadJobs(keyword, page, null, null, model);
+    }
+
     private void loadJobs(
             String keyword,
             int page,
+            Integer minLevel,
+            Integer maxLevel,
             Model model) {
 
         int pageSize = 10;
@@ -47,15 +55,39 @@ public class JobController {
 
         try {
 
-            if (keyword.isBlank()) {
-                jobs = jobService.getAllJobs();
-            } else {
-                jobs = jobService.searchJobs(keyword.trim());
-            }
+            jobs = jobService.getAllJobs();
 
         } catch (RestClientException ex) {
             model.addAttribute("error", getErrorMessage(ex));
         }
+
+                model.addAttribute("minLevels", jobs.stream()
+                .map(JobDto::getMinLvl)
+                .filter(java.util.Objects::nonNull)
+                .distinct().sorted().toList());
+
+        model.addAttribute("maxLevels", jobs.stream()
+                .map(JobDto::getMaxLvl)
+                .filter(java.util.Objects::nonNull)
+                .distinct().sorted().toList());
+
+        String term = keyword.trim().toLowerCase(java.util.Locale.ROOT);
+
+        jobs = jobs.stream()
+                .filter(j -> term.isEmpty()
+                        || String.valueOf(j.getJobId()).contains(term)
+                        || (j.getJobDesc() != null
+                        && j.getJobDesc().toLowerCase(java.util.Locale.ROOT).contains(term)))
+                .filter(j -> minLevel == null
+                        || (j.getMinLvl() != null
+                        && j.getMinLvl().intValue() == minLevel))
+                .filter(j -> maxLevel == null
+                        || (j.getMaxLvl() != null
+                        && j.getMaxLvl().intValue() == maxLevel))
+                .toList();
+
+        model.addAttribute("minLevel", minLevel);
+        model.addAttribute("maxLevel", maxLevel);
 
         int totalJobs = jobs.size();
 

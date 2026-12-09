@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html th:fragment="directoryLayout(popup)" xmlns:th="http://www.thymeleaf.org" lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Publisher Directory | Book Partner Portal</title>
@@ -15,6 +15,21 @@
     <link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
     <link rel="stylesheet" th:href="@{/css/authors-enhance.css}">
     <link rel="stylesheet" th:href="@{/css/author-popup.css}">
+<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+<link rel="stylesheet" th:href="@{/css/common-portal.css}">
+<style>
+body {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.hero-section {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+</style>
 </head>
 
 <body>
@@ -150,11 +165,11 @@
 
                     <td>
                         <div class="row-actions">
-                            <a th:href="@{/publishers/{id}(id=${publisher.pubId})}" class="books-button">
-                                <i class="bi bi-eye"></i> View Details
-                            </a>
                             <a th:href="@{/publishers/{id}/edit(id=${publisher.pubId})}" class="edit-button">
                                 <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a th:href="@{/publishers/{id}(id=${publisher.pubId})}" class="books-button">
+                                <i class="bi bi-eye"></i> Show Details
                             </a>
                         </div>
                     </td>
@@ -214,5 +229,5 @@
     <p>Book Partner Portal | Capgemini Training Project</p>
 </footer>
 
-</body>
+<th:block th:if="${popup != null}" th:replace="${popup}"></th:block></body>
 </html>

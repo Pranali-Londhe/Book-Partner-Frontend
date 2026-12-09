@@ -1,0 +1,472 @@
+/* Common Book Partner Portal styling */
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background-color: #F6F7F9;
+    color: #1B2842;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.directory-panel,
+.store-directory-card,
+.jobs-content .panel,
+.table-card,
+.details-panel,
+.detail-card {
+    background: #FFFFFF;
+    border: 1px solid #E6E0D4;
+    border-top: 3px solid #B79552;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(27,40,66,.06);
+}
+
+table thead th {
+    background: #1B2842 !important;
+    color: #FFFFFF !important;
+    border-bottom: 3px solid #B79552 !important;
+    font-size: 13px;
+    text-transform: none;
+}
+
+table tbody td {
+    padding: 16px !important;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+table tbody tr:nth-child(even) td {
+    background-color: #F6F7F9;
+}
+
+.author-popup,
+.store-modal-card,
+.job-popup-box,
+.modal-content {
+    background: #FFFFFF;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.22);
+}
+
+.popup-header,
+.store-modal-header,
+.job-modal .modal-header,
+.modal-header {
+    background: #1B2842 !important;
+    color: #FFFFFF !important;
+    border-bottom: 3px solid #B79552;
+    padding: 20px 24px;
+}
+
+.modal-header h2,
+.modal-header h5,
+.store-modal-header h2,
+.popup-header h2 {
+    color: #FFFFFF !important;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.popup-body,
+.store-modal-body,
+.modal-body {
+    padding: 24px;
+}
+
+.popup-footer,
+.store-modal-footer,
+.modal-footer {
+    background: #F8F9FC;
+    border-top: 1px solid #E2E6EC;
+    padding: 16px 24px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    border: 1px solid #D8DEE8;
+    border-radius: 7px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #B79552;
+    outline-color: #B79552;
+}
+
+.btn-primary,
+button.btn-primary {
+    background: #1B2842;
+    border-color: #1B2842;
+    color: #FFFFFF;
+}
+
+.btn-warning {
+    background: #B79552;
+    border-color: #B79552;
+    color: #1B2842;
+}
+
+.portal-footer,
+body > footer {
+    background: #1B2842;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 767px) {
+    .hero-title {
+        font-size: 28px;
+    }
+}
+/* Consistent directory action buttons */
+
+.edit-button,
+.books-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.edit-button {
+    background: #F5EDDB !important;
+    color: #92702D !important;
+    border: 1px solid #E6D5AF !important;
+}
+
+.books-button {
+    background: #E8EEF7 !important;
+    color: #243556 !important;
+    border: 1px solid #D5DFEE !important;
+}
+
+.edit-button:hover {
+    background: #EBDDBE !important;
+}
+
+.books-button:hover {
+    background: #D8E3F2 !important;
+}
+
+
+/* Common Add and Update popup design */
+
+.job-popup-overlay,
+.popup-overlay {
+    background: rgba(15,23,42,.55);
+    backdrop-filter: blur(3px);
+}
+
+.modal-backdrop.show {
+    opacity: .55;
+}
+
+.job-popup-box,
+.author-popup,
+.modal-content {
+    border: 1px solid #E2E6EC;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(27,40,66,.25);
+}
+
+.popup-header,
+.job-popup-box .modal-header,
+.modal-content .modal-header {
+    background: linear-gradient(135deg,#1B2842,#243556) !important;
+    border-bottom: 3px solid #B79552;
+    padding: 22px 26px;
+}
+
+.popup-header h2,
+.job-popup-box .modal-header h2,
+.modal-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #FFFFFF !important;
+}
+
+.popup-header p,
+.modal-header p {
+    color: #DCE3EE;
+    font-size: 13px;
+}
+
+.popup-field label,
+.form-group label,
+.modal-body .form-label {
+    color: #1B2842;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.popup-field .form-control,
+.job-popup-box .form-group input,
+.modal-body .form-control,
+.modal-body .form-select {
+    min-height: 43px;
+    border: 1px solid #D8DEE8;
+    border-radius: 7px;
+    font-size: 13px;
+    padding: 10px 12px;
+}
+
+.modal-body textarea.form-control {
+    min-height: 80px;
+}
+
+input[readonly],
+input:disabled {
+    background-color: #F4F2ED;
+    color: #5C667A;
+}
+
+.popup-footer,
+.modal-footer,
+.job-popup-box .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #E2E6EC;
+}
+
+.popup-footer button[type="submit"],
+.modal-footer button[type="submit"],
+.job-popup-box button[type="submit"] {
+    background: #1B2842 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #1B2842;
+    border-radius: 7px;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.popup-footer button[type="submit"]:hover,
+.modal-footer button[type="submit"]:hover,
+.job-popup-box button[type="submit"]:hover {
+    background: #30466C !important;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+
+/* Common details page styling */
+
+.details-panel,
+.detail-card,
+.details-card,
+.books-section,
+.stats-grid .stat-card,
+.details-grid .detail-item {
+    background: #FFFFFF;
+    border: 1px solid #E2E6EC;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(27,40,66,.05);
+}
+
+.details-panel,
+.detail-card,
+.books-section {
+    border-top: 3px solid #B79552;
+}
+
+.page-heading h1,
+.detail-header h1,
+.section-heading h2,
+.details-panel h2,
+.detail-card h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #1B2842;
+    font-weight: 700;
+}
+
+.details-grid {
+    gap: 16px;
+}
+
+.detail-item,
+.stat-card {
+    padding: 18px;
+}
+
+.detail-item span,
+.stat-card span {
+    color: #5C667A;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.detail-item strong,
+.stat-card strong {
+    color: #1B2842;
+    font-weight: 600;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid #D8DEE8;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #1B2842;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    background: #F5EDDB;
+    color: #1B2842;
+}
+
+.count-badge,
+.readonly-badge {
+    background: #F5EDDB;
+    color: #92702D;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.empty-state,
+.books-empty-state {
+    text-align: center;
+    padding: 32px;
+    color: #5C667A;
+}
+
+
+/* Jobs and Titles directory consistency */
+
+.jobs-content .filter-form,
+.title-directory-panel .filter-form {
+    margin-bottom: 24px;
+}
+
+.title-directory-panel {
+    width: 92% !important;
+    max-width: none !important;
+    margin: 20px auto !important;
+    padding: 24px !important;
+    background: #FFFFFF;
+    border: 1px solid #E2E6EC;
+    border-top: 3px solid #B79552;
+    border-radius: 12px;
+}
+
+.title-directory-panel .table-card {
+    border-top: 0;
+    box-shadow: none;
+}
+
+.jobs-content table,
+.title-directory-panel table {
+    font-family: 'Inter', Arial, sans-serif;
+    color: #1B2842;
+}
+
+.jobs-content .edit-button,
+.jobs-content .books-button,
+.title-directory-panel .edit-button,
+.title-directory-panel .books-button {
+    font-family: 'Inter', Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    gap: 6px;
+}
+
+.jobs-content .search-wrapper input,
+.title-directory-panel .search-wrapper input {
+    background: #FFFFFF;
+    min-height: 43px;
+}
+
+
+/* Consistent directory typography */
+body,
+button,
+input,
+select,
+textarea,
+label,
+table,
+th,
+td,
+a,
+.form-control,
+.form-select,
+.form-label,
+.badge,
+.mono,
+.title-id-preview,
+.prefix-badge,
+.pagination,
+.page-link {
+    font-family: 'Inter', Arial, sans-serif !important;
+}
+
+.hero-title,
+.modal-title,
+.popup-header h2 {
+    font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+table th {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+}
+
+table td {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: #1B2842 !important;
+}
+
+table td strong,
+.job-link {
+    font-weight: 600 !important;
+}
+
+.filter-field label,
+.filter-form input,
+.filter-form select,
+.primary-button,
+.secondary-button,
+.edit-button,
+.books-button {
+    font-size: 13px !important;
+}
+
+.hero-section > .container {
+    width: 92% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+}
+
+.hero-section .book-emblem-wrap {
+    margin-right: 0 !important;
+}
+

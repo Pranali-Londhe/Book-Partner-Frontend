@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add New Publisher | Book Partner Portal</title>
@@ -13,11 +13,13 @@
 
     <link rel="stylesheet" th:href="@{/css/authors.css}">
     <link rel="stylesheet" th:href="@{/css/author-popup.css}">
+<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+<link rel="stylesheet" th:href="@{/css/common-portal.css}">
 </head>
 
-<body>
+<body><th:block th:replace="~{publishers/list :: directoryLayout(~{::popup})}">
 
-<section class="popup-overlay">
+<section th:fragment="popup" class="popup-overlay">
     <div class="author-popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 
         <header class="popup-header">
@@ -106,5 +108,5 @@
     </div>
 </section>
 
-</body>
+</th:block></body>
 </html>
