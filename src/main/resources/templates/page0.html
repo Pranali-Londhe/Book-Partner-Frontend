@@ -2,6 +2,8 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 
 <head>
+	<!-- Displays the Book Partner logo in the browser tab -->
+<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title th:text="${pageTitle != null ? pageTitle : 'Book Partner Portal'}">Book Partner Portal</title>
@@ -583,7 +585,7 @@ body { background-color: #F8F9FB; }
                     <a th:href="@{/publishers}" class="member-card" style="--card-accent: #46618A;">
                         <div>
                             <div class="member-photo-wrap" data-initials="A">
-                                <img th:src="@{/images/team/afzal.jpg}" alt="Afzal" class="member-photo"  onerror="this.hidden=true; this.style.display='none';" />
+                                <img th:src="@{/images/team/afzal.jpeg}" alt="Afzal" class="member-photo"  onerror="this.hidden=true; this.style.display='none';" />
                             </div>
                             <div class="member-name">Afzal</div>
                             <div class="member-module">Manage publisher records</div>

@@ -4,6 +4,9 @@ package com.cg.frontend.service;
 // Imports the Author DTO
 import com.cg.frontend.dto.AuthorDto;
 
+// Imports the Associated Books DTO
+import com.cg.frontend.dto.AssociatedBooksDto;
+
 // Imports JSON tree handling
 import com.fasterxml.jackson.databind.JsonNode;
 
@@ -235,5 +238,99 @@ public class AuthorService {
     }
 
 
+    // PAGE 4: VIEW ASSOCIATED BOOKS
+
+    // Retrieves associated books as raw JSON
+    public ResponseEntity<String> getAssociatedBooks(
+            String auId) {
+
+        // Checks whether the author exists
+        getAuthorById(auId);
+
+        // Sends a GET request
+        return restClient.get()
+
+                // Builds the associated books API URL
+                .uri(uriBuilder -> uriBuilder
+
+                        // Specifies the search endpoint
+                        .path("/titleauthors/search/findByAuId")
+
+                        // Specifies the selected author ID
+                        .queryParam("auId", auId)
+
+                        // Selects the associated books projection
+                        .queryParam("projection", "associatedBooks")
+
+                        // Builds the final URL
+                        .build())
+
+                // Retrieves the backend response
+                .retrieve()
+
+                // Returns the associated books JSON
+                .toEntity(String.class);
+    }
+
+
+    // Converts associated books JSON into a list
+    public List<AssociatedBooksDto> getAssociatedBookList(
+            String auId) {
+
+        // Creates an empty list for associated books
+        List<AssociatedBooksDto> books = new ArrayList<>();
+
+        // Retrieves the associated books JSON
+        JsonNode response = restClient.get()
+
+                // Builds the associated books API URL
+                .uri(uriBuilder -> uriBuilder
+
+                        // Specifies the search endpoint
+                        .path("/titleauthors/search/findByAuId")
+
+                        // Specifies the selected author ID
+                        .queryParam("auId", auId)
+
+                        // Selects the associated books projection
+                        .queryParam("projection", "associatedBooks")
+
+                        // Builds the final URL
+                        .build())
+
+                // Retrieves the backend response
+                .retrieve()
+
+                // Converts the response into a JSON tree
+                .body(JsonNode.class);
+
+        // Checks whether the response is empty
+        if (response == null) {
+
+            // Reports an unexpected empty response
+            throw new IllegalStateException(
+                    "Associated books response was not received");
+        }
+
+        // Extracts the associated books array
+        JsonNode records = response
+                .path("_embedded")
+                .path("titleauthors");
+
+        // Iterates through each associated book
+        for (JsonNode record : records) {
+
+            // Converts JSON into AssociatedBooksDto
+            AssociatedBooksDto book =
+                    objectMapper.convertValue(
+                            record, AssociatedBooksDto.class);
+
+            // Adds the book to the list
+            books.add(book);
+        }
+
+        // Returns the associated books
+        return books;
+    }
 
 } // End of AuthorService
