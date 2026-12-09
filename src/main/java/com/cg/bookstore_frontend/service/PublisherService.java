@@ -90,7 +90,7 @@ public class PublisherService {
     // Search publishers
     public List<PublisherDto> searchPublishers(String query) {
         try {
-            String url = baseUrl + "/publishers?page=0&size=100";
+            String url = baseUrl + "/publishers?page=0&size=200";
             String rawJson = restClient.get()
                     .uri(url)
                     .retrieve()
@@ -165,7 +165,7 @@ public class PublisherService {
                 .orElse(null);
     }
 
-    // Get titles belonging to a publisher (with fallback across search endpoint variants)
+    // Get titles belonging to a publisher
     public List<PublisherTitleDto> getTitlesByPublisher(String pubId) {
         String cleanId = pubId != null ? pubId.trim() : "";
         String[] searchPaths = {
@@ -191,11 +191,9 @@ public class PublisherService {
                     return parseTitlesFromJson(rawJson, null);
                 }
             } catch (Exception ignored) {
-                // Try next search endpoint variant
             }
         }
 
-        // Final fallback: fetch all titles and filter by pubId if no search endpoint exists
         try {
             String rawJson = restClient.get()
                     .uri(baseUrl + "/titles?page=0&size=200")

@@ -83,6 +83,7 @@ public class PublisherController {
         if (!model.containsAttribute("publisher")) {
             model.addAttribute("publisher", new PublisherDto());
         }
+        listPublishers(null, 0, 10, model);
         return "publishers/add";
     }
 
@@ -93,7 +94,8 @@ public class PublisherController {
         String error = publisherService.createPublisher(publisher);
         if (error != null) {
             model.addAttribute("error", error);
-            return "publishers/add";
+            listPublishers(null, 0, 10, model);
+        return "publishers/add";
         }
         redirectAttributes.addFlashAttribute("success", "Publisher added successfully!");
         return "redirect:/publishers";
@@ -110,6 +112,7 @@ public class PublisherController {
             return "redirect:/publishers";
         }
         model.addAttribute("publisher", publisher);
+        listPublishers(null, 0, 10, model);
         return "publishers/edit";
     }
 
@@ -122,7 +125,8 @@ public class PublisherController {
         String error = publisherService.updatePublisher(id, publisher);
         if (error != null) {
             model.addAttribute("error", error);
-            return "publishers/edit";
+            listPublishers(null, 0, 10, model);
+        return "publishers/edit";
         }
         redirectAttributes.addFlashAttribute("success", "Publisher updated successfully!");
         return "redirect:/publishers";

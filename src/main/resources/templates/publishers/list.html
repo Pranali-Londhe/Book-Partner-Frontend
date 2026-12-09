@@ -2,7 +2,6 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Publisher Directory | Book Partner Portal</title>
@@ -15,9 +14,24 @@
     <link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
     <link rel="stylesheet" th:href="@{/css/authors-enhance.css}">
     <link rel="stylesheet" th:href="@{/css/author-popup.css}">
+    <link rel="stylesheet" th:href="@{/css/common-portal.css}">
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <style>
+        body {
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .hero-section {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            box-sizing: border-box;
+        }
+    </style>
 </head>
 
-<body>
+<body th:fragment="directoryLayout(popup)">
 
 <!-- Animated Hero Banner -->
 <section class="hero-section">
@@ -150,11 +164,11 @@
 
                     <td>
                         <div class="row-actions">
-                            <a th:href="@{/publishers/{id}(id=${publisher.pubId})}" class="books-button">
-                                <i class="bi bi-eye"></i> View Details
-                            </a>
                             <a th:href="@{/publishers/{id}/edit(id=${publisher.pubId})}" class="edit-button">
                                 <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a th:href="@{/publishers/{id}(id=${publisher.pubId})}" class="books-button">
+                                <i class="bi bi-eye"></i> Show Details
                             </a>
                         </div>
                     </td>
@@ -183,21 +197,18 @@
                  aria-label="Publisher pages"
                  th:if="${totalPages != null and totalPages > 1}">
 
-                <!-- Back / Previous Button -->
                 <a th:if="${currentPage > 0}"
                    th:href="@{/publishers(page=${currentPage - 1}, keyword=${keyword})}"
                    class="page-button">
                     <i class="bi bi-chevron-left"></i> Back
                 </a>
 
-                <!-- Numbered Page Buttons (1, 2, 3...) -->
                 <a th:each="pageIdx : ${#numbers.sequence(0, totalPages - 1)}"
                    th:href="@{/publishers(page=${pageIdx}, keyword=${keyword})}"
                    th:class="${pageIdx == currentPage ? 'page-button active' : 'page-button'}"
                    th:text="${pageIdx + 1}">
                 </a>
 
-                <!-- Next Button -->
                 <a th:if="${currentPage + 1 < totalPages}"
                    th:href="@{/publishers(page=${currentPage + 1}, keyword=${keyword})}"
                    class="page-button">
@@ -210,9 +221,13 @@
 
 </main>
 
-<footer class="portal-footer">
-    <p>Book Partner Portal | Capgemini Training Project</p>
-</footer>
+<!-- Shared Footer Fragment -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- Popup Slot (active only when called by add.html / edit.html) -->
+<th:block th:if="${popup != null}">
+    <th:block th:replace="${popup}"></th:block>
+</th:block>
 
 </body>
 </html>
