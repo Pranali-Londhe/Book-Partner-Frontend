@@ -10,5 +10,4 @@ public class BookstoreFrontendApplication {
 		SpringApplication.run(BookstoreFrontendApplication.class, args);
 	}
 
-
 }
