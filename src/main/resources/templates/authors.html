@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<!-- Defines the HTML document with Thymeleaf support -->
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:fragment="directoryLayout(popup)">
+
+<head>
+    <!-- Displays the Book Partner logo in the browser tab -->
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+
+    <!-- Defines character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sets the webpage title -->
+    <title th:text="${pageTitle}">Author Directory</title>
+
+    <!-- Imports Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Imports Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Imports the same fonts used on the homepage -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Imports the author-specific CSS file -->
+    <link rel="stylesheet" th:href="@{/css/authors.css}">
+
+    <link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
+
+    <link rel="stylesheet" th:href="@{/css/authors-enhance.css}">
+
+<link rel="stylesheet" th:href="@{/css/author-popup.css}">
+</head>
+
+<body>
+
+<!-- Header section -->
+<section class="hero-section">
+<!-- Floating pages using CSS only -->
+<div class="floating-pages" aria-hidden="true">
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+</div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-9">
+
+
+                <h1 class="hero-title">Author Directory</h1>
+                <p class="hero-subtitle">Browse, search and manage author records.</p>
+                <div class="hero-actions">
+                    <a th:href="@{/authors/add}" class="hero-cta"><i class="bi bi-plus-lg"></i> Add Author</a>
+                    <a th:href="@{/}" class="hero-chip"><i class="bi bi-house-door"></i> Back to Home</a>
+                </div>
+            </div>
+            <div class="col-md-3 d-none d-md-flex book-emblem-wrap">
+                <svg viewBox="0 12.2222 220 195.5556" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="110" cy="110" r="96" fill="#26344E" />
+                    <rect x="64" y="64" width="18" height="68" rx="2" fill="#46618A" />
+                    <rect x="68" y="74" width="10" height="2" fill="#90A4C4" />
+                    <rect x="68" y="120" width="10" height="2" fill="#90A4C4" />
+                    <rect x="85" y="72" width="18" height="60" rx="2" fill="#7B3138" />
+                    <rect x="106" y="58" width="20" height="74" rx="2" fill="#B79552" />
+                    <rect x="111" y="70" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+                    <rect x="111" y="118" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+                    <rect x="129" y="76" width="16" height="56" rx="2" fill="#90A4C4" />
+                    <rect x="60" y="132" width="90" height="10" rx="2" fill="#B79552" />
+                    <rect x="52" y="142" width="106" height="10" rx="2" fill="#7B3138" />
+                    <rect x="46" y="152" width="118" height="10" rx="2" fill="#46618A" />
+                    <line x1="28" y1="163" x2="192" y2="163" stroke="#B79552" stroke-width="1.5" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main webpage content -->
+<main class="container main-content">
+
+    <!-- Breadcrumb navigation -->
+
+
+    <!-- Page heading section -->
+
+
+    <!-- Displays the total author count -->
+
+
+    <!-- Main author table panel -->
+        <!-- Displays successful Add and Update operations -->
+    <div class="author-success-message"
+         role="status"
+         th:if="${successMessage != null}">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        <span th:text="${successMessage}"></span>
+
+    </div>
+<section class="directory-panel">
+
+        <!-- Search and filter form -->
+        <form th:action="@{/authors}"
+              method="get"
+              class="filter-form">
+
+            <!-- Search input section -->
+            <div class="filter-field search-field">
+
+                <!-- Search input label -->
+                <label for="search">Search Authors</label>
+
+                <!-- Search input container -->
+                <div class="search-wrapper">
+
+                    <!-- Displays the search icon -->
+                    <i class="bi bi-search"></i>
+
+                    <!-- Accepts author name or ID -->
+                    <input type="text"
+                           id="search"
+                           name="search"
+                           class="form-control"
+                           placeholder="Search by name or ID"
+                           th:value="${search}">
+
+                </div>
+
+            </div>
+
+            <!-- City filter section -->
+            <div class="filter-field">
+
+                <!-- City dropdown label -->
+                <label for="city">City</label>
+
+                <!-- Displays available cities -->
+                <select id="city"
+                        name="city"
+                        class="form-select">
+
+                    <!-- Default city option -->
+                    <option value="">All Cities</option>
+
+                    <!-- Generates options from database records -->
+                    <option th:each="city : ${cities}"
+                            th:value="${city}"
+                            th:text="${city}"
+                            th:selected="${city == selectedCity}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- State filter section -->
+            <div class="filter-field">
+
+                <!-- State dropdown label -->
+                <label for="state">State</label>
+
+                <!-- Displays available states -->
+                <select id="state"
+                        name="state"
+                        class="form-select">
+
+                    <!-- Default state option -->
+                    <option value="">All States</option>
+
+                    <!-- Generates options from database records -->
+                    <option th:each="state : ${states}"
+                            th:value="${state}"
+                            th:text="${state}"
+                            th:selected="${state == selectedState}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Filter action buttons -->
+            <div class="filter-actions">
+
+                <!-- Submits search and filter parameters -->
+                <button type="submit" class="primary-button">
+
+                    <!-- Displays the filter icon -->
+                    <i class="bi bi-funnel"></i>
+
+                    Apply
+
+                </button>
+
+                <!-- Clears all search and filter parameters -->
+                <a th:href="@{/authors}" class="secondary-button">
+                    Reset
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- Responsive table container -->
+        <div class="table-responsive">
+
+            <!-- Author records table -->
+            <table class="author-table">
+
+                <!-- Table headings -->
+                <thead>
+
+                <tr>
+                    <th scope="col">Author ID</th>
+                    <th scope="col">Author Name</th>
+                    <th scope="col">City</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Actions</th>
+                </tr>
+
+                </thead>
+
+                <!-- Table body -->
+                <tbody>
+
+                <!-- Creates one row for each author -->
+                <tr th:each="author : ${authors}">
+
+                    <!-- Displays the author ID -->
+                    <td class="author-id"
+                        th:text="${author.auId()}">
+                    </td>
+
+                    <!-- Combines first name and last name -->
+                    <td class="author-name">
+    <div class="name-wrap">
+
+        <!-- Generates author initials using Thymeleaf -->
+        <span class="ini"
+              aria-hidden="true"
+              th:text="${#strings.toUpperCase(
+                  #strings.substring(author.auFname().trim(),0,1)
+                  + #strings.substring(author.auLname().trim(),0,1))}">
+        </span>
+
+        <!-- Displays the full author name -->
+        <span th:text="${author.auFname() + ' ' + author.auLname()}">
+        </span>
+
+    </div>
+</td>
+
+                    <!-- Displays the city -->
+                    <td th:text="${author.city() != null ? author.city() : '—'}">
+                    </td>
+
+                    <!-- Displays the state -->
+                    <td th:text="${author.state() != null ? author.state() : '—'}">
+                    </td>
+
+                    <!-- Displays available author actions -->
+                    <td>
+
+                        <!-- Groups the action buttons -->
+                        <div class="row-actions">
+
+                            <!-- Opens the Update Author popup -->
+                            <a th:href="@{/authors/{id}/edit(id=${author.auId()})}" class="edit-button">
+
+                                <!-- Displays the edit icon -->
+                                <i class="bi bi-pencil-square"></i>
+
+                                Edit
+
+                            </a>
+
+                            <!-- Opens the Author Details webpage -->
+                            <a th:href="@{/authors/{id}/books/view(id=${author.auId()})}" class="books-button">
+
+                                <!-- Displays the book icon -->
+                                <i class="bi bi-eye"></i> Show Details
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                <!-- Displays a message when no authors match -->
+                <tr th:if="${#lists.isEmpty(authors)}">
+
+                    <!-- Spans all five columns -->
+                    <td colspan="5" class="empty-state">
+
+                        <!-- Displays the empty search icon -->
+                        <i class="bi bi-search"></i>
+
+                        <!-- Displays the empty result message -->
+                        <p>No matching authors found.</p>
+
+                        <!-- Suggests clearing the filters -->
+                        <span>Try another search or reset the filters.</span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Pagination section -->
+        <div class="pagination-section">
+
+            <!-- Displays the current record range -->
+            <div class="record-count">
+
+                Showing
+
+                <!-- Displays the first record number -->
+                <strong th:text="${startRecord}">0</strong>
+
+                –
+
+                <!-- Displays the last record number -->
+                <strong th:text="${endRecord}">0</strong>
+
+                of
+
+                <!-- Displays the matching record count -->
+                <strong th:text="${filteredCount}">0</strong>
+
+                authors
+
+            </div>
+
+            <!-- Displays pagination when multiple pages exist -->
+            <nav class="pagination-controls"
+                 aria-label="Author pages"
+                 th:if="${totalPages > 1}">
+
+                <!-- Navigates to the previous page -->
+                <a th:if="${currentPage > 1}"
+                   th:href="@{/authors(page=${currentPage - 1},search=${search},city=${selectedCity},state=${selectedState})}"
+                   class="page-button"
+                   aria-label="Previous page">
+
+                    <i class="bi bi-chevron-left"></i>
+
+                </a>
+
+                <!-- Generates individual page numbers -->
+                <a th:each="pageNumber : ${#numbers.sequence(1,totalPages)}"
+                   th:href="@{/authors(page=${pageNumber},search=${search},city=${selectedCity},state=${selectedState})}"
+                   th:class="${pageNumber == currentPage ? 'page-button active' : 'page-button'}"
+                   th:attr="aria-current=${pageNumber == currentPage ? 'page' : null}"
+                   th:text="${pageNumber}">
+
+                </a>
+
+                <!-- Navigates to the next page -->
+                <a th:if="${currentPage < totalPages}"
+                   th:href="@{/authors(page=${currentPage + 1},search=${search},city=${selectedCity},state=${selectedState})}"
+                   class="page-button"
+                   aria-label="Next page">
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Common portal footer -->
+<footer class="portal-footer">
+
+    <!-- Displays the project information -->
+    <p>Book Partner Portal | Capgemini Training Project</p>
+
+</footer>
+
+<!-- Displays the selected popup when requested -->
+<th:block th:if="${popup != null}">
+    <th:block th:replace="${popup}"></th:block>
+</th:block>
+
+</body>
+
+</html>
