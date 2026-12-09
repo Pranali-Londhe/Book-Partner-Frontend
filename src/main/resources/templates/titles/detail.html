@@ -1,788 +1,303 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${pageTitle}">Title Detail</title>
+    
+    
+    
 
-    <title th:text="${pageTitle != null ? pageTitle : 'Title Detail'}">Title Detail</title>
 
-    <!-- Bootstrap -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
 
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
-          rel="stylesheet" />
 
-    <!-- Shared portal styles -->
-    <link rel="stylesheet" th:href="@{/css/style.css}" />
-    <link rel="stylesheet" th:href="@{/css/portal-enhance.css}" />
-    <link rel="stylesheet" th:href="@{/css/authors.css}" />
-    <link rel="stylesheet" th:href="@{/css/authors-enhance.css}" />
-    <link rel="stylesheet" th:href="@{/css/titles-enhance.css}" />
-    <style>
-        :root {
-            --title-primary: #d97706;
-            --title-primary-dark: #92400e;
-            --title-heading: #1e293b;
-            --title-muted: #64748b;
-            --title-border: #e8edf3;
-            --title-background: #f5f7fa;
-            --title-card: #ffffff;
-        }
 
-        * {
-            box-sizing: border-box;
-        }
 
-        body {
-            background: var(--title-background);
-            color: var(--title-heading);
-            font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-        }
 
-        /* Hero section */
-        .title-detail-hero {
-            position: relative;
-            overflow: hidden;
-            padding: 36px 0 38px;
-            color: #ffffff;
-            background:
-                    radial-gradient(circle at 85% 45%, rgba(217, 119, 6, .28), transparent 32%),
-                    linear-gradient(120deg, #172033 0%, #26364d 55%, #57370d 100%);
-        }
 
-        .title-detail-hero::after {
-            content: "";
-            position: absolute;
-            width: 280px;
-            height: 280px;
-            right: 8%;
-            top: -170px;
-            border: 1px solid rgba(255, 255, 255, .12);
-            border-radius: 50%;
-            pointer-events: none;
-        }
 
-        .title-detail-hero .container-fluid {
-            position: relative;
-            z-index: 1;
-        }
+<link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/authors.css}">
+<link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
+<link rel="stylesheet" th:href="@{/css/authors-enhance.css}">
+<link rel="stylesheet" th:href="@{/css/author-popup.css}">
+<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
 
-        .title-detail-hero .breadcrumb {
-            font-size: 13px;
-        }
 
-        .title-detail-hero .breadcrumb-item + .breadcrumb-item::before {
-            color: rgba(255, 255, 255, .5);
-        }
 
-        .title-detail-hero .breadcrumb-item a {
-            color: rgba(255, 255, 255, .7);
-            text-decoration: none;
-        }
 
-        .title-detail-hero .breadcrumb-item a:hover {
-            color: #ffffff;
-        }
 
-        .title-detail-hero .breadcrumb-item.active {
-            color: #ffffff;
-        }
-
-        .title-avatar {
-            width: 76px;
-            height: 76px;
-            min-width: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 20px;
-            background: linear-gradient(145deg, #f59e0b, #b45309);
-            color: #ffffff;
-            font-size: 30px;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
-        }
-
-        .title-hero-heading {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(25px, 3vw, 34px);
-            font-weight: 700;
-            margin-bottom: 9px;
-            overflow-wrap: anywhere;
-        }
-
-        .title-hero-subtitle {
-            color: rgba(255, 255, 255, .7);
-            font-size: 13px;
-            margin: 0;
-        }
-
-        .title-id-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 11px;
-            border-radius: 7px;
-            background: rgba(255, 255, 255, .13);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, .18);
-        }
-
-        .title-type-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 12px;
-            border-radius: 20px;
-            background: #fef3c7;
-            color: #92400e;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .back-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 9px 15px;
-            border: 1px solid rgba(255, 255, 255, .45);
-            border-radius: 8px;
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all .2s ease;
-        }
-
-        .back-button:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, .14);
-            border-color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        /* Main content */
-        .title-detail-container {
-            max-width: 1500px;
-            margin: 0 auto;
-            padding: 30px 24px 45px;
-        }
-
-        .detail-card,
-        .authors-section {
-            height: 100%;
-            overflow: hidden;
-            background: var(--title-card);
-            border: 1px solid var(--title-border);
-            border-radius: 13px;
-            box-shadow: 0 3px 14px rgba(15, 23, 42, .045);
-            transition: box-shadow .2s ease, transform .2s ease;
-        }
-
-        .detail-card:hover,
-        .authors-section:hover {
-            box-shadow: 0 7px 22px rgba(15, 23, 42, .07);
-        }
-
-        .section-heading {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 0;
-            color: #334155;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: .5px;
-            text-transform: uppercase;
-        }
-
-        .section-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            background: #fff7ed;
-            color: var(--title-primary);
-            font-size: 17px;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 18px 22px;
-            border-bottom: 1px solid var(--title-border);
-        }
-
-        .section-body {
-            padding: 12px 22px 17px;
-        }
-
-        /* Information rows */
-        .field-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 18px;
-            padding: 14px 0;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .field-row:last-child {
-            border-bottom: none;
-        }
-
-        .field-label {
-            flex: 0 0 40%;
-            color: var(--title-muted);
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .field-value {
-            flex: 1;
-            color: #1e293b;
-            font-size: 13px;
-            font-weight: 700;
-            text-align: right;
-            overflow-wrap: anywhere;
-        }
-
-        .field-value.notes-value {
-            max-width: 60%;
-            white-space: pre-wrap;
-        }
-
-        .field-value.font-monospace {
-            font-size: 12px;
-        }
-
-        /* Tables */
-        .detail-table {
-            width: 100%;
-            margin-bottom: 0;
-            border-collapse: separate;
-            border-spacing: 0;
-        }
-
-        .detail-table thead th {
-            padding: 14px 20px;
-            background: #fffaf2;
-            color: #92400e;
-            border-bottom: 1px solid #f5dfb5;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: .6px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .detail-table tbody td {
-            padding: 15px 20px;
-            color: #475569;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 13px;
-            vertical-align: middle;
-        }
-
-        .detail-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .detail-table tbody tr {
-            transition: background .2s ease;
-        }
-
-        .detail-table tbody tr:hover {
-            background: #fffbf3;
-        }
-
-        .detail-table tbody td strong {
-            color: #1e293b;
-            font-weight: 700;
-        }
-
-        .table-responsive {
-            border-radius: 0 0 13px 13px;
-        }
-
-        /* Count badges */
-        .count-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px 11px;
-            border-radius: 20px;
-            background: #fff7ed;
-            color: #9a3412;
-            font-size: 11px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .royalty-count-badge {
-            background: #eff6ff;
-            color: #1d4ed8;
-        }
-
-        /* Empty states */
-        .empty-state {
-            padding: 42px 20px;
-            color: #94a3b8;
-            text-align: center;
-        }
-
-        .empty-state i {
-            display: block;
-            margin-bottom: 12px;
-            color: #cbd5e1;
-            font-size: 38px;
-        }
-
-        .empty-state p {
-            margin: 0;
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        /* Responsive */
-        @media (max-width: 767px) {
-            .title-detail-hero {
-                padding: 25px 0;
-            }
-
-            .title-detail-container {
-                padding: 20px 14px 32px;
-            }
-
-            .title-avatar {
-                width: 60px;
-                height: 60px;
-                min-width: 60px;
-                border-radius: 15px;
-                font-size: 24px;
-            }
-
-            .title-hero-heading {
-                font-size: 24px;
-            }
-
-            .title-detail-hero .d-flex.align-items-center.gap-4 {
-                gap: 14px !important;
-            }
-
-            .title-detail-hero .ms-auto {
-                width: 100%;
-                margin-left: 0 !important;
-            }
-
-            .back-button {
-                justify-content: center;
-                width: 100%;
-            }
-
-            .section-header {
-                padding: 15px;
-            }
-
-            .section-body {
-                padding: 10px 15px 14px;
-            }
-
-            .field-row {
-                gap: 10px;
-            }
-
-            .field-label {
-                flex-basis: 38%;
-            }
-
-            .detail-table thead th,
-            .detail-table tbody td {
-                padding: 12px 14px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-                animation-duration: .01ms !important;
-            }
-        }
-    </style>
+<style>
+body {
+    font-family: 'Inter', sans-serif !important;
+}
+.details-panel {
+    border-top: 3px solid #B79552 !important;
+    margin-bottom: 24px;
+}
+.selected-author-info h2,
+.details-section-heading h2 {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-weight: 700 !important;
+}
+.selected-author-info h2 {
+    font-size: 22px !important;
+}
+.author-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+.detail-field > span {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #5C667A !important;
+}
+.detail-field > strong {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #1B2842 !important;
+    overflow-wrap: anywhere;
+}
+.associated-books-table {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+}
+@media(max-width:768px) {
+    .author-information-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<!-- Navigation -->
-<div th:replace="~{fragments/navbar :: navbar}"
-     th:with="activePage='titles'"></div>
 
-<!-- Hero -->
-<section class="title-detail-hero">
-    <div class="container-fluid px-4">
+<section class="hero-section">
 
-        <nav aria-label="breadcrumb" class="mb-4">
-            <ol class="breadcrumb mb-0">
-                <li class="breadcrumb-item">
-                    <a th:href="@{/}">
-                        <i class="bi bi-house-door me-1"></i>Home
-                    </a>
-                </li>
+    <!-- Displays animated floating pages using CSS -->
+    <div class="floating-pages" aria-hidden="true">
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+    </div>
 
-                <li class="breadcrumb-item">
-                    <a th:href="@{/titles}">Titles</a>
-                </li>
+    <!-- Contains the header content -->
+    <div class="container">
 
-                <li class="breadcrumb-item active"
-                    aria-current="page"
-                    th:text="${title.titleId}">
-                    Detail
-                </li>
-            </ol>
-        </nav>
+        <!-- Aligns the heading and logo -->
+        <div class="row align-items-center">
 
-        <div class="d-flex align-items-center gap-4 flex-wrap">
+            <!-- Displays the left-side content -->
+            <div class="col-md-9">
 
-            <div class="title-avatar">
-                <i class="bi bi-book-fill"></i>
-            </div>
-
-            <div class="flex-grow-1">
-                <h1 class="title-hero-heading"
-                    th:text="${title.title ?: 'Untitled'}">
-                    Title Name
+                <!-- Displays the webpage heading -->
+                <h1 class="hero-title">
+                    Title & Royalty Details
                 </h1>
 
-                <div class="d-flex align-items-center flex-wrap gap-2">
-                    <span class="title-id-badge font-monospace">
-                        <i class="bi bi-hash"></i>
-                        <span th:text="${title.titleId}">ID</span>
-                    </span>
-
-                    <span class="title-type-badge"
-                          th:text="${title.type ?: 'N/A'}">
-                        Type
-                    </span>
-                </div>
-
-                <p class="title-hero-subtitle mt-2">
-                    <i class="bi bi-info-circle me-1"></i>
-                    Complete title, author and royalty information
+                <!-- Displays the webpage description -->
+                <p class="hero-subtitle">
+                    Explore book information and royalty schedules.
                 </p>
+
+                <!-- Displays navigation buttons -->
+                <div class="hero-actions">
+
+                    <!-- Returns to the Author Directory -->
+                    <a th:href="@{/titles}" class="hero-chip">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Titles
+                    </a>
+
+                    <!-- Returns to the homepage -->
+                    <a th:href="@{/}" class="hero-chip">
+                        <i class="bi bi-house-door"></i>
+                        Back to Home
+                    </a>
+
+                </div>
+
             </div>
 
-            <div class="ms-auto">
-                <a th:href="@{/titles}" class="back-button">
-                    <i class="bi bi-arrow-left"></i>
-                    Back to Titles
-                </a>
+            <!-- Displays the common book emblem -->
+            <div class="col-md-3 d-none d-md-flex book-emblem-wrap">
+
+                <!-- Defines the existing portal logo -->
+                <svg viewBox="0 12.2222 220 195.5556"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+
+                    <circle cx="110" cy="110" r="96" fill="#26344E" />
+
+                    <rect x="64" y="64" width="18" height="68" rx="2" fill="#46618A" />
+
+                    <rect x="68" y="74" width="10" height="2" fill="#90A4C4" />
+
+                    <rect x="68" y="120" width="10" height="2" fill="#90A4C4" />
+
+                    <rect x="85" y="72" width="18" height="60" rx="2" fill="#7B3138" />
+
+                    <rect x="106" y="58" width="20" height="74" rx="2" fill="#B79552" />
+
+                    <rect x="111" y="70" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+
+                    <rect x="111" y="118" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+
+                    <rect x="129" y="76" width="16" height="56" rx="2" fill="#90A4C4" />
+
+                    <rect x="60" y="132" width="90" height="10" rx="2" fill="#B79552" />
+
+                    <rect x="52" y="142" width="106" height="10" rx="2" fill="#7B3138" />
+
+                    <rect x="46" y="152" width="118" height="10" rx="2" fill="#46618A" />
+
+                    <line x1="28" y1="163" x2="192" y2="163" stroke="#B79552" stroke-width="1.5" />
+
+                </svg>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
+<main class="container main-content author-details-page">
 
-<!-- Main content -->
-<main class="title-detail-container">
+    <section class="details-panel">
 
-    <!-- Title and Financial Information -->
-    <div class="row g-4 mb-4">
-
-        <!-- Title Information -->
-        <div class="col-lg-6">
-            <section class="detail-card">
-
-                <div class="section-header">
-                    <h2 class="section-heading">
-                        <span class="section-icon">
-                            <i class="bi bi-book"></i>
-                        </span>
-                        Title Information
-                    </h2>
-                </div>
-
-                <div class="section-body">
-
-                    <div class="field-row">
-                        <span class="field-label">Title ID</span>
-                        <span class="field-value font-monospace"
-                              th:text="${title.titleId ?: '—'}">—</span>
-                    </div>
-
-                    <div class="field-row">
-                        <span class="field-label">Title</span>
-                        <span class="field-value"
-                              th:text="${title.title ?: '—'}">—</span>
-                    </div>
-
-                    <div class="field-row">
-                        <span class="field-label">Type</span>
-                        <span class="field-value"
-                              th:text="${title.type ?: '—'}">—</span>
-                    </div>
-
-                    <div class="field-row">
-                        <span class="field-label">Publisher</span>
-                        <span class="field-value"
-                              th:text="${publisherNames != null and title.resolvedPubId != null
-                                  ? (publisherNames[title.resolvedPubId] ?: title.resolvedPubId)
-                                  : (title.resolvedPubId ?: '—')}">—</span>
-                    </div>
-
-                    <div class="field-row">
-                        <span class="field-label">Notes</span>
-                        <span class="field-value notes-value"
-                              th:text="${title.notes ?: '—'}">—</span>
-                    </div>
-
-                </div>
-            </section>
+        <div class="selected-author-card">
+            <div class="selected-author-icon">
+                <i class="bi bi-book"></i>
+            </div>
+            <div class="selected-author-info">
+                <h2 th:text="${title.title}"></h2>
+                <p>Title ID: <span th:text="${title.titleId}"></span></p>
+            </div>
+            <div class="book-count">
+                <strong th:text="${royScheds != null ? royScheds.size() : 0}"></strong>
+                <span>Associated Royalty Schedules</span>
+            </div>
         </div>
 
-        <!-- Financial Information -->
-        <div class="col-lg-6">
-            <section class="detail-card">
-
-                <div class="section-header">
-                    <h2 class="section-heading">
-                        <span class="section-icon">
-                            <i class="bi bi-currency-dollar"></i>
-                        </span>
-                        Financial Information
-                    </h2>
-                </div>
-
-                <div class="section-body">
-
-                    <div class="field-row">
-                        <span class="field-label">Price</span>
-                        <span class="field-value"
-                              th:text="${title.price != null
-                                  ? '$' + #numbers.formatDecimal(title.price, 1, 'COMMA', 2, 'POINT')
-                                  : '—'}">—</span>
-                    </div>
-
-                    <div class="field-row">
-                        <span class="field-label">Advance</span>
-                        <span class="field-value"
-                              th:text="${title.advance != null
-                                  ? '$' + #numbers.formatDecimal(title.advance, 1, 'COMMA', 2, 'POINT')
-                                  : '—'}">—</span>
-                    </div>
-
-                    <div class="field-row">
-                        <span class="field-label">YTD Sales</span>
-                        <span class="field-value"
-                              th:text="${title.ytdSales != null
-                                  ? #numbers.formatInteger(title.ytdSales, 1, 'COMMA')
-                                  : '—'}">—</span>
-                    </div>
-
-                    <div class="field-row">
-                        <span class="field-label">Publication Date</span>
-                        <span class="field-value font-monospace"
-                              th:text="${title.pubdate ?: '—'}">—</span>
-                    </div>
-
-                </div>
-            </section>
-        </div>
-
-    </div>
-
-    <!-- Associated Authors -->
-    <section class="authors-section mb-4">
-
-        <div class="section-header">
-
-            <h2 class="section-heading">
-                <span class="section-icon">
-                    <i class="bi bi-people"></i>
-                </span>
-                Associated Authors
-            </h2>
-
-            <span class="count-badge"
-                  th:text="${titleAuthors != null ? titleAuthors.size() : 0} + ' author(s)'">
-                0 authors
+        <div class="details-section-heading">
+            <h2><i class="bi bi-book"></i> Title Information</h2>
+            <span class="read-only-label">
+                <i class="bi bi-eye"></i> Read Only
             </span>
-
         </div>
 
-        <!-- Empty authors state -->
-        <div th:if="${titleAuthors == null or titleAuthors.isEmpty()}"
-             class="empty-state">
+        <div class="author-information-grid">
 
-            <i class="bi bi-person-slash"></i>
+            <div class="detail-field">
+                <span>Title ID</span>
+                <strong th:text="${title.titleId}"></strong>
+            </div>
 
-            <p>No authors linked to this title yet</p>
+            <div class="detail-field">
+                <span>Title Name</span>
+                <strong th:text="${title.title}"></strong>
+            </div>
+
+            <div class="detail-field">
+                <span>Type</span>
+                <strong th:text="${title.type ?: '-'}"></strong>
+            </div>
+
+            <div class="detail-field">
+                <span>Publisher</span>
+                <strong th:text="${publisherNames[title.resolvedPubId] ?: (title.resolvedPubId ?: '-')}"></strong>
+            </div>
+
+            <div class="detail-field">
+                <span>Price</span>
+                <strong th:text="${title.price != null ? '$' + #numbers.formatDecimal(title.price, 1, 2) : '-'}"></strong>
+            </div>
+
+            <div class="detail-field">
+                <span>Advance</span>
+                <strong th:text="${title.advance != null ? '$' + #numbers.formatDecimal(title.advance, 1, 'COMMA', 2, 'POINT') : '-'}"></strong>
+            </div>
+
+            <div class="detail-field">
+                <span>YTD Sales</span>
+                <strong th:text="${title.ytdSales != null ? #numbers.formatInteger(title.ytdSales, 1, 'COMMA') : '-'}"></strong>
+            </div>
+
+            <div class="detail-field">
+                <span>Royalty</span>
+                <strong th:text="${title.royalty != null ? title.royalty + '%' : '-'}"></strong>
+            </div>
+
+            <div class="detail-field">
+                <span>Publication Date</span>
+                <strong th:text="${title.pubdate != null ? #strings.substring(title.pubdate.toString(), 0, 10) : '-'}"></strong>
+            </div>
+
+            <div class="detail-field" style="grid-column:1/-1">
+                <span>Notes</span>
+                <strong th:text="${title.notes ?: '-'}"></strong>
+            </div>
 
         </div>
-
-        <!-- Authors table -->
-        <div th:if="${titleAuthors != null and !titleAuthors.isEmpty()}"
-             class="table-responsive">
-
-            <table class="table detail-table">
-
-                <thead>
-                <tr>
-                    <th>Author ID</th>
-                    <th>Full Name</th>
-                    <th>Author Order</th>
-                    <th>Royalty %</th>
-                </tr>
-                </thead>
-
-                <tbody>
-
-                <tr th:each="ta : ${titleAuthors}">
-
-                    <td class="font-monospace"
-                        th:text="${ta.auId ?: '—'}">
-                        —
-                    </td>
-
-                    <td>
-                        <strong
-                                th:text="${authorNames != null
-                                ? (authorNames[ta.auId] ?: '—')
-                                : '—'}">
-                            Author Name
-                        </strong>
-                    </td>
-
-                    <td>
-                        <span class="badge text-bg-secondary"
-                              th:text="${ta.auOrd ?: '—'}">
-                            —
-                        </span>
-                    </td>
-
-                    <td>
-                        <span class="badge text-bg-warning"
-                              th:if="${ta.royaltyper != null}"
-                              th:text="${ta.royaltyper} + '%'">
-                            0%
-                        </span>
-
-                        <span th:unless="${ta.royaltyper != null}">
-                            —
-                        </span>
-                    </td>
-
-                </tr>
-
-                </tbody>
-            </table>
-        </div>
-
     </section>
 
-    <!-- Royalty Schedule -->
-    <section class="detail-card">
+    <section class="details-panel">
 
-        <div class="section-header">
-
-            <h2 class="section-heading">
-                <span class="section-icon">
-                    <i class="bi bi-percent"></i>
-                </span>
-                Royalty Schedule
-            </h2>
-
-            <span class="count-badge royalty-count-badge"
-                  th:text="${royScheds != null ? royScheds.size() : 0} + ' tier(s)'">
-                0 tiers
+        <div class="details-section-heading">
+            <h2><i class="bi bi-percent"></i> Associated Royalty Schedules</h2>
+            <span class="read-only-label">
+                <i class="bi bi-eye"></i> Read Only
             </span>
-
         </div>
 
-        <!-- Empty royalty schedule state -->
         <div th:if="${royScheds == null or royScheds.isEmpty()}"
-             class="empty-state">
-
-            <i class="bi bi-file-earmark-bar-graph"></i>
-
-            <p>No royalty schedule found for this title</p>
-
+             class="text-center text-muted p-4">
+            No royalty schedules found.
         </div>
 
-        <!-- Royalty schedule table -->
-        <div th:if="${royScheds != null and !royScheds.isEmpty()}"
-             class="table-responsive">
+        <div class="table-responsive"
+             th:if="${royScheds != null and !royScheds.isEmpty()}">
 
-            <table class="table detail-table">
-
+            <table class="associated-books-table">
                 <thead>
-                <tr>
-                    <th>Low Range</th>
-                    <th>High Range</th>
-                    <th>Royalty %</th>
-                </tr>
+                    <tr>
+                        <th>Low Range</th>
+                        <th>High Range</th>
+                        <th>Royalty %</th>
+                    </tr>
                 </thead>
-
                 <tbody>
-
-                <tr th:each="rs : ${royScheds}">
-
-                    <td th:text="${rs.lorange != null
-                        ? #numbers.formatInteger(rs.lorange, 1, 'COMMA')
-                        : '—'}">
-                        —
-                    </td>
-
-                    <td th:text="${rs.hirange != null
-                        ? #numbers.formatInteger(rs.hirange, 1, 'COMMA')
-                        : '—'}">
-                        —
-                    </td>
-
-                    <td>
-                        <span class="badge text-bg-success"
-                              th:if="${rs.royalty != null}"
-                              th:text="${rs.royalty} + '%'">
-                            0%
-                        </span>
-
-                        <span th:unless="${rs.royalty != null}">
-                            —
-                        </span>
-                    </td>
-
-                </tr>
-
+                    <tr th:each="rs : ${royScheds}">
+                        <td th:text="${rs.lorange}"></td>
+                        <td th:text="${rs.hirange}"></td>
+                        <td th:text="${rs.royalty != null ? rs.royalty + '%' : '-'}"></td>
+                    </tr>
                 </tbody>
             </table>
-        </div>
 
+        </div>
     </section>
 
 </main>
-
-<!-- Footer -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 </html>
