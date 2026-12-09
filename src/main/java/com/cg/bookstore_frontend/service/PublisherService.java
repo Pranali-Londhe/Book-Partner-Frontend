@@ -3,10 +3,8 @@ package com.cg.bookstore_frontend.service;
 import com.cg.bookstore_frontend.dto.PageMetaDto;
 import com.cg.bookstore_frontend.dto.PublisherDto;
 import com.cg.bookstore_frontend.dto.PublisherTitleDto;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -27,42 +25,33 @@ public class PublisherService {
     @Value("${backend.base-url}")
     private String baseUrl;
 
-    public PublisherService(
-            RestClient.Builder builder,
-            ObjectMapper objectMapper) {
-
+    public PublisherService(RestClient.Builder builder, ObjectMapper objectMapper) {
         this.restClient = builder.build();
         this.objectMapper = objectMapper;
     }
 
     // Get all publishers with pagination
     public List<PublisherDto> getAllPublishers(int page, int size) {
-
         try {
             String url = baseUrl + "/publishers?page=" + page + "&size=" + size;
-
-            JsonNode body = restClient.get()
+            String rawJson = restClient.get()
                     .uri(url)
                     .retrieve()
-                    .body(JsonNode.class);
+                    .body(String.class);
 
-            if (body == null) {
+            if (rawJson == null || rawJson.isBlank()) {
                 return new ArrayList<>();
             }
 
+            JsonNode body = objectMapper.readTree(rawJson);
             JsonNode embedded = body.path("_embedded").path("publishers");
 
             List<PublisherDto> publishers = new ArrayList<>();
-
             if (embedded.isArray()) {
                 for (JsonNode node : embedded) {
-                    PublisherDto publisher =
-                            objectMapper.treeToValue(node, PublisherDto.class);
-
-                    publishers.add(publisher);
+                    publishers.add(objectMapper.treeToValue(node, PublisherDto.class));
                 }
             }
-
             return publishers;
 
         } catch (Exception e) {
@@ -73,25 +62,23 @@ public class PublisherService {
 
     // Get pagination metadata
     public PageMetaDto getPageMeta(int page, int size) {
-
         try {
             String url = baseUrl + "/publishers?page=" + page + "&size=" + size;
-
-            JsonNode body = restClient.get()
+            String rawJson = restClient.get()
                     .uri(url)
                     .retrieve()
-                    .body(JsonNode.class);
+                    .body(String.class);
 
-            if (body == null) {
+            if (rawJson == null || rawJson.isBlank()) {
                 return new PageMetaDto();
             }
 
+            JsonNode body = objectMapper.readTree(rawJson);
             JsonNode pageNode = body.path("page");
 
             if (pageNode.isMissingNode() || pageNode.isNull()) {
                 return new PageMetaDto();
             }
-
             return objectMapper.treeToValue(pageNode, PageMetaDto.class);
 
         } catch (Exception e) {
@@ -102,19 +89,18 @@ public class PublisherService {
 
     // Search publishers
     public List<PublisherDto> searchPublishers(String query) {
-
         try {
             String url = baseUrl + "/publishers?page=0&size=100";
-
-            JsonNode body = restClient.get()
+            String rawJson = restClient.get()
                     .uri(url)
                     .retrieve()
-                    .body(JsonNode.class);
+                    .body(String.class);
 
-            if (body == null) {
+            if (rawJson == null || rawJson.isBlank()) {
                 return new ArrayList<>();
             }
 
+            JsonNode body = objectMapper.readTree(rawJson);
             JsonNode embedded = body.path("_embedded").path("publishers");
 
             List<PublisherDto> publishers = new ArrayList<>();
@@ -122,16 +108,12 @@ public class PublisherService {
 
             if (embedded.isArray()) {
                 for (JsonNode node : embedded) {
-
-                    PublisherDto publisher =
-                            objectMapper.treeToValue(node, PublisherDto.class);
-
+                    PublisherDto publisher = objectMapper.treeToValue(node, PublisherDto.class);
                     if (matchesQuery(publisher, searchQuery)) {
                         publishers.add(publisher);
                     }
                 }
             }
-
             return publishers;
 
         } catch (Exception e) {
@@ -140,13 +122,10 @@ public class PublisherService {
         }
     }
 
-    // Check whether publisher matches search query
     private boolean matchesQuery(PublisherDto publisher, String query) {
-
         if (publisher == null || query == null || query.isBlank()) {
             return false;
         }
-
         return contains(publisher.getPubId(), query)
                 || contains(publisher.getPubName(), query)
                 || contains(publisher.getCity(), query)
@@ -155,175 +134,165 @@ public class PublisherService {
     }
 
     private boolean contains(String value, String query) {
-
-        return value != null
-                && value.trim().toLowerCase().contains(query);
+        return value != null && value.trim().toLowerCase().contains(query);
     }
 
-    // Get publisher by ID
+    // Get publisher by ID (with fallback if direct endpoint returns 404)
     public PublisherDto getPublisherById(String pubId) {
-
+        String cleanId = pubId != null ? pubId.trim() : "";
         try {
             String url = UriComponentsBuilder
                     .fromUriString(baseUrl + "/publishers/{pubId}")
                     .encode()
-                    .buildAndExpand(pubId)
+                    .buildAndExpand(cleanId)
                     .toUriString();
 
-            return restClient.get()
+            String rawJson = restClient.get()
                     .uri(url)
                     .retrieve()
-                    .body(PublisherDto.class);
+                    .body(String.class);
 
+            if (rawJson != null && !rawJson.isBlank()) {
+                return objectMapper.readValue(rawJson, PublisherDto.class);
+            }
         } catch (Exception e) {
-            System.err.println("[PublisherService] getPublisherById failed: " + e.getMessage());
-            return null;
+            System.err.println("[PublisherService] Direct getPublisherById failed for " + cleanId + ": " + e.getMessage());
         }
+
+        return getAllPublishers(0, 200).stream()
+                .filter(p -> p.getPubId() != null && p.getPubId().trim().equalsIgnoreCase(cleanId))
+                .findFirst()
+                .orElse(null);
     }
 
-    // Get titles belonging to a publisher
+    // Get titles belonging to a publisher (with fallback across search endpoint variants)
     public List<PublisherTitleDto> getTitlesByPublisher(String pubId) {
+        String cleanId = pubId != null ? pubId.trim() : "";
+        String[] searchPaths = {
+                "/titles/search/findByPublisherPubId",
+                "/titles/search/findByPublisher_PubId",
+                "/titles/search/findByPubId"
+        };
 
-        try {
-            String url = UriComponentsBuilder
-                    .fromUriString(baseUrl + "/titles/search/findByPublisherPubId")
-                    .queryParam("pubId", pubId)
-                    .encode()
-                    .toUriString();
+        for (String path : searchPaths) {
+            try {
+                String url = UriComponentsBuilder
+                        .fromUriString(baseUrl + path)
+                        .queryParam("pubId", cleanId)
+                        .encode()
+                        .toUriString();
 
-            JsonNode body = restClient.get()
-                    .uri(url)
-                    .retrieve()
-                    .body(JsonNode.class);
+                String rawJson = restClient.get()
+                        .uri(url)
+                        .retrieve()
+                        .body(String.class);
 
-            if (body == null) {
-                return new ArrayList<>();
-            }
-
-            JsonNode embedded = body.path("_embedded").path("titles");
-
-            List<PublisherTitleDto> titles = new ArrayList<>();
-
-            if (embedded.isArray()) {
-                for (JsonNode node : embedded) {
-
-                    PublisherTitleDto title = new PublisherTitleDto();
-
-                    title.setTitleId(node.path("titleId").asText(null));
-                    title.setTitle(node.path("title").asText(null));
-                    title.setType(node.path("type").asText(null));
-
-                    JsonNode priceNode = node.path("price");
-
-                    if (!priceNode.isMissingNode()
-                            && !priceNode.isNull()
-                            && !priceNode.asText().isBlank()) {
-
-                        title.setPrice(new BigDecimal(priceNode.asText()));
-                    }
-
-                    title.setYtdSales(node.path("ytdSales").asInt(0));
-
-                    titles.add(title);
+                if (rawJson != null && !rawJson.isBlank()) {
+                    return parseTitlesFromJson(rawJson, null);
                 }
+            } catch (Exception ignored) {
+                // Try next search endpoint variant
             }
-
-            return titles;
-
-        } catch (Exception e) {
-            System.err.println("[PublisherService] getTitlesByPublisher failed: " + e.getMessage());
-            return new ArrayList<>();
         }
+
+        // Final fallback: fetch all titles and filter by pubId if no search endpoint exists
+        try {
+            String rawJson = restClient.get()
+                    .uri(baseUrl + "/titles?page=0&size=200")
+                    .retrieve()
+                    .body(String.class);
+
+            if (rawJson != null && !rawJson.isBlank()) {
+                return parseTitlesFromJson(rawJson, cleanId);
+            }
+        } catch (Exception e) {
+            System.err.println("[PublisherService] getTitlesByPublisher fallback failed: " + e.getMessage());
+        }
+
+        return new ArrayList<>();
+    }
+
+    private List<PublisherTitleDto> parseTitlesFromJson(String rawJson, String filterPubId) throws Exception {
+        JsonNode body = objectMapper.readTree(rawJson);
+        JsonNode embedded = body.path("_embedded").path("titles");
+        List<PublisherTitleDto> titles = new ArrayList<>();
+
+        if (embedded.isArray()) {
+            for (JsonNode node : embedded) {
+                if (filterPubId != null) {
+                    String nodePubId = node.path("pubId").asText("");
+                    if (nodePubId.isBlank()) {
+                        nodePubId = node.path("publisher").path("pubId").asText("");
+                    }
+                    if (!nodePubId.trim().equalsIgnoreCase(filterPubId)) {
+                        continue;
+                    }
+                }
+
+                PublisherTitleDto title = new PublisherTitleDto();
+                title.setTitleId(node.path("titleId").asText(null));
+                title.setTitle(node.path("title").asText(null));
+                title.setType(node.path("type").asText(null));
+
+                JsonNode priceNode = node.path("price");
+                if (!priceNode.isMissingNode()
+                        && !priceNode.isNull()
+                        && !priceNode.asText().isBlank()) {
+                    title.setPrice(new BigDecimal(priceNode.asText()));
+                }
+
+                title.setYtdSales(node.path("ytdSales").asInt(0));
+                titles.add(title);
+            }
+        }
+        return titles;
     }
 
     // Create publisher
     public String createPublisher(PublisherDto publisher) {
-
         try {
             String url = baseUrl + "/publishers";
+            String payload = objectMapper.writeValueAsString(publisher);
 
-            System.out.println(
-                    "[PublisherService] Creating publisher: "
-                            + objectMapper.writeValueAsString(publisher)
-            );
-
-            var response = restClient.post()
+            restClient.post()
                     .uri(url)
                     .contentType(MediaType.APPLICATION_JSON)
-                    .body(publisher)
+                    .body(payload)
                     .retrieve()
-                    .toEntity(PublisherDto.class);
-
-            System.out.println(
-                    "[PublisherService] Create status: " + response.getStatusCode()
-            );
+                    .toBodilessEntity();
 
             return null;
 
         } catch (RestClientResponseException e) {
-
-            System.err.println(
-                    "[PublisherService] Create HTTP error: "
-                            + e.getStatusCode()
-                            + " - "
-                            + e.getResponseBodyAsString()
-            );
-
-            return "Backend error " + e.getStatusCode()
-                    + ": " + e.getResponseBodyAsString();
-
+            return "Backend error " + e.getStatusCode() + ": " + e.getResponseBodyAsString();
         } catch (Exception e) {
-
-            System.err.println("[PublisherService] Create failed: " + e.getMessage());
-
             return "Connection error: " + e.getMessage();
         }
     }
 
     // Update publisher
     public String updatePublisher(String pubId, PublisherDto publisher) {
-
         try {
+            String cleanId = pubId != null ? pubId.trim() : "";
             String url = UriComponentsBuilder
                     .fromUriString(baseUrl + "/publishers/{pubId}")
                     .encode()
-                    .buildAndExpand(pubId)
+                    .buildAndExpand(cleanId)
                     .toUriString();
+            String payload = objectMapper.writeValueAsString(publisher);
 
-            System.out.println(
-                    "[PublisherService] Updating publisher: "
-                            + objectMapper.writeValueAsString(publisher)
-            );
-
-            var response = restClient.put()
+            restClient.put()
                     .uri(url)
                     .contentType(MediaType.APPLICATION_JSON)
-                    .body(publisher)
+                    .body(payload)
                     .retrieve()
-                    .toEntity(PublisherDto.class);
-
-            System.out.println(
-                    "[PublisherService] Update status: " + response.getStatusCode()
-            );
+                    .toBodilessEntity();
 
             return null;
 
         } catch (RestClientResponseException e) {
-
-            System.err.println(
-                    "[PublisherService] Update HTTP error: "
-                            + e.getStatusCode()
-                            + " - "
-                            + e.getResponseBodyAsString()
-            );
-
-            return "Backend error " + e.getStatusCode()
-                    + ": " + e.getResponseBodyAsString();
-
+            return "Backend error " + e.getStatusCode() + ": " + e.getResponseBodyAsString();
         } catch (Exception e) {
-
-            System.err.println("[PublisherService] Update failed: " + e.getMessage());
-
             return "Connection error: " + e.getMessage();
         }
     }
