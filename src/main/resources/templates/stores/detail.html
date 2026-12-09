@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<!-- Defines the HTML document with Thymeleaf support -->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <!-- Displays the Book Partner logo in the browser tab -->
+    
+
+    <!-- Defines character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Defines the webpage title -->
+    <title>Store & Associated Discount Details</title>
+
+    <!-- Imports Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Imports Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Imports the common portal fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Imports the existing author styles -->
+    <link rel="stylesheet" th:href="@{/css/authors.css}">
+
+    <!-- Imports the common portal enhancements -->
+    <link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
+
+    <!-- Imports the author enhancements -->
+    <link rel="stylesheet" th:href="@{/css/authors-enhance.css}">
+
+    <!-- Imports the details page styles -->
+    <link rel="stylesheet" th:href="@{/css/author-popup.css}">
+
+<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+<link rel="stylesheet" th:href="@{/css/common-portal.css}">
+</head>
+
+<body>
+
+<!-- Defines the full webpage header -->
+<section class="hero-section">
+
+    <!-- Displays animated floating pages using CSS -->
+    <div class="floating-pages" aria-hidden="true">
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+    </div>
+
+    <!-- Contains the header content -->
+    <div class="container">
+
+        <!-- Aligns the heading and logo -->
+        <div class="row align-items-center">
+
+            <!-- Displays the left-side content -->
+            <div class="col-md-9">
+
+                <!-- Displays the webpage heading -->
+                <h1 class="hero-title">
+                    Store & Associated Discount Details
+                </h1>
+
+                <!-- Displays the webpage description -->
+                <p class="hero-subtitle">
+                    Explore store information and associated discount schedules.
+                </p>
+
+                <!-- Displays navigation buttons -->
+                <div class="hero-actions">
+
+                    <!-- Returns to the Store Directory -->
+                    <a th:href="@{/stores}" class="hero-chip">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Stores
+                    </a>
+
+                    <!-- Returns to the homepage -->
+                    <a th:href="@{/}" class="hero-chip">
+                        <i class="bi bi-house-door"></i>
+                        Back to Home
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Displays the common book emblem -->
+            <div class="col-md-3 d-none d-md-flex book-emblem-wrap">
+
+                <!-- Defines the existing portal logo -->
+                <svg viewBox="0 12.2222 220 195.5556"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+
+                    <circle cx="110" cy="110" r="96" fill="#26344E" />
+
+                    <rect x="64" y="64" width="18" height="68" rx="2" fill="#46618A" />
+
+                    <rect x="68" y="74" width="10" height="2" fill="#90A4C4" />
+
+                    <rect x="68" y="120" width="10" height="2" fill="#90A4C4" />
+
+                    <rect x="85" y="72" width="18" height="60" rx="2" fill="#7B3138" />
+
+                    <rect x="106" y="58" width="20" height="74" rx="2" fill="#B79552" />
+
+                    <rect x="111" y="70" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+
+                    <rect x="111" y="118" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+
+                    <rect x="129" y="76" width="16" height="56" rx="2" fill="#90A4C4" />
+
+                    <rect x="60" y="132" width="90" height="10" rx="2" fill="#B79552" />
+
+                    <rect x="52" y="142" width="106" height="10" rx="2" fill="#7B3138" />
+
+                    <rect x="46" y="152" width="118" height="10" rx="2" fill="#46618A" />
+
+                    <line x1="28" y1="163" x2="192" y2="163" stroke="#B79552" stroke-width="1.5" />
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Defines the main webpage content -->
+<main class="container main-content author-details-page">
+
+    <!-- Displays the store information panel -->
+    <section class="details-panel">
+
+        <!-- Displays the selected store's summary -->
+        <div class="selected-author-card">
+
+            <!-- Displays the store icon -->
+            <div class="selected-author-icon">
+
+                <i class="bi bi-shop"></i>
+
+            </div>
+
+            <!-- Displays the store name and ID -->
+            <div class="selected-author-info">
+
+                <!-- Displays the store name -->
+                <h3 th:text="${store.storName}"></h3>
+
+                <!-- Displays the store ID -->
+                <p>
+                    Store ID:
+                    <span th:text="${store.storId}"></span>
+                </p>
+
+            </div>
+
+            <!-- Displays the associated discount count -->
+            <div class="book-count">
+
+                <strong th:text="${discounts != null ? #lists.size(discounts) : 0}">0</strong>
+
+                <span>Associated Discounts</span>
+
+            </div>
+
+        </div>
+
+        <!-- Displays the store information heading -->
+        <div class="details-section-heading">
+
+            <h2>
+                <i class="bi bi-shop-window"></i>
+                Store Information
+            </h2>
+
+            <span class="read-only-label">
+                <i class="bi bi-eye"></i>
+                Read Only
+            </span>
+
+        </div>
+
+        <!-- Displays all six fields from the stores table -->
+        <div class="author-information-grid">
+
+            <!-- Displays the store ID -->
+            <div class="detail-field">
+
+                <label>Store ID</label>
+
+                <span th:text="${store.storId}"></span>
+
+            </div>
+
+            <!-- Displays the store name -->
+            <div class="detail-field">
+
+                <label>Store Name</label>
+
+                <span th:text="${store.storName}"></span>
+
+            </div>
+
+            <!-- Displays the city -->
+            <div class="detail-field">
+
+                <label>City</label>
+
+                <span th:text="${store.city != null && !store.city.isBlank()
+                    ? store.city : '-'}"></span>
+
+            </div>
+
+            <!-- Displays the state -->
+            <div class="detail-field">
+
+                <label>State</label>
+
+                <span th:text="${store.state != null && !store.state.isBlank()
+                    ? store.state : '-'}"></span>
+
+            </div>
+
+            <!-- Displays the ZIP code -->
+            <div class="detail-field">
+
+                <label>ZIP Code</label>
+
+                <span th:text="${store.zip != null && !store.zip.isBlank()
+                    ? store.zip : '-'}"></span>
+
+            </div>
+
+            <!-- Displays the store's address -->
+            <div class="detail-field">
+
+                <label>Address</label>
+
+                <span th:text="${store.storAddress != null && !store.storAddress.isBlank()
+                    ? store.storAddress : '-'}"></span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Displays information from the joined discounts table -->
+    <section class="details-panel">
+
+        <!-- Displays the associated discounts heading -->
+        <div class="details-section-heading">
+
+            <h2>
+                <i class="bi bi-percent"></i>
+                Associated Discounts
+            </h2>
+
+            <span class="read-only-label">
+                <i class="bi bi-eye"></i>
+                Read Only
+            </span>
+
+        </div>
+
+        <!-- Displays the table description -->
+        <p class="details-description">
+            View discount types, quantity thresholds and discount percentages
+            associated with this store.
+        </p>
+
+        <!-- Displays the table when associated discounts exist -->
+        <div class="books-table-wrapper"
+             th:unless="${discounts == null or #lists.isEmpty(discounts)}">
+
+            <!-- Defines the associated discounts table -->
+            <table class="associated-books-table">
+
+                <!-- Defines the table headings -->
+                <thead>
+
+                <tr>
+
+                    <th scope="col">Discount Type</th>
+
+                    <th scope="col">Store ID</th>
+
+                    <th scope="col">Low Quantity</th>
+
+                    <th scope="col">High Quantity</th>
+
+                    <th scope="col">Discount %</th>
+
+                </tr>
+
+                </thead>
+
+                <!-- Displays the associated discount records -->
+                <tbody>
+
+                <!-- Iterates through all associated discounts -->
+                <tr th:each="d : ${discounts}">
+
+                    <!-- Displays discounttype from discounts -->
+                    <td class="book-title"
+                        th:text="${d.discounttype}">
+                    </td>
+
+                    <!-- Displays stor_id from discounts -->
+                    <td class="book-id"
+                        th:text="${d.storId != null ? d.storId : store.storId}">
+                    </td>
+
+                    <!-- Displays lowqty from discounts -->
+                    <td th:text="${d.lowqty != null
+                            ? d.lowqty : '-'}">
+                    </td>
+
+                    <!-- Displays highqty from discounts -->
+                    <td th:text="${d.highqty != null
+                            ? d.highqty : '-'}">
+                    </td>
+
+                    <!-- Displays discount percentage from discounts -->
+                    <td>
+
+                            <span class="royalty-badge"
+                                  th:text="${d.discount != null
+                                  ? d.discount + '%' : '-'}">
+                            </span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Displays a message when no discounts exist -->
+        <div class="books-empty-state"
+             th:if="${discounts == null or #lists.isEmpty(discounts)}">
+
+            <!-- Displays the empty state icon -->
+            <i class="bi bi-percent"></i>
+
+            <!-- Displays the empty state heading -->
+            <h3>No Associated Discounts</h3>
+
+            <!-- Displays the empty state description -->
+            <p>
+                No discount schedules are currently associated with this store.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Displays the common portal footer -->
+<footer class="portal-footer">
+
+    <p>Book Partner Portal | Capgemini Training Project</p>
+
+</footer>
+
+</body>
+
+</html>
