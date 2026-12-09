@@ -24,7 +24,7 @@ public class StoreController {
     @GetMapping
     public String listStores(Model model) {
         model.addAttribute("stores", storeService.getAllStores());
-        return "stores";
+        return "stores/list";
     }
 
     // Create Store (called from popup modal -> sends POST to backend)
@@ -59,6 +59,6 @@ public class StoreController {
 
         model.addAttribute("store", store);
         model.addAttribute("discounts", discounts);
-        return "store-details";
+        return "stores/detail";
     }
 }
