@@ -1,9 +1,9 @@
-package com.cg.bookstore_frontend.controller;
+package com.cg.frontend.controller;
 
-import com.cg.bookstore_frontend.dto.PageMetaDto;
-import com.cg.bookstore_frontend.dto.PublisherDto;
-import com.cg.bookstore_frontend.dto.PublisherTitleDto;
-import com.cg.bookstore_frontend.service.PublisherService;
+import com.cg.frontend.dto.PageMetaDto;
+import com.cg.frontend.dto.PublisherDto;
+import com.cg.frontend.dto.PublisherTitleDto;
+import com.cg.frontend.service.PublisherService;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

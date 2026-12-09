@@ -39,4 +39,7 @@ public class TitleDto {
     public void   setPubdate(String v)           { this.pubdate = v; }
     public String getPubId()                     { return pubId; }
     public void   setPubId(String v)             { this.pubId = v; }
+public String getResolvedPubId() {
+    return pubId;
+}
 }

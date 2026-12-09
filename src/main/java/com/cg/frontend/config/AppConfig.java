@@ -1,4 +1,4 @@
-package com.cg.bookstore_frontend.config;
+package com.cg.frontend.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 

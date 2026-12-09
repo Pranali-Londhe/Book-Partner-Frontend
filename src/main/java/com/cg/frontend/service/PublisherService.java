@@ -1,8 +1,8 @@
-package com.cg.bookstore_frontend.service;
+package com.cg.frontend.service;
 
-import com.cg.bookstore_frontend.dto.PageMetaDto;
-import com.cg.bookstore_frontend.dto.PublisherDto;
-import com.cg.bookstore_frontend.dto.PublisherTitleDto;
+import com.cg.frontend.dto.PageMetaDto;
+import com.cg.frontend.dto.PublisherDto;
+import com.cg.frontend.dto.PublisherTitleDto;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

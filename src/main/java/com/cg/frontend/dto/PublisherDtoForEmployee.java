@@ -1,4 +1,4 @@
-package com.cg.bookstore_frontend.dto;
+package com.cg.frontend.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
