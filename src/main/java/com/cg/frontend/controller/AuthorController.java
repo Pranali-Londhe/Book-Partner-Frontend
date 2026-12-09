@@ -7,8 +7,6 @@ import com.cg.frontend.dto.AuthorDto;
 // Imports the AuthorService
 import com.cg.frontend.service.AuthorService;
 
-// Imports HTTP response handling
-import org.springframework.http.ResponseEntity;
 
 // Imports the MVC controller annotation
 import org.springframework.stereotype.Controller;
@@ -226,14 +224,6 @@ public class AuthorController {
     }
 
 
-    // Returns the raw author JSON response
-    @GetMapping("/data")
-    @ResponseBody
-    public ResponseEntity<String> getAllAuthors() {
-
-        // Calls the backend GET API
-        return authorService.getAllAuthors();
-    }
 
 
     // ==========================================
@@ -297,15 +287,6 @@ public class AuthorController {
     }
 
 
-    // Preserves the existing JSON POST endpoint
-    @PostMapping
-    @ResponseBody
-    public ResponseEntity<String> addAuthor(
-            @RequestBody AuthorDto author) {
-
-        // Calls the backend POST API
-        return authorService.addAuthor(author);
-    }
 
 
     // ==========================================
@@ -383,16 +364,6 @@ public class AuthorController {
     }
 
 
-    // Preserves the existing JSON PUT endpoint
-    @PutMapping("/{auId}")
-    @ResponseBody
-    public ResponseEntity<String> updateAuthor(
-            @PathVariable("auId") String auId,
-            @RequestBody AuthorDto author) {
-
-        // Calls the backend PUT API
-        return authorService.updateAuthor(auId, author);
-    }
 
 
     // ==========================================
@@ -424,15 +395,6 @@ public class AuthorController {
     }
 
 
-    // Preserves the existing books JSON endpoint
-    @GetMapping("/{auId}/books")
-    @ResponseBody
-    public ResponseEntity<String> getAssociatedBooks(
-            @PathVariable("auId") String auId) {
-
-        // Calls the backend GET API
-        return authorService.getAssociatedBooks(auId);
-    }
 
 
     // ==========================================

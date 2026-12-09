@@ -8,10 +8,10 @@ import com.cg.frontend.dto.AuthorDto;
 import com.cg.frontend.dto.AssociatedBooksDto;
 
 // Imports JSON tree handling
-import tools.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.JsonNode;
 
 // Imports JSON conversion functionality
-import tools.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 // Imports HTTP response handling
 import org.springframework.http.ResponseEntity;
