@@ -10,50 +10,123 @@
 
     <title>Jobs Directory | Book Partner</title>
 
-    <link rel="stylesheet" th:href="@{/css/jobs.css}">
+    
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/authors.css}">
+<link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
+<link rel="stylesheet" th:href="@{/css/authors-enhance.css}">
+<link rel="stylesheet" th:href="@{/css/author-popup.css}">
+<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+<style>
+    .author-table .job-link,
+    .author-table .job-link:visited {
+        color: #1a263d;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .author-table .job-link:hover {
+        color: #b79552;
+    }
+</style>
+<style>
+.popup-overlay {
+    backdrop-filter: none !important;
+}
+.author-popup small {
+    display: block;
+    font-size: 12px;
+    color: #5C667A;
+    margin-top: 6px;
+}
+.author-popup .popup-field {
+    margin-bottom: 16px;
+}
+.author-popup .eyebrow {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+</style>
 </head>
 
 <body>
 
-<header class="navbar">
+<section class="hero-section">
+<!-- Floating pages using CSS only -->
+<div class="floating-pages" aria-hidden="true">
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+    <span class="bp-page"></span>
+</div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-9">
 
-    <a class="brand" th:href="@{/}">
-        Book Partner
-    </a>
 
-    <span>Jobs Management</span>
-
-</header>
-
-<main class="container">
-
-    <a class="back-link" th:href="@{/}">
-        &larr; Back to Home
-    </a>
-
-    <section class="page-heading">
-
-        <div>
-
-            <p class="eyebrow">EMPLOYEE MANAGEMENT</p>
-
-            <h1>All Jobs</h1>
-
-            <p class="subtitle">
-                Manage job designations and view associated employees.
-            </p>
-
+                <h1 class="hero-title">Jobs Directory</h1>
+                <p class="hero-subtitle">Manage job designations and view associated employees.</p>
+                <div class="hero-actions">
+                    <a th:href="@{/jobs/add(page=${currentPage},keyword=${keyword})}" class="hero-cta"><i class="bi bi-plus-lg"></i> Add Job</a>
+                    <a th:href="@{/}" class="hero-chip"><i class="bi bi-house-door"></i> Back to Home</a>
+                </div>
+            </div>
+            <div class="col-md-3 d-none d-md-flex book-emblem-wrap">
+                <svg viewBox="0 12.2222 220 195.5556" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="110" cy="110" r="96" fill="#26344E" />
+                    <rect x="64" y="64" width="18" height="68" rx="2" fill="#46618A" />
+                    <rect x="68" y="74" width="10" height="2" fill="#90A4C4" />
+                    <rect x="68" y="120" width="10" height="2" fill="#90A4C4" />
+                    <rect x="85" y="72" width="18" height="60" rx="2" fill="#7B3138" />
+                    <rect x="106" y="58" width="20" height="74" rx="2" fill="#B79552" />
+                    <rect x="111" y="70" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+                    <rect x="111" y="118" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+                    <rect x="129" y="76" width="16" height="56" rx="2" fill="#90A4C4" />
+                    <rect x="60" y="132" width="90" height="10" rx="2" fill="#B79552" />
+                    <rect x="52" y="142" width="106" height="10" rx="2" fill="#7B3138" />
+                    <rect x="46" y="152" width="118" height="10" rx="2" fill="#46618A" />
+                    <line x1="28" y1="163" x2="192" y2="163" stroke="#B79552" stroke-width="1.5" />
+                </svg>
+            </div>
         </div>
-
-        <a class="btn btn-primary"
-           th:href="@{/jobs/add(page=${currentPage},keyword=${keyword})}">
-
-            + Add Job
-
-        </a>
-
-    </section>
+    </div>
+</section>
+<main class="container main-content">
 
     <div class="alert success"
          th:if="${success}"
@@ -65,38 +138,63 @@
          th:text="${error}">
     </div>
 
-    <section class="panel">
+    <section class="directory-panel">
 
-        <form class="search-form"
-              th:action="@{/jobs}"
-              method="get">
+        <form class="filter-form" th:action="@{/jobs}" method="get">
 
+    <div class="filter-field search-field">
+        <label for="jobSearch">Search Jobs</label>
+        <div class="search-wrapper">
+            <i class="bi bi-search"></i>
             <input type="text"
+                   id="jobSearch" class="form-control"
                    name="keyword"
                    th:value="${keyword}"
-                   placeholder="Search job designation...">
+                   placeholder="Search by ID or designation">
+        </div>
+    </div>
 
-            <input type="hidden" name="page" value="1">
+    <div class="filter-field">
+        <label for="minLevel">Minimum Level</label>
+        <select id="minLevel" class="form-select" name="minLevel">
+            <option value="">All Levels</option>
+            <option th:each="level : ${minLevels}"
+                    th:value="${level}"
+                    th:text="${level}"
+                    th:selected="${level == minLevel}">
+            </option>
+        </select>
+    </div>
 
-            <button type="submit"
-                    class="btn btn-primary">
+    <div class="filter-field">
+        <label for="maxLevel">Maximum Level</label>
+        <select id="maxLevel" class="form-select" name="maxLevel">
+            <option value="">All Levels</option>
+            <option th:each="level : ${maxLevels}"
+                    th:value="${level}"
+                    th:text="${level}"
+                    th:selected="${level == maxLevel}">
+            </option>
+        </select>
+    </div>
 
-                Search
+    <input type="hidden" name="page" value="1">
 
-            </button>
+    <div class="filter-actions">
+        <button type="submit" class="primary-button">
+            <i class="bi bi-funnel"></i> Apply
+        </button>
 
-            <a class="btn btn-secondary"
-               th:href="@{/jobs}">
+        <a th:href="@{/jobs}" class="secondary-button">
+            Reset
+        </a>
+    </div>
 
-                Clear
-
-            </a>
-
-        </form>
+</form>
 
         <div class="table-responsive">
 
-            <table>
+            <table class="author-table">
 
                 <thead>
 
@@ -138,22 +236,14 @@
 
                     </td>
 
-                    <td class="actions">
+                    <td><div class="row-actions">
 
-                        <a class="btn btn-secondary btn-small"
-                           th:href="@{/jobs/{id}(id=${job.jobId})}">
-
-                            View
-
-                        </a>
-
-                        <a class="btn btn-outline btn-small"
+                        <a class="edit-button"
                            th:href="@{/jobs/{id}/edit(id=${job.jobId},
-                           page=${currentPage},keyword=${keyword})}">
+                           page=${currentPage},keyword=${keyword})}"><i class="bi bi-pencil-square"></i> Edit</a>
 
-                            Edit
-
-                        </a>
+                        <a class="books-button"
+                           th:href="@{/jobs/{id}(id=${job.jobId})}"><i class="bi bi-eye"></i> Show Details</a></div>
 
                     </td>
 
@@ -174,79 +264,47 @@
         </div>
 
         <!-- Pagination -->
+<div class="pagination-section">
 
-        <div class="pagination-bar">
+    <div class="record-count">
+        Showing
+        <strong th:text="${startJob}"></strong>
+        -
+        <strong th:text="${endJob}"></strong>
+        of
+        <strong th:text="${totalJobs}"></strong>
+        jobs
+    </div>
 
-            <div class="pagination-info">
+    <nav class="pagination-controls"
+         th:if="${totalPages > 1}">
 
-                Showing
+        <a class="page-button"
+           th:if="${currentPage > 1}"
+           th:href="@{/jobs(page=${currentPage - 1},keyword=${keyword},minLevel=${minLevel},maxLevel=${maxLevel})}">
+            <i class="bi bi-chevron-left"></i>
+        </a>
 
-                <strong th:text="${startJob}"></strong>
+        <a th:each="p : ${#numbers.sequence(1,totalPages)}"
+           th:class="${p == currentPage ? 'page-button active' : 'page-button'}"
+           th:text="${p}"
+           th:href="@{/jobs(page=${p},keyword=${keyword},minLevel=${minLevel},maxLevel=${maxLevel})}">
+        </a>
 
-                -
+        <a class="page-button"
+           th:if="${currentPage < totalPages}"
+           th:href="@{/jobs(page=${currentPage + 1},keyword=${keyword},minLevel=${minLevel},maxLevel=${maxLevel})}">
+            <i class="bi bi-chevron-right"></i>
+        </a>
 
-                <strong th:text="${endJob}"></strong>
-
-                of
-
-                <strong th:text="${totalJobs}"></strong>
-
-                jobs
-
-            </div>
-
-            <nav class="pagination"
-                 th:if="${totalPages > 1}">
-
-                <a class="page-btn"
-                   th:if="${currentPage > 1}"
-                   th:href="@{/jobs(page=${currentPage - 1},
-                   keyword=${keyword})}">
-
-                    Previous
-
-                </a>
-
-                <span class="page-btn disabled"
-                      th:if="${currentPage == 1}">
-
-                    Previous
-
-                </span>
-
-                <a class="page-btn"
-                   th:each="p : ${#numbers.sequence(1,totalPages)}"
-                   th:text="${p}"
-                   th:classappend="${p == currentPage ? 'active' : ''}"
-                   th:href="@{/jobs(page=${p},keyword=${keyword})}">
-                </a>
-
-                <a class="page-btn"
-                   th:if="${currentPage < totalPages}"
-                   th:href="@{/jobs(page=${currentPage + 1},
-                   keyword=${keyword})}">
-
-                    Next
-
-                </a>
-
-                <span class="page-btn disabled"
-                      th:if="${currentPage == totalPages}">
-
-                    Next
-
-                </span>
-
-            </nav>
-
-        </div>
-
-    </section>
+    </nav>
+</div>
+</section>
 
 </main>
 
-<footer>
-    Book Partner | Jobs Module
+<footer class="portal-footer">
+    Book Partner Portal | Capgemini Training Project
 </footer>
 
 <!-- Server-side Add/Edit Popup -->
