@@ -395,44 +395,7 @@ public class AuthorController {
     }
 
 
-    // ==========================================
-    // PAGE 4: VIEW ASSOCIATED BOOKS
-    // ==========================================
 
-    // Opens the Associated Books popup
-    @GetMapping("/{auId}/books/view")
-    public String showAssociatedBooks(
-            @PathVariable("auId") String auId,
-            Model model) {
-
-        // Loads the directory behind the popup
-        loadDirectory("", "", "", 1, model);
-
-        // Retrieves the selected author
-        AuthorDto author =
-                authorService.getAuthorById(auId);
-
-        // Sends the selected author details
-        model.addAttribute("selectedAuthor", author);
-
-        // Sends the associated book records
-        model.addAttribute("books",
-                authorService.getAssociatedBookList(auId));
-
-        // Opens the associated books template
-        return "author-books";
-    }
-
-
-    // Preserves the existing books JSON endpoint
-    @GetMapping("/{auId}/books")
-    @ResponseBody
-    public ResponseEntity<String> getAssociatedBooks(
-            @PathVariable("auId") String auId) {
-
-        // Calls the backend GET API
-        return authorService.getAssociatedBooks(auId);
-    }
 
 
     // ==========================================

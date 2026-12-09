@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Details | Book Partner</title>
+
+    <link rel="stylesheet" th:href="@{/css/jobs.css}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" th:href="@{/jobs}">Book Partner</a>
+    <span>Jobs Management</span>
+</header>
+
+<main class="container">
+
+    <a class="back-link"
+       th:href="@{/jobs/{id}(id=${job.jobId})}">
+        &larr; Back to Job Details
+    </a>
+
+    <div class="page-heading">
+
+        <div>
+            <p class="eyebrow">EMPLOYEE PROFILE</p>
+
+            <h1 th:text="${employee.fullName}"></h1>
+
+            <p class="subtitle"
+               th:text="${job.jobDesc}">
+            </p>
+        </div>
+
+        <span class="readonly-badge">Read Only</span>
+
+    </div>
+
+    <section class="panel">
+
+        <h2>Employee Information</h2>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Employee ID</span>
+                <strong th:text="${employee.empId}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>First Name</span>
+                <strong th:text="${employee.fname}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Middle Initial</span>
+                <strong th:text="${employee.minit == null
+                                  ? '-' : employee.minit}">
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Last Name</span>
+                <strong th:text="${employee.lname}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Job ID</span>
+                <strong th:text="${employee.jobId}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Job Designation</span>
+                <strong th:text="${job.jobDesc}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Job Level</span>
+                <strong th:text="${employee.jobLvl}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Publisher ID</span>
+                <strong th:text="${employee.pubId}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Hire Date</span>
+                <strong th:text="${employee.hireDate}"></strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>Book Partner | Jobs Module</footer>
+
+</body>
+</html>

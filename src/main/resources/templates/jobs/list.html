@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Jobs Management | Book Partner</title>
+
+    <link rel="stylesheet" th:href="@{/css/jobs.css}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" th:href="@{/jobs}">Book Partner</a>
+    <span>Jobs Management</span>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">EMPLOYEE MANAGEMENT</p>
+            <h1>All Jobs</h1>
+            <p class="subtitle">
+                Manage job designations and view employees.
+            </p>
+        </div>
+
+        <a class="btn btn-primary" th:href="@{/jobs/add}">
+            + Add Job
+        </a>
+    </div>
+
+    <div class="alert success"
+         th:if="${success}"
+         th:text="${success}">
+    </div>
+
+    <div class="alert error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <section class="panel">
+
+        <form class="search-form"
+              th:action="@{/jobs}"
+              method="get">
+
+            <input type="text"
+                   name="keyword"
+                   th:value="${keyword}"
+                   placeholder="Search job designation...">
+
+            <button class="btn btn-primary" type="submit">
+                Search
+            </button>
+
+            <a class="btn btn-secondary" th:href="@{/jobs}">
+                Clear
+            </a>
+        </form>
+
+        <div class="table-responsive">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Job ID</th>
+                    <th>Job Designation</th>
+                    <th>Min Level</th>
+                    <th>Max Level</th>
+                    <th>Employees</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="job : ${jobs}">
+
+                    <td th:text="${job.jobId}"></td>
+
+                    <td>
+                        <a class="job-link"
+                           th:href="@{/jobs/{id}(id=${job.jobId})}"
+                           th:text="${job.jobDesc}">
+                        </a>
+                    </td>
+
+                    <td th:text="${job.minLvl}"></td>
+
+                    <td th:text="${job.maxLvl}"></td>
+
+                    <td>
+                        <span class="count-badge"
+                              th:text="${job.employeeCount}">
+                        </span>
+                    </td>
+
+                    <td class="actions">
+
+                        <a class="btn btn-small btn-secondary"
+                           th:href="@{/jobs/{id}(id=${job.jobId})}">
+                            View
+                        </a>
+
+                        <a class="btn btn-small btn-outline"
+                           th:href="@{/jobs/{id}/edit(id=${job.jobId})}">
+                            Edit
+                        </a>
+
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(jobs)}">
+                    <td colspan="6" class="empty-state">
+                        No jobs found.
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>Book Partner | Jobs Module</footer>
+
+</body>
+</html>
