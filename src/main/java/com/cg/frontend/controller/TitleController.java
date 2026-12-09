@@ -1,13 +1,16 @@
 package com.cg.frontend.controller;
 
-import com.cg.frontend.dto.*;
+import com.cg.frontend.dto.PageMetaDto;
+import com.cg.frontend.dto.PublisherDto;
+import com.cg.frontend.dto.RoySchedDto;
+import com.cg.frontend.dto.TitleAuthorDto;
+import com.cg.frontend.dto.TitleDto;
 import com.cg.frontend.service.TitleService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import com.cg.frontend.dto.PageMetaDto;
-import com.cg.frontend.dto.PublisherDto;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,16 +37,22 @@ public class TitleController {
         List<TitleDto> titles;
         PageMetaDto pageMeta;
 
-        if (search != null && !search.isBlank()) {
-            titles = titleService.searchTitles(search);
+        try {
+            if (search != null && !search.isBlank()) {
+                titles = titleService.searchTitles(search.trim());
+                pageMeta = new PageMetaDto();
+                pageMeta.setTotalElements(titles.size());
+                pageMeta.setTotalPages(1);
+                pageMeta.setNumber(0);
+                pageMeta.setSize(Math.max(titles.size(), size));
+            } else {
+                titles = titleService.getAllTitles(page, size);
+                pageMeta = titleService.getPageMeta(page, size);
+            }
+        } catch (Exception ex) {
+            titles = List.of();
             pageMeta = new PageMetaDto();
-            pageMeta.setTotalElements(titles.size());
-            pageMeta.setTotalPages(1);
-            pageMeta.setNumber(0);
-            pageMeta.setSize(titles.size());
-        } else {
-            titles = titleService.getAllTitles(page, size);
-            pageMeta = titleService.getPageMeta(page, size);
+            model.addAttribute("errorMsg", "Unable to load titles from backend: " + ex.getMessage());
         }
 
         model.addAttribute("titles", titles);
@@ -53,55 +62,67 @@ public class TitleController {
         model.addAttribute("search", search);
         model.addAttribute("publishers", titleService.getAllPublishers());
         model.addAttribute("authors", titleService.getAllAuthors());
-        model.addAttribute("pageTitle", "Titles — Tanmay's Module");
+        model.addAttribute("pageTitle", "Titles & Royalty Schedules — Book Partner Portal");
         return "titles/list";
     }
 
     // ── Detail ────────────────────────────────────────────────────────────────
 
     @GetMapping("/{titleId}")
-    public String viewTitle(@PathVariable String titleId, Model model) {
-        TitleDto title = titleService.getTitleById(titleId);
-        if (title == null) return "redirect:/titles";
+    public String viewTitle(@PathVariable String titleId, Model model, RedirectAttributes ra) {
+        try {
+            TitleDto title = titleService.getTitleById(titleId);
+            if (title == null) {
+                ra.addFlashAttribute("errorMsg", "Title '" + titleId + "' was not found.");
+                return "redirect:/titles";
+            }
 
-        List<TitleAuthorDto>      titleAuthors = titleService.getAuthorsByTitle(titleId);
-        List<RoySchedDto>         royScheds    = titleService.getRoySchedByTitle(titleId);
-        List<Map<String, String>> allAuthors   = titleService.getAllAuthors();
+            List<TitleAuthorDto> titleAuthors = titleService.getAuthorsByTitle(titleId);
+            List<RoySchedDto> royScheds = titleService.getRoySchedByTitle(titleId);
+            List<Map<String, String>> allAuthors = titleService.getAllAuthors();
 
-        Map<String, String> authorNames = new LinkedHashMap<>();
-        for (Map<String, String> a : allAuthors) {
-            authorNames.put(a.get("auId"), a.get("auFname") + " " + a.get("auLname"));
+            Map<String, String> authorNames = new LinkedHashMap<>();
+            for (Map<String, String> a : allAuthors) {
+                String auId = a.get("auId");
+                if (auId != null && !auId.isBlank()) {
+                    authorNames.put(auId, (a.getOrDefault("auFname", "") + " " + a.getOrDefault("auLname", "")).trim());
+                }
+            }
+
+            Map<String, String> publisherNames = new LinkedHashMap<>();
+            for (PublisherDto pub : titleService.getAllPublishers()) {
+                if (pub.getPubId() != null) {
+                    publisherNames.put(pub.getPubId(), pub.getPubName());
+                }
+            }
+
+            model.addAttribute("title", title);
+            model.addAttribute("titleAuthors", titleAuthors);
+            model.addAttribute("royScheds", royScheds);
+            model.addAttribute("authorNames", authorNames);
+            model.addAttribute("publisherNames", publisherNames);
+            model.addAttribute("publishers", titleService.getAllPublishers());
+            model.addAttribute("pageTitle", "Title Detail — " + (title.getTitle() != null ? title.getTitle() : titleId));
+            return "titles/detail";
+        } catch (Exception ex) {
+            ra.addFlashAttribute("errorMsg", "Unable to load title details: " + ex.getMessage());
+            return "redirect:/titles";
         }
-
-        Map<String, String> publisherNames = new LinkedHashMap<>();
-        for (PublisherDto pub : titleService.getAllPublishers()) {
-            publisherNames.put(pub.getPubId(), pub.getPubName());
-        }
-
-        model.addAttribute("title", title);
-        model.addAttribute("titleAuthors", titleAuthors);
-        model.addAttribute("royScheds", royScheds);
-        model.addAttribute("authorNames", authorNames);
-        model.addAttribute("publisherNames", publisherNames);
-        model.addAttribute("publishers", titleService.getAllPublishers());
-        model.addAttribute("pageTitle", "Title Detail — " + title.getTitle());
-        return "titles/detail";
     }
 
-    // ── Create ────────────────────────────────────────────────────────────────
+    // ── Create (Titles only; roysched and titleauthor are read-only) ─────────
 
     @PostMapping("/create")
     public String createTitle(
             @ModelAttribute TitleDto titleDto,
-            @RequestParam(value = "authorIds",       required = false) List<String>  authorIds,
-            @RequestParam(value = "authorRoyalties", required = false) List<Integer> authorRoyalties,
-            @RequestParam(value = "rs_lorange",      required = false) List<Integer> rsLoranges,
-            @RequestParam(value = "rs_hirange",      required = false) List<Integer> rsHiranges,
-            @RequestParam(value = "rs_royalty",      required = false) List<Integer> rsRoyalties,
             RedirectAttributes ra) {
 
-        if (authorIds == null || authorIds.isEmpty()) {
-            ra.addFlashAttribute("errorMsg", "At least one author is required.");
+        if (titleDto.getTitleId() == null || titleDto.getTitleId().isBlank()) {
+            ra.addFlashAttribute("errorMsg", "Title ID is required.");
+            return "redirect:/titles?error=create";
+        }
+        if (titleDto.getTitle() == null || titleDto.getTitle().isBlank()) {
+            ra.addFlashAttribute("errorMsg", "Title name is required.");
             return "redirect:/titles?error=create";
         }
 
@@ -111,23 +132,10 @@ public class TitleController {
             return "redirect:/titles?error=create";
         }
 
-        titleService.linkAuthorsToTitle(titleDto.getTitleId(), authorIds, authorRoyalties);
-
-        if (rsLoranges != null && !rsLoranges.isEmpty()) {
-            for (int i = 0; i < rsLoranges.size(); i++) {
-                RoySchedDto rs = new RoySchedDto();
-                rs.setTitleId(titleDto.getTitleId());
-                rs.setLorange(rsLoranges.get(i));
-                rs.setHirange(rsHiranges.get(i));
-                rs.setRoyalty(rsRoyalties.get(i));
-                titleService.createRoySched(rs);
-            }
-        }
-
         return "redirect:/titles?success=create";
     }
 
-    // ── Update ────────────────────────────────────────────────────────────────
+    // ── Update (Titles only; preserves existing pubId if omitted) ────────────
 
     @PostMapping("/update/{titleId}")
     public String updateTitle(
@@ -136,6 +144,13 @@ public class TitleController {
             RedirectAttributes ra) {
 
         titleDto.setTitleId(titleId);
+        if (titleDto.getPubId() == null || titleDto.getPubId().isBlank()) {
+            TitleDto existing = titleService.getTitleById(titleId);
+            if (existing != null && existing.getResolvedPubId() != null) {
+                titleDto.setPubId(existing.getResolvedPubId());
+            }
+        }
+
         String error = titleService.updateTitle(titleId, titleDto);
         if (error != null) {
             ra.addFlashAttribute("errorMsg", error);
@@ -145,67 +160,11 @@ public class TitleController {
         return "redirect:/titles/" + titleId + "?success=update";
     }
 
-    // ── Royalty Schedule ──────────────────────────────────────────────────────
+    // ── Read-Only Royalty Schedule Lookup ────────────────────────────────────
 
     @GetMapping("/{titleId}/royscheds")
     @ResponseBody
     public List<RoySchedDto> getRoyScheds(@PathVariable String titleId) {
         return titleService.getRoySchedByTitle(titleId);
-    }
-
-    @PostMapping("/{titleId}/royscheds")
-    public String createRoyScheds(
-            @PathVariable String titleId,
-            @RequestParam("rs_lorange") List<Integer> loranges,
-            @RequestParam("rs_hirange") List<Integer> hiranges,
-            @RequestParam("rs_royalty") List<Integer> royalties,
-            RedirectAttributes ra) {
-
-        for (int i = 0; i < loranges.size(); i++) {
-            RoySchedDto rs = new RoySchedDto();
-            rs.setTitleId(titleId);
-            rs.setLorange(loranges.get(i));
-            rs.setHirange(hiranges.get(i));
-            rs.setRoyalty(royalties.get(i));
-            titleService.createRoySched(rs);
-        }
-        return "redirect:/titles/" + titleId + "?success=update";
-    }
-
-    @PostMapping("/{titleId}/royscheds/update")
-    public String updateRoyScheds(
-            @PathVariable String titleId,
-            @RequestParam(value = "rs_id",          required = false) List<Integer> ids,
-            @RequestParam(value = "rs_lorange",     required = false) List<Integer> loranges,
-            @RequestParam(value = "rs_hirange",     required = false) List<Integer> hiranges,
-            @RequestParam(value = "rs_royalty",     required = false) List<Integer> royalties,
-            @RequestParam(value = "rs_new_lorange", required = false) List<Integer> newLoranges,
-            @RequestParam(value = "rs_new_hirange", required = false) List<Integer> newHiranges,
-            @RequestParam(value = "rs_new_royalty", required = false) List<Integer> newRoyalties,
-            RedirectAttributes ra) {
-
-        if (ids != null) {
-            for (int i = 0; i < ids.size(); i++) {
-                RoySchedDto rs = new RoySchedDto();
-                rs.setTitleId(titleId);
-                rs.setLorange(loranges.get(i));
-                rs.setHirange(hiranges.get(i));
-                rs.setRoyalty(royalties.get(i));
-                titleService.updateRoySched(ids.get(i), rs);
-            }
-        }
-
-        if (newLoranges != null) {
-            for (int i = 0; i < newLoranges.size(); i++) {
-                RoySchedDto rs = new RoySchedDto();
-                rs.setTitleId(titleId);
-                rs.setLorange(newLoranges.get(i));
-                rs.setHirange(newHiranges.get(i));
-                rs.setRoyalty(newRoyalties.get(i));
-                titleService.createRoySched(rs);
-            }
-        }
-
-        return "redirect:/titles/" + titleId + "?success=update";
     }
 }
