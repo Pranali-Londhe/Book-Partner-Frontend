@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<!-- Defines the HTML document with Thymeleaf support -->
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <!-- Displays the Book Partner logo in the browser tab -->
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+
+    <!-- Defines character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Defines the webpage title -->
+    <title>Author & Associated Book Details</title>
+
+    <!-- Imports Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Imports Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Imports the common portal fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Imports the existing author styles -->
+    <link rel="stylesheet" th:href="@{/css/authors.css}">
+
+    <!-- Imports the common portal enhancements -->
+    <link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
+
+    <!-- Imports the author enhancements -->
+    <link rel="stylesheet" th:href="@{/css/authors-enhance.css}">
+
+    <!-- Imports the details page styles -->
+    <link rel="stylesheet" th:href="@{/css/author-popup.css}">
+
+</head>
+
+<body>
+
+<!-- Defines the full webpage header -->
+<section class="hero-section">
+
+    <!-- Displays animated floating pages using CSS -->
+    <div class="floating-pages" aria-hidden="true">
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+    </div>
+
+    <!-- Contains the header content -->
+    <div class="container">
+
+        <!-- Aligns the heading and logo -->
+        <div class="row align-items-center">
+
+            <!-- Displays the left-side content -->
+            <div class="col-md-9">
+
+                <!-- Displays the webpage heading -->
+                <h1 class="hero-title">
+                    Author & Associated Book Details
+                </h1>
+
+                <!-- Displays the webpage description -->
+                <p class="hero-subtitle">
+                    Explore author information and associated publications.
+                </p>
+
+                <!-- Displays navigation buttons -->
+                <div class="hero-actions">
+
+                    <!-- Returns to the Author Directory -->
+                    <a th:href="@{/authors}" class="hero-chip">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Authors
+                    </a>
+
+                    <!-- Returns to the homepage -->
+                    <a th:href="@{/}" class="hero-chip">
+                        <i class="bi bi-house-door"></i>
+                        Back to Home
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Displays the common book emblem -->
+            <div class="col-md-3 d-none d-md-flex book-emblem-wrap">
+
+                <!-- Defines the existing portal logo -->
+                <svg viewBox="0 12.2222 220 195.5556"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+
+                    <circle cx="110" cy="110" r="96" fill="#26344E" />
+
+                    <rect x="64" y="64" width="18" height="68" rx="2" fill="#46618A" />
+
+                    <rect x="68" y="74" width="10" height="2" fill="#90A4C4" />
+
+                    <rect x="68" y="120" width="10" height="2" fill="#90A4C4" />
+
+                    <rect x="85" y="72" width="18" height="60" rx="2" fill="#7B3138" />
+
+                    <rect x="106" y="58" width="20" height="74" rx="2" fill="#B79552" />
+
+                    <rect x="111" y="70" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+
+                    <rect x="111" y="118" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+
+                    <rect x="129" y="76" width="16" height="56" rx="2" fill="#90A4C4" />
+
+                    <rect x="60" y="132" width="90" height="10" rx="2" fill="#B79552" />
+
+                    <rect x="52" y="142" width="106" height="10" rx="2" fill="#7B3138" />
+
+                    <rect x="46" y="152" width="118" height="10" rx="2" fill="#46618A" />
+
+                    <line x1="28" y1="163" x2="192" y2="163" stroke="#B79552" stroke-width="1.5" />
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Defines the main webpage content -->
+<main class="container main-content author-details-page">
+
+    <!-- Displays the author information panel -->
+    <section class="details-panel">
+
+        <!-- Displays the selected author's summary -->
+        <div class="selected-author-card">
+
+            <!-- Displays the author icon -->
+            <div class="selected-author-icon">
+
+                <i class="bi bi-person-fill"></i>
+
+            </div>
+
+            <!-- Displays the author name and ID -->
+            <div class="selected-author-info">
+
+                <!-- Displays the full author name -->
+                <h3 th:text="${selectedAuthor.auFname()
+                    + ' ' + selectedAuthor.auLname()}">
+                </h3>
+
+                <!-- Displays the author ID -->
+                <p>
+                    Author ID:
+                    <span th:text="${selectedAuthor.auId()}"></span>
+                </p>
+
+            </div>
+
+            <!-- Displays the associated book count -->
+            <div class="book-count">
+
+                <strong th:text="${#lists.size(books)}">0</strong>
+
+                <span>Associated Books</span>
+
+            </div>
+
+        </div>
+
+        <!-- Displays the author information heading -->
+        <div class="details-section-heading">
+
+            <h2>
+                <i class="bi bi-person-vcard"></i>
+                Author Information
+            </h2>
+
+            <span class="read-only-label">
+                <i class="bi bi-eye"></i>
+                Read Only
+            </span>
+
+        </div>
+
+        <!-- Displays all nine fields from the authors table -->
+        <div class="author-information-grid">
+
+            <!-- Displays the author ID -->
+            <div class="detail-field">
+
+                <label>Author ID</label>
+
+                <span th:text="${selectedAuthor.auId()}"></span>
+
+            </div>
+
+            <!-- Displays the first name -->
+            <div class="detail-field">
+
+                <label>First Name</label>
+
+                <span th:text="${selectedAuthor.auFname()}"></span>
+
+            </div>
+
+            <!-- Displays the last name -->
+            <div class="detail-field">
+
+                <label>Last Name</label>
+
+                <span th:text="${selectedAuthor.auLname()}"></span>
+
+            </div>
+
+            <!-- Displays the phone number -->
+            <div class="detail-field">
+
+                <label>Phone Number</label>
+
+                <span th:text="${selectedAuthor.phone() != null
+                    ? selectedAuthor.phone() : '-'}"></span>
+
+            </div>
+
+            <!-- Displays the city -->
+            <div class="detail-field">
+
+                <label>City</label>
+
+                <span th:text="${selectedAuthor.city() != null
+                    ? selectedAuthor.city() : '-'}"></span>
+
+            </div>
+
+            <!-- Displays the state -->
+            <div class="detail-field">
+
+                <label>State</label>
+
+                <span th:text="${selectedAuthor.state() != null
+                    ? selectedAuthor.state() : '-'}"></span>
+
+            </div>
+
+            <!-- Displays the ZIP code -->
+            <div class="detail-field">
+
+                <label>ZIP Code</label>
+
+                <span th:text="${selectedAuthor.zip() != null
+                    ? selectedAuthor.zip() : '-'}"></span>
+
+            </div>
+
+            <!-- Displays the contract value -->
+            <div class="detail-field">
+
+                <label>Contract</label>
+
+                <span th:text="${selectedAuthor.contract() != null
+                    ? selectedAuthor.contract() : '-'}"></span>
+
+            </div>
+
+            <!-- Displays the author's address -->
+            <div class="detail-field">
+
+                <label>Address</label>
+
+                <span th:text="${selectedAuthor.address() != null
+                    ? selectedAuthor.address() : '-'}"></span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Displays information from both secondary tables -->
+    <section class="details-panel">
+
+        <!-- Displays the associated books heading -->
+        <div class="details-section-heading">
+
+            <h2>
+                <i class="bi bi-book"></i>
+                Associated Books
+            </h2>
+
+            <span class="read-only-label">
+                <i class="bi bi-eye"></i>
+                Read Only
+            </span>
+
+        </div>
+
+        <!-- Displays the table description -->
+        <p class="details-description">
+            View publications, author order and royalty percentages
+            associated with this author.
+        </p>
+
+        <!-- Displays the table when associated books exist -->
+        <div class="books-table-wrapper"
+             th:unless="${#lists.isEmpty(books)}">
+
+            <!-- Defines the associated books table -->
+            <table class="associated-books-table">
+
+                <!-- Defines the table headings -->
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Book ID</th>
+
+                        <th scope="col">Book Title</th>
+
+                        <th scope="col">Type</th>
+
+                        <th scope="col">Price</th>
+
+                        <th scope="col">Publication Date</th>
+
+                        <th scope="col">Author Order</th>
+
+                        <th scope="col">Royalty %</th>
+
+                    </tr>
+
+                </thead>
+
+                <!-- Displays the associated book records -->
+                <tbody>
+
+                    <!-- Iterates through all associated books -->
+                    <tr th:each="book : ${books}">
+
+                        <!-- Displays title_id from titleauthor -->
+                        <td class="book-id"
+                            th:text="${book.titleId()}">
+                        </td>
+
+                        <!-- Displays title from titles -->
+                        <td class="book-title"
+                            th:text="${book.title()}">
+                        </td>
+
+                        <!-- Displays type from titles -->
+                        <td>
+
+                            <span class="book-type"
+                                  th:text="${book.type() != null
+                                  ? book.type() : '-'}">
+                            </span>
+
+                        </td>
+
+                        <!-- Displays price from titles -->
+                        <td th:text="${book.price() != null
+                            ? '$' + #numbers.formatDecimal(
+                            book.price(), 1, 2) : '-'}">
+                        </td>
+
+                        <!-- Displays pubdate from titles -->
+                        <td th:text="${book.pubdate() != null
+                            ? #temporals.format(
+                            book.pubdate(), 'dd MMM yyyy') : '-'}">
+                        </td>
+
+                        <!-- Displays au_ord from titleauthor -->
+                        <td th:text="${book.auOrd() != null
+                            ? book.auOrd() : '-'}">
+                        </td>
+
+                        <!-- Displays royaltyper from titleauthor -->
+                        <td>
+
+                            <span class="royalty-badge"
+                                  th:text="${book.royaltyPer() != null
+                                  ? book.royaltyPer() + '%' : '-'}">
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Displays a message when no books exist -->
+        <div class="books-empty-state"
+             th:if="${#lists.isEmpty(books)}">
+
+            <!-- Displays the empty state icon -->
+            <i class="bi bi-book"></i>
+
+            <!-- Displays the empty state heading -->
+            <h3>No Associated Books</h3>
+
+            <!-- Displays the empty state description -->
+            <p>
+                No books are currently associated with this author.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Displays the common portal footer -->
+<footer class="portal-footer">
+
+    <p>Book Partner Portal | Capgemini Training Project</p>
+
+</footer>
+
+</body>
+
+</html>
