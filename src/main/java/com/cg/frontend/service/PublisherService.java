@@ -1,9 +1,8 @@
 package com.cg.frontend.service;
 
-import com.cg.frontend.dto.PageMetaDto;
-import com.cg.frontend.dto.PublisherDto;
-import com.cg.frontend.dto.PublisherTitleDto;
-
+import com.cg.frontend.dto.AssociatedBooksDto;
+import com.cg.frontend.dto.AuthorDto;
+import com.cg.frontend.dto.EmployeeDto;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -36,7 +35,7 @@ public class PublisherService {
     }
 
     // Get all publishers with pagination
-    public List<PublisherDto> getAllPublishers(int page, int size) {
+    public List<AssociatedBooksDto.PublisherDto> getAllPublishers(int page, int size) {
 
         try {
             String url = baseUrl + "/publishers?page=" + page + "&size=" + size;
@@ -52,12 +51,12 @@ public class PublisherService {
 
             JsonNode embedded = body.path("_embedded").path("publishers");
 
-            List<PublisherDto> publishers = new ArrayList<>();
+            List<AssociatedBooksDto.PublisherDto> publishers = new ArrayList<>();
 
             if (embedded.isArray()) {
                 for (JsonNode node : embedded) {
-                    PublisherDto publisher =
-                            objectMapper.treeToValue(node, PublisherDto.class);
+                    AssociatedBooksDto.PublisherDto publisher =
+                            objectMapper.treeToValue(node, AssociatedBooksDto.PublisherDto.class);
 
                     publishers.add(publisher);
                 }
@@ -72,7 +71,7 @@ public class PublisherService {
     }
 
     // Get pagination metadata
-    public PageMetaDto getPageMeta(int page, int size) {
+    public AuthorDto.PageMetaDto getPageMeta(int page, int size) {
 
         try {
             String url = baseUrl + "/publishers?page=" + page + "&size=" + size;
@@ -83,25 +82,25 @@ public class PublisherService {
                     .body(JsonNode.class);
 
             if (body == null) {
-                return new PageMetaDto();
+                return new AuthorDto.PageMetaDto();
             }
 
             JsonNode pageNode = body.path("page");
 
             if (pageNode.isMissingNode() || pageNode.isNull()) {
-                return new PageMetaDto();
+                return new AuthorDto.PageMetaDto();
             }
 
-            return objectMapper.treeToValue(pageNode, PageMetaDto.class);
+            return objectMapper.treeToValue(pageNode, AuthorDto.PageMetaDto.class);
 
         } catch (Exception e) {
             System.err.println("[PublisherService] getPageMeta failed: " + e.getMessage());
-            return new PageMetaDto();
+            return new AuthorDto.PageMetaDto();
         }
     }
 
     // Search publishers
-    public List<PublisherDto> searchPublishers(String query) {
+    public List<AssociatedBooksDto.PublisherDto> searchPublishers(String query) {
 
         try {
             String url = baseUrl + "/publishers?page=0&size=100";
@@ -117,14 +116,14 @@ public class PublisherService {
 
             JsonNode embedded = body.path("_embedded").path("publishers");
 
-            List<PublisherDto> publishers = new ArrayList<>();
+            List<AssociatedBooksDto.PublisherDto> publishers = new ArrayList<>();
             String searchQuery = query.trim().toLowerCase();
 
             if (embedded.isArray()) {
                 for (JsonNode node : embedded) {
 
-                    PublisherDto publisher =
-                            objectMapper.treeToValue(node, PublisherDto.class);
+                    AssociatedBooksDto.PublisherDto publisher =
+                            objectMapper.treeToValue(node, AssociatedBooksDto.PublisherDto.class);
 
                     if (matchesQuery(publisher, searchQuery)) {
                         publishers.add(publisher);
@@ -141,7 +140,7 @@ public class PublisherService {
     }
 
     // Check whether publisher matches search query
-    private boolean matchesQuery(PublisherDto publisher, String query) {
+    private boolean matchesQuery(AssociatedBooksDto.PublisherDto publisher, String query) {
 
         if (publisher == null || query == null || query.isBlank()) {
             return false;
@@ -161,7 +160,7 @@ public class PublisherService {
     }
 
     // Get publisher by ID
-    public PublisherDto getPublisherById(String pubId) {
+    public AssociatedBooksDto.PublisherDto getPublisherById(String pubId) {
 
         try {
             String url = UriComponentsBuilder
@@ -173,7 +172,7 @@ public class PublisherService {
             return restClient.get()
                     .uri(url)
                     .retrieve()
-                    .body(PublisherDto.class);
+                    .body(AssociatedBooksDto.PublisherDto.class);
 
         } catch (Exception e) {
             System.err.println("[PublisherService] getPublisherById failed: " + e.getMessage());
@@ -182,7 +181,7 @@ public class PublisherService {
     }
 
     // Get titles belonging to a publisher
-    public List<PublisherTitleDto> getTitlesByPublisher(String pubId) {
+    public List<EmployeeDto.PublisherTitleDto> getTitlesByPublisher(String pubId) {
 
         try {
             String url = UriComponentsBuilder
@@ -202,12 +201,12 @@ public class PublisherService {
 
             JsonNode embedded = body.path("_embedded").path("titles");
 
-            List<PublisherTitleDto> titles = new ArrayList<>();
+            List<EmployeeDto.PublisherTitleDto> titles = new ArrayList<>();
 
             if (embedded.isArray()) {
                 for (JsonNode node : embedded) {
 
-                    PublisherTitleDto title = new PublisherTitleDto();
+                    EmployeeDto.PublisherTitleDto title = new EmployeeDto.PublisherTitleDto();
 
                     title.setTitleId(node.path("titleId").asText(null));
                     title.setTitle(node.path("title").asText(null));
@@ -237,7 +236,7 @@ public class PublisherService {
     }
 
     // Create publisher
-    public String createPublisher(PublisherDto publisher) {
+    public String createPublisher(AssociatedBooksDto.PublisherDto publisher) {
 
         try {
             String url = baseUrl + "/publishers";
@@ -252,7 +251,7 @@ public class PublisherService {
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(publisher)
                     .retrieve()
-                    .toEntity(PublisherDto.class);
+                    .toEntity(AssociatedBooksDto.PublisherDto.class);
 
             System.out.println(
                     "[PublisherService] Create status: " + response.getStatusCode()
@@ -281,7 +280,7 @@ public class PublisherService {
     }
 
     // Update publisher
-    public String updatePublisher(String pubId, PublisherDto publisher) {
+    public String updatePublisher(String pubId, AssociatedBooksDto.PublisherDto publisher) {
 
         try {
             String url = UriComponentsBuilder
@@ -300,7 +299,7 @@ public class PublisherService {
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(publisher)
                     .retrieve()
-                    .toEntity(PublisherDto.class);
+                    .toEntity(AssociatedBooksDto.PublisherDto.class);
 
             System.out.println(
                     "[PublisherService] Update status: " + response.getStatusCode()
