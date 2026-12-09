@@ -7,6 +7,7 @@ import com.cg.frontend.dto.AuthorDto;
 // Imports the Associated Books DTO
 import com.cg.frontend.dto.AssociatedBooksDto;
 
+// Imports JSON tree handling
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
