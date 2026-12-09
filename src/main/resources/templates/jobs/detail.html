@@ -1,20 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>Job Details | Book Partner</title>
 
     <link rel="stylesheet" th:href="@{/css/jobs.css}">
+
 </head>
 
 <body>
 
 <header class="navbar">
-    <a class="brand" th:href="@{/jobs}">Book Partner</a>
+
+    <a class="brand" th:href="@{/}">
+        Book Partner
+    </a>
+
     <span>Jobs Management</span>
+
 </header>
 
 <main class="container">
@@ -23,8 +32,10 @@
         &larr; Back to All Jobs
     </a>
 
-    <div class="page-heading">
+    <section class="page-heading">
+
         <div>
+
             <p class="eyebrow">JOB DETAILS</p>
 
             <h1 th:text="${job.jobDesc}"></h1>
@@ -32,62 +43,90 @@
             <p class="subtitle">
                 View job information and associated employees.
             </p>
+
         </div>
 
         <a class="btn btn-primary"
-           th:href="@{/jobs/{id}/edit(id=${job.jobId})}">
+           th:href="@{/jobs/{id}/edit(id=${job.jobId},
+           fromDetail=true)}">
+
             Edit Job
+
         </a>
-    </div>
+
+    </section>
 
     <div class="alert success"
          th:if="${success}"
          th:text="${success}">
     </div>
 
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <span>Job ID</span>
-            <strong th:text="${job.jobId}"></strong>
-        </div>
-
-        <div class="stat-card">
-            <span>Minimum Level</span>
-            <strong th:text="${job.minLvl}"></strong>
-        </div>
-
-        <div class="stat-card">
-            <span>Maximum Level</span>
-            <strong th:text="${job.maxLvl}"></strong>
-        </div>
-
-        <div class="stat-card">
-            <span>Total Employees</span>
-            <strong th:text="${job.employeeCount}"></strong>
-        </div>
-
+    <div class="alert error"
+         th:if="${error}"
+         th:text="${error}">
     </div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <span>Job ID</span>
+
+            <strong th:text="${job.jobId}"></strong>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Minimum Level</span>
+
+            <strong th:text="${job.minLvl}"></strong>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Maximum Level</span>
+
+            <strong th:text="${job.maxLvl}"></strong>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Total Employees</span>
+
+            <strong th:text="${job.employeeCount}"></strong>
+
+        </div>
+
+    </section>
 
     <section class="panel">
 
         <div class="section-heading">
-            <h2>Employees in this Job</h2>
+
+            <h2>Associated Employees</h2>
+
             <span class="count-badge"
                   th:text="${job.employeeCount}">
             </span>
+
         </div>
 
         <div class="table-responsive">
 
             <table>
+
                 <thead>
+
                 <tr>
                     <th>Employee ID</th>
                     <th>Employee Name</th>
                     <th>Job Level</th>
-                    <th>Action</th>
+                    <th>Actions</th>
                 </tr>
+
                 </thead>
 
                 <tbody>
@@ -101,21 +140,30 @@
                     <td th:text="${employee.jobLvl}"></td>
 
                     <td>
-                        <a class="btn btn-small btn-secondary"
+
+                        <a class="btn btn-outline btn-small"
                            th:href="@{/jobs/employee/{id}(id=${employee.empId})}">
+
                             View Details
+
                         </a>
+
                     </td>
 
                 </tr>
 
                 <tr th:if="${#lists.isEmpty(employees)}">
+
                     <td colspan="4" class="empty-state">
+
                         No employees assigned to this job.
+
                     </td>
+
                 </tr>
 
                 </tbody>
+
             </table>
 
         </div>
@@ -124,7 +172,16 @@
 
 </main>
 
-<footer>Book Partner | Jobs Module</footer>
+<footer>
+    Book Partner | Jobs Module
+</footer>
+
+<th:block th:if="${popup != null}">
+
+    <div th:replace="~{jobs/job-modal :: jobModal}"></div>
+
+</th:block>
 
 </body>
+
 </html>

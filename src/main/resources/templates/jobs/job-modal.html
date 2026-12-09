@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<body>
+
+<div class="job-popup-overlay"
+     th:fragment="jobModal">
+
+    <section class="job-modal job-popup-box"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modalTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    JOB MANAGEMENT
+                </p>
+
+                <h2 id="modalTitle"
+                    th:text="${popup == 'add'
+                    ? 'Add New Job' : 'Edit Job'}">
+                </h2>
+
+            </div>
+
+            <a class="modal-close"
+               aria-label="Close popup"
+               th:href="${fromDetail}
+               ? @{/jobs/{id}(id=${formJob.jobId})}
+               : @{/jobs(page=${currentPage},keyword=${keyword})}">
+
+                &times;
+
+            </a>
+
+        </div>
+
+        <!-- Validation error -->
+
+        <div id="modalError"
+             class="alert error"
+             th:if="${popupError != null}"
+             th:text="${popupError}">
+        </div>
+
+        <!-- Add/Edit Form -->
+
+        <form id="jobModalForm"
+              method="post"
+              th:object="${formJob}"
+              th:action="${popup == 'add'}
+              ? @{/jobs/add}
+              : @{/jobs/{id}/edit(id=${formJob.jobId})}">
+
+            <input type="hidden"
+                   name="page"
+                   th:value="${currentPage}">
+
+            <input type="hidden"
+                   name="keyword"
+                   th:value="${keyword}">
+
+            <input type="hidden"
+                   name="fromDetail"
+                   th:value="${fromDetail}">
+
+            <!-- Job ID only for Edit -->
+
+            <div class="form-group"
+                 th:if="${popup == 'edit'}">
+
+                <label>Job ID</label>
+
+                <input type="text"
+                       th:value="${formJob.jobId}"
+                       readonly>
+
+            </div>
+
+            <!-- Job Designation -->
+
+            <div class="form-group">
+
+                <label for="jobDesc">
+                    Job Designation
+                </label>
+
+                <input type="text"
+                       id="jobDesc"
+                       th:field="*{jobDesc}"
+                       placeholder="Enter job designation"
+                       maxlength="50"
+                       required
+                       autofocus>
+
+                <small>Maximum 50 characters.</small>
+
+            </div>
+
+            <!-- Minimum and Maximum Levels -->
+
+            <div class="modal-levels">
+
+                <div class="form-group">
+
+                    <label for="minLvl">
+                        Minimum Level
+                    </label>
+
+                    <input type="number"
+                           id="minLvl"
+                           th:field="*{minLvl}"
+                           min="10"
+                           max="250"
+                           placeholder="10"
+                           required>
+
+                    <small>Minimum allowed level is 10.</small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="maxLvl">
+                        Maximum Level
+                    </label>
+
+                    <input type="number"
+                           id="maxLvl"
+                           th:field="*{maxLvl}"
+                           min="10"
+                           max="250"
+                           placeholder="250"
+                           required>
+
+                    <small>Maximum allowed level is 250.</small>
+
+                </div>
+
+            </div>
+
+            <!-- Form Actions -->
+
+            <div class="form-actions modal-actions">
+
+                <a class="btn btn-secondary"
+                   th:href="${fromDetail}
+                   ? @{/jobs/{id}(id=${formJob.jobId})}
+                   : @{/jobs(page=${currentPage},keyword=${keyword})}">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        th:text="${popup == 'add'
+                        ? 'Save Job' : 'Update Job'}">
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+</body>
+
+</html>
