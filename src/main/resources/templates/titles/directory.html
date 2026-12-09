@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<!-- Defines the HTML document with Thymeleaf support -->
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:fragment="directoryLayout(popup)">
+
+<head>
+
+    <!-- Defines character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sets the webpage title -->
+    <title th:text="${pageTitle}">Title Directory</title>
+
+    <!-- Imports Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Imports Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Imports the same fonts used on the homepage -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Imports the directory and popup CSS files -->
+    <link rel="stylesheet" th:href="@{/css/authors.css}">
+
+    <link rel="stylesheet" th:href="@{/css/portal-enhance.css}">
+
+    <link rel="stylesheet" th:href="@{/css/authors-enhance.css}">
+
+    <link rel="stylesheet" th:href="@{/css/title-popup.css}">
+
+    <link rel="stylesheet" th:href="@{/css/titles-enhance.css}">
+</head>
+
+<body>
+
+<!-- Header section -->
+<section class="hero-section">
+    <!-- Floating pages using CSS only -->
+    <div class="floating-pages" aria-hidden="true">
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+        <span class="bp-page"></span>
+    </div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-9">
+                <h1 class="hero-title">Title Directory</h1>
+                <p class="hero-subtitle">Browse, search, and manage title records and royalty schedules.</p>
+                <div class="hero-actions">
+                    <a th:href="@{/titles/add}" class="hero-cta"><i class="bi bi-plus-lg"></i> Add Title</a>
+                    <a th:href="@{/}" class="hero-chip"><i class="bi bi-house-door"></i> Back to Home</a>
+                </div>
+            </div>
+            <div class="col-md-3 d-none d-md-flex book-emblem-wrap">
+                <svg viewBox="0 12.2222 220 195.5556" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="110" cy="110" r="96" fill="#26344E" />
+                    <rect x="64" y="64" width="18" height="68" rx="2" fill="#46618A" />
+                    <rect x="68" y="74" width="10" height="2" fill="#90A4C4" />
+                    <rect x="68" y="120" width="10" height="2" fill="#90A4C4" />
+                    <rect x="85" y="72" width="18" height="60" rx="2" fill="#7B3138" />
+                    <rect x="106" y="58" width="20" height="74" rx="2" fill="#B79552" />
+                    <rect x="111" y="70" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+                    <rect x="111" y="118" width="10" height="2" fill="#FAF8F3" opacity="0.7" />
+                    <rect x="129" y="76" width="16" height="56" rx="2" fill="#90A4C4" />
+                    <rect x="60" y="132" width="90" height="10" rx="2" fill="#B79552" />
+                    <rect x="52" y="142" width="106" height="10" rx="2" fill="#7B3138" />
+                    <rect x="46" y="152" width="118" height="10" rx="2" fill="#46618A" />
+                    <line x1="28" y1="163" x2="192" y2="163" stroke="#B79552" stroke-width="1.5" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main webpage content -->
+<main class="container main-content">
+
+    <!-- Displays successful Add and Update operations -->
+    <div class="title-success-message"
+         role="status"
+         th:if="${successMessage != null}">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        <span th:text="${successMessage}"></span>
+
+    </div>
+
+    <!-- Main title table panel -->
+    <section class="directory-panel">
+
+        <!-- Search and filter form -->
+        <form th:action="@{/titles}"
+              method="get"
+              class="filter-form">
+
+            <!-- Search input section -->
+            <div class="filter-field search-field">
+
+                <!-- Search input label -->
+                <label for="search">Search Titles</label>
+
+                <!-- Search input container -->
+                <div class="search-wrapper">
+
+                    <!-- Displays the search icon -->
+                    <i class="bi bi-search"></i>
+
+                    <!-- Accepts title name or Title ID -->
+                    <input type="text"
+                           id="search"
+                           name="search"
+                           class="form-control"
+                           placeholder="Search by title or Title ID"
+                           th:value="${search}">
+
+                </div>
+
+            </div>
+
+            <!-- Type / category filter section -->
+            <div class="filter-field">
+
+                <!-- Type dropdown label -->
+                <label for="type">Category (Type)</label>
+
+                <!-- Displays available title types -->
+                <select id="type"
+                        name="type"
+                        class="form-select">
+
+                    <!-- Default type option -->
+                    <option value="">All Categories</option>
+
+                    <!-- Generates options from database records -->
+                    <option th:each="t : ${types}"
+                            th:value="${t}"
+                            th:text="${t}"
+                            th:selected="${t == selectedType}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Filter action buttons -->
+            <div class="filter-actions">
+
+                <!-- Submits search and filter parameters -->
+                <button type="submit" class="primary-button">
+
+                    <!-- Displays the filter icon -->
+                    <i class="bi bi-funnel"></i>
+
+                    Apply
+
+                </button>
+
+                <!-- Clears all search and filter parameters -->
+                <a th:href="@{/titles}" class="secondary-button">
+                    Reset
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- Responsive table container -->
+        <div class="table-responsive">
+
+            <!-- Title records table -->
+            <table class="author-table">
+
+                <!-- Table headings -->
+                <thead>
+
+                <tr>
+                    <th scope="col">Title ID</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Royalty</th>
+                    <th scope="col">Actions</th>
+                </tr>
+
+                </thead>
+
+                <!-- Table body -->
+                <tbody>
+
+                <!-- Creates one row for each title -->
+                <tr th:each="item : ${titles}">
+
+                    <!-- Displays the title ID -->
+                    <td class="title-id-cell"
+                        th:text="${#strings.trim(item.titleId)}">
+                    </td>
+
+                    <!-- Displays title initials badge and title name -->
+                    <td class="author-name">
+                        <div class="name-wrap">
+
+                            <span class="ini"
+                                  aria-hidden="true"
+                                  th:text="${#strings.toUpperCase(#strings.substring(#strings.trim(item.title), 0, 1))}">
+                            </span>
+
+                            <span th:text="${#strings.trim(item.title)}">
+                            </span>
+
+                        </div>
+                    </td>
+
+                    <!-- Displays the category / type -->
+                    <td>
+                        <span class="title-type-badge"
+                              th:if="${item.type != null and !#strings.isEmpty(#strings.trim(item.type))}"
+                              th:text="${#strings.trim(item.type)}">
+                        </span>
+                        <span th:if="${item.type == null or #strings.isEmpty(#strings.trim(item.type))}">—</span>
+                    </td>
+
+                    <!-- Displays the price -->
+                    <td th:text="${item.price != null ? '$' + #numbers.formatDecimal(item.price, 1, 2) : '—'}">
+                    </td>
+
+                    <!-- Displays the royalty percentage -->
+                    <td>
+                        <span class="royalty-badge"
+                              th:if="${item.royalty != null}"
+                              th:text="${item.royalty + '%'}">
+                        </span>
+                        <span th:if="${item.royalty == null}">—</span>
+                    </td>
+
+                    <!-- Displays View and Update actions -->
+                    <td>
+
+                        <div class="row-actions">
+
+                            <!-- Opens the View Title / Royalty Schedule view -->
+                            <a th:href="@{/titles/{id}(id=${#strings.trim(item.titleId)})}" class="roysched-button">
+
+                                <i class="bi bi-eye"></i>
+
+                                View
+
+                            </a>
+
+                            <!-- Opens the Update Title popup -->
+                            <a th:href="@{/titles/{id}/edit(id=${#strings.trim(item.titleId)})}" class="edit-button">
+
+                                <i class="bi bi-pencil-square"></i>
+
+                                Edit
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                <!-- Displays a message when no titles match -->
+                <tr th:if="${#lists.isEmpty(titles)}">
+
+                    <!-- Spans all six columns -->
+                    <td colspan="6" class="empty-state">
+
+                        <i class="bi bi-search"></i>
+
+                        <p>No matching titles found.</p>
+
+                        <span>Try another search or reset the filters.</span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Pagination section -->
+        <div class="pagination-section">
+
+            <!-- Displays the current record range -->
+            <div class="record-count">
+
+                Showing
+
+                <strong th:text="${startRecord}">0</strong>
+
+                –
+
+                <strong th:text="${endRecord}">0</strong>
+
+                of
+
+                <strong th:text="${filteredCount}">0</strong>
+
+                titles
+
+            </div>
+
+            <!-- Displays pagination when multiple pages exist -->
+            <nav class="pagination-controls"
+                 aria-label="Title pages"
+                 th:if="${totalPages > 1}">
+
+                <a th:if="${currentPage > 1}"
+                   th:href="@{/titles(page=${currentPage - 1},search=${search},type=${selectedType})}"
+                   class="page-button"
+                   aria-label="Previous page">
+
+                    <i class="bi bi-chevron-left"></i>
+
+                </a>
+
+                <a th:each="pageNumber : ${#numbers.sequence(1, totalPages)}"
+                   th:href="@{/titles(page=${pageNumber},search=${search},type=${selectedType})}"
+                   th:class="${pageNumber == currentPage ? 'page-button active' : 'page-button'}"
+                   th:attr="aria-current=${pageNumber == currentPage ? 'page' : null}"
+                   th:text="${pageNumber}">
+
+                </a>
+
+                <a th:if="${currentPage < totalPages}"
+                   th:href="@{/titles(page=${currentPage + 1},search=${search},type=${selectedType})}"
+                   class="page-button"
+                   aria-label="Next page">
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Common portal footer -->
+<footer class="portal-footer">
+
+    <p>Book Partner Portal | Capgemini Training Project</p>
+
+</footer>
+
+<!-- Displays the selected popup when requested -->
+<th:block th:if="${popup != null}">
+    <th:block th:replace="${popup}"></th:block>
+</th:block>
+
+</body>
+
+</html>

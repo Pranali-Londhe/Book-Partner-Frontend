@@ -1,16 +1,15 @@
 package com.cg.frontend.service;
 
 import com.cg.frontend.dto.*;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
-import com.cg.frontend.dto.PageMetaDto;
-import com.cg.frontend.dto.PublisherDto;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
 import java.util.*;
 
 @Service
@@ -131,8 +130,6 @@ public class TitleService {
             HttpEntity<String> req = new HttpEntity<>(objectMapper.writeValueAsString(body), headers);
             restTemplate.exchange(baseUrl + "/titles/" + titleId, HttpMethod.PUT, req, JsonNode.class);
 
-
-
             return null;
         } catch (HttpClientErrorException | HttpServerErrorException e) {
             System.err.println("[TitleService] updateTitle HTTP error: " + e.getStatusCode());
@@ -163,7 +160,7 @@ public class TitleService {
         }
     }
 
-    // ── Royalty Schedule ───────────────────────────────────────────────────────────────
+    // ── Royalty Schedule ──────────────────────────────────────────────────────
 
     public List<RoySchedDto> getRoySchedByTitle(String titleId) {
         try {
@@ -174,7 +171,8 @@ public class TitleService {
             if (arr.isArray()) {
                 for (JsonNode n : arr) {
                     RoySchedDto rs = objectMapper.treeToValue(n, RoySchedDto.class);
-                    String selfHref = n.path("_links").path("self").path("href").asText(null);
+                    JsonNode hrefNode = n.path("_links").path("self").path("href");
+                    String selfHref = hrefNode.isNull() || hrefNode.isMissingNode() ? null : hrefNode.asString();
                     if (selfHref != null && selfHref.contains("/royscheds/")) {
                         String id = selfHref.substring(selfHref.lastIndexOf("/royscheds/") + "/royscheds/".length());
                         try { rs.setRoySchedId(Integer.parseInt(id)); } catch (NumberFormatException ignored) {}
@@ -199,7 +197,8 @@ public class TitleService {
 
     private TitleDto parseTitle(JsonNode n) throws Exception {
         TitleDto t = objectMapper.treeToValue(n, TitleDto.class);
-        String selfHref = n.path("_links").path("self").path("href").asText(null);
+        JsonNode hrefNode = n.path("_links").path("self").path("href");
+        String selfHref = hrefNode.isNull() || hrefNode.isMissingNode() ? null : hrefNode.asString();
         if (selfHref != null && selfHref.contains("/titles/")) {
             String extractedId = selfHref.substring(
                     selfHref.lastIndexOf("/titles/") + "/titles/".length());

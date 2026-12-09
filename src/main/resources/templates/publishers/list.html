@@ -228,6 +228,7 @@ body {
 <footer class="portal-footer">
     <p>Book Partner Portal | Capgemini Training Project</p>
 </footer>
-
-<th:block th:if="${popup != null}" th:replace="${popup}"></th:block></body>
+<th:block th:if="${popup != null}">
+    <div th:replace="~{${popup}}"></div>
+</th:block></body>
 </html>
