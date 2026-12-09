@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <!-- Displays the Book Partner logo in the browser tab -->
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${status == 404 ? 'Page not found' : 'Something went wrong'} + ' | Book Partner Portal'">Error</title>
@@ -42,6 +42,7 @@ p { font-size: .98rem; }
 .actions { margin-top: 22px; }
 .btn { padding: 10px 18px; font-size: 14px; }
 /* end smaller */</style>
+<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
 </head>
 <body>
 <main class="wrap" role="alert">

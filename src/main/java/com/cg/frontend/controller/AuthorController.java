@@ -71,7 +71,7 @@ public class AuthorController {
         loadDirectory(search, city, state, page, model);
 
         // Opens the Author Directory
-        return "authors";
+        return "authors/list";
     }
 
 
@@ -420,7 +420,7 @@ public class AuthorController {
                 authorService.getAssociatedBookList(auId));
 
         // Opens the associated books template
-        return "author-books";
+        return "authors/detail";
     }
 
 
@@ -467,7 +467,7 @@ public class AuthorController {
         model.addAttribute("errorMessage", error);
 
         // Opens the shared popup template
-        return "author-form";
+        return "authors/form";
     }
 
 

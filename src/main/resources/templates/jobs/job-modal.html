@@ -3,30 +3,27 @@
 
 <body>
 
-<div class="job-popup-overlay"
+<div class="popup-overlay"
      th:fragment="jobModal">
 
-    <section class="job-modal job-popup-box"
+    <section class="author-popup"
              role="dialog"
              aria-modal="true"
              aria-labelledby="modalTitle">
 
-        <div class="modal-header">
+        <div class="popup-header">
 
             <div>
 
-                <p class="eyebrow">
-                    JOB MANAGEMENT
-                </p>
+                
 
                 <h2 id="modalTitle"
                     th:text="${popup == 'add'
-                    ? 'Add New Job' : 'Edit Job'}">
+                    ? 'Add New Job' : 'Update Job'}">
                 </h2>
+<p th:text="${popup == 'add' ? 'Enter the job designation and level details below.' : 'Update the existing job designation and level details.'}"></p></div>
 
-            </div>
-
-            <a class="modal-close"
+            <a class="popup-close"
                aria-label="Close popup"
                th:href="${fromDetail}
                ? @{/jobs/{id}(id=${formJob.jobId})}
@@ -41,7 +38,7 @@
         <!-- Validation error -->
 
         <div id="modalError"
-             class="alert error"
+             class="popup-error"
              th:if="${popupError != null}"
              th:text="${popupError}">
         </div>
@@ -67,14 +64,14 @@
                    name="fromDetail"
                    th:value="${fromDetail}">
 
-            <!-- Job ID only for Edit -->
+            <div class="popup-body"><!-- Job ID only for Edit -->
 
-            <div class="form-group"
+            <div class="popup-field"
                  th:if="${popup == 'edit'}">
 
                 <label>Job ID</label>
 
-                <input type="text"
+                <input class="form-control" type="text"
                        th:value="${formJob.jobId}"
                        readonly>
 
@@ -82,13 +79,13 @@
 
             <!-- Job Designation -->
 
-            <div class="form-group">
+            <div class="popup-field">
 
                 <label for="jobDesc">
-                    Job Designation
+                    Job Designation *
                 </label>
 
-                <input type="text"
+                <input class="form-control" type="text"
                        id="jobDesc"
                        th:field="*{jobDesc}"
                        placeholder="Enter job designation"
@@ -102,15 +99,15 @@
 
             <!-- Minimum and Maximum Levels -->
 
-            <div class="modal-levels">
+            <div class="author-form-grid">
 
-                <div class="form-group">
+                <div class="popup-field">
 
                     <label for="minLvl">
-                        Minimum Level
+                        Minimum Level *
                     </label>
 
-                    <input type="number"
+                    <input class="form-control" type="number"
                            id="minLvl"
                            th:field="*{minLvl}"
                            min="10"
@@ -122,13 +119,13 @@
 
                 </div>
 
-                <div class="form-group">
+                <div class="popup-field">
 
                     <label for="maxLvl">
-                        Maximum Level
+                        Maximum Level *
                     </label>
 
-                    <input type="number"
+                    <input class="form-control" type="number"
                            id="maxLvl"
                            th:field="*{maxLvl}"
                            min="10"
@@ -142,11 +139,11 @@
 
             </div>
 
-            <!-- Form Actions -->
+            </div><!-- Form Actions -->
 
-            <div class="form-actions modal-actions">
+            <div class="popup-footer">
 
-                <a class="btn btn-secondary"
+                <a class="secondary-button"
                    th:href="${fromDetail}
                    ? @{/jobs/{id}(id=${formJob.jobId})}
                    : @{/jobs(page=${currentPage},keyword=${keyword})}">
@@ -156,7 +153,7 @@
                 </a>
 
                 <button type="submit"
-                        class="btn btn-primary"
+                        class="primary-button"
                         th:text="${popup == 'add'
                         ? 'Save Job' : 'Update Job'}">
 

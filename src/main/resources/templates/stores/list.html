@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Store Directory</title>
@@ -362,6 +362,91 @@
             }
         }
     </style>
+<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+<link rel="stylesheet" th:href="@{/css/common-portal.css}">
+<style>
+#storeModal .store-modal-card,
+#createModal .modal-content,
+#editModal .modal-content {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #1B2842;
+    border: 1px solid #E6E0D4;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(27,40,66,.22);
+}
+
+#storeModal .store-modal-header,
+#createModal .modal-header,
+#editModal .modal-header {
+    background: #1B2842;
+    color: #fff;
+    padding: 20px 24px;
+    border-bottom: 3px solid #B79552;
+}
+
+#storeModal h2,
+#storeModal h3,
+#createModal .modal-title,
+#editModal .modal-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+#storeModal .store-modal-body,
+#createModal .modal-body,
+#editModal .modal-body {
+    padding: 24px;
+}
+
+#storeModal label,
+#createModal label,
+#editModal label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1B2842;
+}
+
+#storeModal input,
+#storeModal select,
+#createModal .form-control,
+#createModal .form-select,
+#editModal .form-control,
+#editModal .form-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    border: 1px solid #D9DEE7;
+    border-radius: 7px;
+    min-height: 42px;
+}
+
+#storeModal .store-modal-footer,
+#createModal .modal-footer,
+#editModal .modal-footer {
+    background: #FAF8F3;
+    padding: 16px 24px;
+    border-top: 1px solid #E6E0D4;
+}
+
+#storeModal button[type="submit"],
+#createModal button[type="submit"],
+#editModal button[type="submit"] {
+    background: #1B2842 !important;
+    color: white !important;
+    border: 1px solid #1B2842 !important;
+    border-radius: 7px;
+    font-weight: 600;
+    padding: 10px 20px;
+}
+
+#createModal .btn-close,
+#editModal .btn-close {
+    filter: invert(1);
+}
+</style>
 </head>
 
 <body>
@@ -538,7 +623,7 @@
                     <td>
                         <div class="row-action-group">
                             <button type="button"
-                                    class="btn-action-edit"
+                                    class="edit-button"
                                     th:data-id="${s.storId}"
                                     th:data-name="${s.storName}"
                                     th:data-address="${s.storAddress}"
@@ -550,7 +635,7 @@
                             </button>
 
                             <a th:href="@{/stores/{id}(id=${s.storId})}"
-                               class="btn-action-details"
+                               class="books-button"
                                onclick="event.stopPropagation();">
                                 <i class="bi bi-eye"></i> Show Details
                             </a>

@@ -4,7 +4,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 
 <!-- Reuses the existing Author Directory as the background -->
-<th:block th:replace="~{authors :: directoryLayout(~{::popup})}">
+<th:block th:replace="~{authors/list :: directoryLayout(~{::popup})}">
 
     <!-- Defines the common Add and Update popup -->
     <section th:fragment="popup"

@@ -5,7 +5,7 @@
 
 <head>
     <!-- Displays the Book Partner logo in the browser tab -->
-    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    
 
     <!-- Defines character encoding -->
     <meta charset="UTF-8">
@@ -15,7 +15,7 @@
           content="width=device-width, initial-scale=1.0">
 
     <!-- Defines the webpage title -->
-    <title>Store & Associated Discount Details</title>
+    <title>Author & Associated Book Details</title>
 
     <!-- Imports Bootstrap CSS -->
     <link rel="stylesheet"
@@ -41,6 +41,7 @@
     <!-- Imports the details page styles -->
     <link rel="stylesheet" th:href="@{/css/author-popup.css}">
 
+<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
 </head>
 
 <body>
@@ -72,21 +73,21 @@
 
                 <!-- Displays the webpage heading -->
                 <h1 class="hero-title">
-                    Store & Associated Discount Details
+                    Author & Associated Book Details
                 </h1>
 
                 <!-- Displays the webpage description -->
                 <p class="hero-subtitle">
-                    Explore store information and associated discount schedules.
+                    Explore author information and associated publications.
                 </p>
 
                 <!-- Displays navigation buttons -->
                 <div class="hero-actions">
 
-                    <!-- Returns to the Store Directory -->
-                    <a th:href="@{/stores}" class="hero-chip">
+                    <!-- Returns to the Author Directory -->
+                    <a th:href="@{/authors}" class="hero-chip">
                         <i class="bi bi-arrow-left"></i>
-                        Back to Stores
+                        Back to Authors
                     </a>
 
                     <!-- Returns to the homepage -->
@@ -143,54 +144,55 @@
     </div>
 
 </section>
-
 <!-- Defines the main webpage content -->
 <main class="container main-content author-details-page">
 
-    <!-- Displays the store information panel -->
+    <!-- Displays the author information panel -->
     <section class="details-panel">
 
-        <!-- Displays the selected store's summary -->
+        <!-- Displays the selected author's summary -->
         <div class="selected-author-card">
 
-            <!-- Displays the store icon -->
+            <!-- Displays the author icon -->
             <div class="selected-author-icon">
 
-                <i class="bi bi-shop"></i>
+                <i class="bi bi-person-fill"></i>
 
             </div>
 
-            <!-- Displays the store name and ID -->
+            <!-- Displays the author name and ID -->
             <div class="selected-author-info">
 
-                <!-- Displays the store name -->
-                <h3 th:text="${store.storName}"></h3>
+                <!-- Displays the full author name -->
+                <h3 th:text="${selectedAuthor.auFname()
+                    + ' ' + selectedAuthor.auLname()}">
+                </h3>
 
-                <!-- Displays the store ID -->
+                <!-- Displays the author ID -->
                 <p>
-                    Store ID:
-                    <span th:text="${store.storId}"></span>
+                    Author ID:
+                    <span th:text="${selectedAuthor.auId()}"></span>
                 </p>
 
             </div>
 
-            <!-- Displays the associated discount count -->
+            <!-- Displays the associated book count -->
             <div class="book-count">
 
-                <strong th:text="${discounts != null ? #lists.size(discounts) : 0}">0</strong>
+                <strong th:text="${#lists.size(books)}">0</strong>
 
-                <span>Associated Discounts</span>
+                <span>Associated Books</span>
 
             </div>
 
         </div>
 
-        <!-- Displays the store information heading -->
+        <!-- Displays the author information heading -->
         <div class="details-section-heading">
 
             <h2>
-                <i class="bi bi-shop-window"></i>
-                Store Information
+                <i class="bi bi-person-vcard"></i>
+                Author Information
             </h2>
 
             <span class="read-only-label">
@@ -200,24 +202,43 @@
 
         </div>
 
-        <!-- Displays all six fields from the stores table -->
+        <!-- Displays all nine fields from the authors table -->
         <div class="author-information-grid">
 
-            <!-- Displays the store ID -->
+            <!-- Displays the author ID -->
             <div class="detail-field">
 
-                <label>Store ID</label>
+                <label>Author ID</label>
 
-                <span th:text="${store.storId}"></span>
+                <span th:text="${selectedAuthor.auId()}"></span>
 
             </div>
 
-            <!-- Displays the store name -->
+            <!-- Displays the first name -->
             <div class="detail-field">
 
-                <label>Store Name</label>
+                <label>First Name</label>
 
-                <span th:text="${store.storName}"></span>
+                <span th:text="${selectedAuthor.auFname()}"></span>
+
+            </div>
+
+            <!-- Displays the last name -->
+            <div class="detail-field">
+
+                <label>Last Name</label>
+
+                <span th:text="${selectedAuthor.auLname()}"></span>
+
+            </div>
+
+            <!-- Displays the phone number -->
+            <div class="detail-field">
+
+                <label>Phone Number</label>
+
+                <span th:text="${selectedAuthor.phone() != null
+                    ? selectedAuthor.phone() : '-'}"></span>
 
             </div>
 
@@ -226,8 +247,8 @@
 
                 <label>City</label>
 
-                <span th:text="${store.city != null && !store.city.isBlank()
-                    ? store.city : '-'}"></span>
+                <span th:text="${selectedAuthor.city() != null
+                    ? selectedAuthor.city() : '-'}"></span>
 
             </div>
 
@@ -236,8 +257,8 @@
 
                 <label>State</label>
 
-                <span th:text="${store.state != null && !store.state.isBlank()
-                    ? store.state : '-'}"></span>
+                <span th:text="${selectedAuthor.state() != null
+                    ? selectedAuthor.state() : '-'}"></span>
 
             </div>
 
@@ -246,18 +267,28 @@
 
                 <label>ZIP Code</label>
 
-                <span th:text="${store.zip != null && !store.zip.isBlank()
-                    ? store.zip : '-'}"></span>
+                <span th:text="${selectedAuthor.zip() != null
+                    ? selectedAuthor.zip() : '-'}"></span>
 
             </div>
 
-            <!-- Displays the store's address -->
+            <!-- Displays the contract value -->
+            <div class="detail-field">
+
+                <label>Contract</label>
+
+                <span th:text="${selectedAuthor.contract() != null
+                    ? selectedAuthor.contract() : '-'}"></span>
+
+            </div>
+
+            <!-- Displays the author's address -->
             <div class="detail-field">
 
                 <label>Address</label>
 
-                <span th:text="${store.storAddress != null && !store.storAddress.isBlank()
-                    ? store.storAddress : '-'}"></span>
+                <span th:text="${selectedAuthor.address() != null
+                    ? selectedAuthor.address() : '-'}"></span>
 
             </div>
 
@@ -265,15 +296,15 @@
 
     </section>
 
-    <!-- Displays information from the joined discounts table -->
+    <!-- Displays information from both secondary tables -->
     <section class="details-panel">
 
-        <!-- Displays the associated discounts heading -->
+        <!-- Displays the associated books heading -->
         <div class="details-section-heading">
 
             <h2>
-                <i class="bi bi-percent"></i>
-                Associated Discounts
+                <i class="bi bi-book"></i>
+                Associated Books
             </h2>
 
             <span class="read-only-label">
@@ -285,73 +316,94 @@
 
         <!-- Displays the table description -->
         <p class="details-description">
-            View discount types, quantity thresholds and discount percentages
-            associated with this store.
+            View publications, author order and royalty percentages
+            associated with this author.
         </p>
 
-        <!-- Displays the table when associated discounts exist -->
+        <!-- Displays the table when associated books exist -->
         <div class="books-table-wrapper"
-             th:unless="${discounts == null or #lists.isEmpty(discounts)}">
+             th:unless="${#lists.isEmpty(books)}">
 
-            <!-- Defines the associated discounts table -->
+            <!-- Defines the associated books table -->
             <table class="associated-books-table">
 
                 <!-- Defines the table headings -->
                 <thead>
 
-                <tr>
+                    <tr>
 
-                    <th scope="col">Discount Type</th>
+                        <th scope="col">Book ID</th>
 
-                    <th scope="col">Store ID</th>
+                        <th scope="col">Book Title</th>
 
-                    <th scope="col">Low Quantity</th>
+                        <th scope="col">Type</th>
 
-                    <th scope="col">High Quantity</th>
+                        <th scope="col">Price</th>
 
-                    <th scope="col">Discount %</th>
+                        <th scope="col">Publication Date</th>
 
-                </tr>
+                        <th scope="col">Author Order</th>
+
+                        <th scope="col">Royalty %</th>
+
+                    </tr>
 
                 </thead>
 
-                <!-- Displays the associated discount records -->
+                <!-- Displays the associated book records -->
                 <tbody>
 
-                <!-- Iterates through all associated discounts -->
-                <tr th:each="d : ${discounts}">
+                    <!-- Iterates through all associated books -->
+                    <tr th:each="book : ${books}">
 
-                    <!-- Displays discounttype from discounts -->
-                    <td class="book-title"
-                        th:text="${d.discounttype}">
-                    </td>
+                        <!-- Displays title_id from titleauthor -->
+                        <td class="book-id"
+                            th:text="${book.titleId()}">
+                        </td>
 
-                    <!-- Displays stor_id from discounts -->
-                    <td class="book-id"
-                        th:text="${d.storId != null ? d.storId : store.storId}">
-                    </td>
+                        <!-- Displays title from titles -->
+                        <td class="book-title"
+                            th:text="${book.title()}">
+                        </td>
 
-                    <!-- Displays lowqty from discounts -->
-                    <td th:text="${d.lowqty != null
-                            ? d.lowqty : '-'}">
-                    </td>
+                        <!-- Displays type from titles -->
+                        <td>
 
-                    <!-- Displays highqty from discounts -->
-                    <td th:text="${d.highqty != null
-                            ? d.highqty : '-'}">
-                    </td>
-
-                    <!-- Displays discount percentage from discounts -->
-                    <td>
-
-                            <span class="royalty-badge"
-                                  th:text="${d.discount != null
-                                  ? d.discount + '%' : '-'}">
+                            <span class="book-type"
+                                  th:text="${book.type() != null
+                                  ? book.type() : '-'}">
                             </span>
 
-                    </td>
+                        </td>
 
-                </tr>
+                        <!-- Displays price from titles -->
+                        <td th:text="${book.price() != null
+                            ? '$' + #numbers.formatDecimal(
+                            book.price(), 1, 2) : '-'}">
+                        </td>
+
+                        <!-- Displays pubdate from titles -->
+                        <td th:text="${book.pubdate() != null
+                            ? #temporals.format(
+                            book.pubdate(), 'dd MMM yyyy') : '-'}">
+                        </td>
+
+                        <!-- Displays au_ord from titleauthor -->
+                        <td th:text="${book.auOrd() != null
+                            ? book.auOrd() : '-'}">
+                        </td>
+
+                        <!-- Displays royaltyper from titleauthor -->
+                        <td>
+
+                            <span class="royalty-badge"
+                                  th:text="${book.royaltyPer() != null
+                                  ? book.royaltyPer() + '%' : '-'}">
+                            </span>
+
+                        </td>
+
+                    </tr>
 
                 </tbody>
 
@@ -359,19 +411,19 @@
 
         </div>
 
-        <!-- Displays a message when no discounts exist -->
+        <!-- Displays a message when no books exist -->
         <div class="books-empty-state"
-             th:if="${discounts == null or #lists.isEmpty(discounts)}">
+             th:if="${#lists.isEmpty(books)}">
 
             <!-- Displays the empty state icon -->
-            <i class="bi bi-percent"></i>
+            <i class="bi bi-book"></i>
 
             <!-- Displays the empty state heading -->
-            <h3>No Associated Discounts</h3>
+            <h3>No Associated Books</h3>
 
             <!-- Displays the empty state description -->
             <p>
-                No discount schedules are currently associated with this store.
+                No books are currently associated with this author.
             </p>
 
         </div>
